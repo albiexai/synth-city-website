@@ -1,0 +1,46 @@
+---
+// Crisp HTML/SVG delivery policy & finite limits plate for How it works
+// (Outer loop · 3 of 4). Styled to pair cleanly with the dark-mode
+// Synth City captures in steps 2 and 4 inside the shared .app frame.
+---
+
+<div
+  class="app plate-ui plate-policy"
+  role="img"
+  aria-label="Example Synth City delivery policy for example/sample-app: Director key protected, exact-head auto-merge requiring independent verifier acceptance, finite limits of 3 revisions and 8 merges per 24 hours, required CI checks backend-tests and frontend-build, and review-hold blocking merge."
+>
+  <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Delivery policy</span></div>
+  <div class="sc-body" aria-hidden="true">
+    <div class="sc-head">
+      <div>
+        <div class="sc-title">example/sample-app &middot; Rules of play</div>
+        <div class="sc-sub">Branch: main &middot; Dispatch label: synth-city-ready</div>
+      </div>
+      <span class="chip-amber">Director key protected</span>
+    </div>
+    <div class="sc-grid">
+      <div class="sc-card">
+        <div class="sc-k">Merge policy</div>
+        <div class="sc-v"><span class="chip-green">Exact-head auto-merge</span></div>
+        <div class="sc-note">Requires independent reviewer acceptance on the exact commit SHA.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-k">Finite limits</div>
+        <div class="sc-v">
+          <span class="chip-dark">Max 3 revisions</span>
+          <span class="chip-dark">Cap 8 merges / 24h</span>
+        </div>
+        <div class="sc-note">Stops cleanly and escalates when a budget is reached.</div>
+      </div>
+      <div class="sc-card wide">
+        <div class="sc-k">Required checks &amp; safety stops</div>
+        <div class="sc-v">
+          <span class="chip-green">&#10003; backend-tests</span>
+          <span class="chip-green">&#10003; frontend-build</span>
+          <span class="chip-red">Hold label: review-hold</span>
+        </div>
+        <div class="sc-note">A review-hold label or any failing check blocks merge immediately.</div>
+      </div>
+    </div>
+  </div>
+</div>
