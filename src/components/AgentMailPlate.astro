@@ -1,0 +1,41 @@
+---
+// Illustrative Agent Mail thread plate for Technical information (#see).
+// Uses synthetic example/sample-app records matching BacklogPlate.astro (#142).
+---
+
+<div
+  class="app plate-ui"
+  role="img"
+  aria-label="Example Agent Mail thread for example/sample-app issue 142 showing plan proposal from B1 Backend, approval from L1 Leader, and exact-head review sign-off from R1 Reviewer."
+>
+  <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
+  <div class="mail-body" aria-hidden="true">
+    <div class="mail-top">
+      <span class="mail-subj">#142 &middot; Webhook retry idempotency</span>
+      <span class="mail-team">example/sample-app &middot; Release crew</span>
+    </div>
+    <ul class="mail-list">
+      <li class="mail-row">
+        <div class="mail-meta">
+          <span class="mail-route">B1 Backend &rarr; L1 Leader</span>
+          <span class="mail-pill mp-plan">Plan proposal</span>
+        </div>
+        <p class="mail-text">Proposed 3-file migration and key table for webhook retries. Ready for approval before editing.</p>
+      </li>
+      <li class="mail-row">
+        <div class="mail-meta">
+          <span class="mail-route">L1 Leader &rarr; B1 Backend</span>
+          <span class="mail-pill mp-ok">Approved</span>
+        </div>
+        <p class="mail-text">Approved. Make sure duplicate deliveries replay the original 200 payload and add a regression test.</p>
+      </li>
+      <li class="mail-row">
+        <div class="mail-meta">
+          <span class="mail-route">R1 Reviewer &rarr; B1 Backend</span>
+          <span class="mail-pill mp-rev">Exact-head passed</span>
+        </div>
+        <p class="mail-text">Independent review passed on commit <code>a8f31c</code>. Required CI checks are green.</p>
+      </li>
+    </ul>
+  </div>
+</div>

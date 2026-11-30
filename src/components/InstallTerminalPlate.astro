@@ -1,0 +1,50 @@
+---
+// Dark terminal quick-install plate for Technical information (#install).
+// Commands match docs/guide/installation.md verbatim.
+---
+
+<div class="app plate-dark">
+  <div class="app-bar">
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <span>Terminal &middot; ~/synth-city</span>
+    <button class="copy-btn" type="button" data-copy-install aria-live="polite">Copy</button>
+  </div>
+  <pre class="term-body"><code><span class="term-c"># 1. Clone the repository</span>
+<span class="term-p" aria-hidden="true">$ </span>git clone https://github.com/albiexai/synth-city.git
+<span class="term-p" aria-hidden="true">$ </span>cd synth-city
+
+<span class="term-c"># 2. Prepare Python, frontend &amp; docs dependencies</span>
+<span class="term-p" aria-hidden="true">$ </span>./scripts/install.sh
+
+<span class="term-c"># 3. Start Synth City locally</span>
+<span class="term-p" aria-hidden="true">$ </span>./scripts/dev.sh
+<span class="term-ok">  &#10003; API listening</span>     &rarr; <span class="term-url">http://localhost:8000</span>
+<span class="term-ok">  &#10003; Dashboard ready</span>   &rarr; <span class="term-url">http://localhost:5173</span></code></pre>
+  <div class="term-foot">
+    <span>SQLite auto-created at backend/synth_city.db</span>
+    <span>Upgrades keep your database &amp; .env</span>
+  </div>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-install]');
+  if (btn) {
+    const commands = [
+      'git clone https://github.com/albiexai/synth-city.git',
+      'cd synth-city',
+      './scripts/install.sh',
+      './scripts/dev.sh',
+    ].join('\n');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(commands);
+        btn.textContent = 'Copied';
+        window.setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        btn.textContent = 'Select';
+      }
+    });
+  }
+</script>
