@@ -1,0 +1,164 @@
+---
+// Frequently asked questions for Albiex Synth City.
+// Shares the Transit enamel palette, typography, header and footer from
+// BaseLayout, home.css and pages.css. First textual product mention uses
+// the full name (Albiex Synth City), with Synth City after that.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/home.css';
+import '../styles/pages.css';
+---
+
+<BaseLayout
+  title="FAQ — Albiex Synth City"
+  description="Frequently asked questions about Albiex Synth City: why the name, how AI teams stay under your authority, supported harnesses, local credentials, and moving from Claude Deck."
+  current="faq"
+>
+
+<div class="wrap page-intro">
+  <h1>Frequently asked questions</h1>
+  <p class="lede">Straight answers about Albiex Synth City — why the name, how your AI teams stay within the limits you set, and what it takes to run on your own machine.</p>
+  <ul class="faq-jump" aria-label="FAQ sections">
+    <li><a class="quiet" href="#about">About Synth City</a></li>
+    <li><a class="quiet" href="#teams">How the teams work</a></li>
+    <li><a class="quiet" href="#security">Privacy &amp; deployment</a></li>
+    <li><a class="quiet" href="#upgrading">Upgrading &amp; getting started</a></li>
+  </ul>
+</div>
+
+<section id="about" class="faq-band"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <span class="n">01 · About</span>
+    <h2>About Synth City</h2>
+    <p>The name, the idea behind the factory, and who it is built for.</p>
+  </div>
+  <div class="faq-list">
+    <article class="faq-item" id="why-synth-city">
+      <h3><a href="#why-synth-city">Why is it called Synth City?</a></h3>
+      <p>Synth City started life as <em>Claude Deck</em>, a configuration UI for Claude Code. As the project grew into a multi-provider software factory — orchestrating Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI side by side — the old name no longer fit, and rightly belonged to Anthropic's ecosystem rather than a multi-agent platform.</p>
+      <p>The new name is a nod to classic science fiction, from Philip K. Dick's <em>Do Androids Dream of Electric Sheep?</em> and <em>Blade Runner</em> to the broader idea of "synths" — synthetic workers. Except instead of a chaotic dystopia, Synth City is built as the opposite: a calm, well-governed city for coding agents. Every synth gets its own workspace, a mailbox, a clear role and visible rules — while you remain the Director in charge.</p>
+    </article>
+
+    <article class="faq-item" id="what-is-synth-city">
+      <h3><a href="#what-is-synth-city">How is Synth City different from an AI IDE or an agent framework?</a></h3>
+      <p>An AI IDE helps you edit code interactively one prompt at a time. An agent framework gives you libraries so you can wire up your own scripts and orchestration loops from scratch.</p>
+      <p>Synth City is a self-hosted software factory that sits above the coding-agent CLIs you already use. You label issues in GitHub, and your AI teams plan, build, review and verify them in isolated workspaces — while deterministic backend rules enforce plan approvals, exact-head reviews, required CI checks and finite budgets.</p>
+      <p class="links"><a class="quiet" href="/how-it-works/">See how it works</a><a class="quiet" href="/docs/guide/operating-model">Read the operating model</a></p>
+    </article>
+
+    <article class="faq-item" id="who-is-it-for">
+      <h3><a href="#who-is-it-for">Who is Synth City for?</a></h3>
+      <p>Developers and small teams who already use coding-agent CLIs and want them to work through a real GitHub backlog with review and clear limits, rather than as unattended scripts.</p>
+    </article>
+
+    <article class="faq-item" id="open-source">
+      <h3><a href="#open-source">Is Synth City free and open source?</a></h3>
+      <p>Yes. Synth City is released under the MIT licence on GitHub. There is no Synth City account, no hosted cloud service and no telemetry. You bring your own machine, your own GitHub access and your own AI tool subscriptions.</p>
+      <p class="links"><a class="quiet" href="https://github.com/albiexai/synth-city">View source on GitHub</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="teams" class="faq-band" style="background:#EFEADF"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <span class="n">02 · Teams &amp; governance</span>
+    <h2>How the teams work</h2>
+    <p>Harnesses, adversarial review, visibility and human authority.</p>
+  </div>
+  <div class="faq-list">
+    <article class="faq-item" id="harnesses-and-models">
+      <h3><a href="#harnesses-and-models">Which AI coding tools and models are supported?</a></h3>
+      <p>Synth City works with Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview), with more on the way. Each tool runs signed in with your own subscriptions.</p>
+      <p>Every seat on a team chooses its own harness and model independently, so a single team can mix providers and model families — for instance, building a feature with one model and reviewing it with another.</p>
+      <p class="links"><a class="quiet" href="/docs/features/harnesses">Read the harness guide</a></p>
+    </article>
+
+    <article class="faq-item" id="stay-in-charge">
+      <h3><a href="#stay-in-charge">How do I stay in charge? Can agents merge code without review?</a></h3>
+      <p>Autonomy stays off until you turn it on, team by team, and you can pause any team or watched repository at any time.</p>
+      <p>Nothing ships unreviewed. For every issue, the builder proposes a plan that the AI Leader must approve before work begins; an independent AI reviewer — a different agent from the builder — must accept the exact commit head; all required CI checks must be green; and, if the repository names a review-hold label, that label must be absent. You choose human merge or automatic merge per repository, and set finite effort limits and daily merge caps.</p>
+      <p class="links"><a class="quiet" href="/docs/autonomy">Read the autonomy guide</a><a class="quiet" href="/docs/guide/supervised-factory-playbook">Read the factory playbook</a></p>
+    </article>
+
+    <article class="faq-item" id="mail-and-bridge">
+      <h3><a href="#mail-and-bridge">What are Agent Mail and Agent Bridge?</a></h3>
+      <p>Agent Mail gives every team member an inbox for plan approvals, questions, context and handovers. Every message is kept, so you can read exactly how a team reached each decision — and agents can escalate to you through the same channel when a call is yours.</p>
+      <p>Agent Bridge shows each agent's live terminal session side by side with a live preview, so you can look over any agent's shoulder or step in whenever you choose.</p>
+      <p class="links"><a class="quiet" href="/docs/features/agent-mail">Agent Mail guide</a><a class="quiet" href="/docs/features/agent-bridge">Agent Bridge guide</a></p>
+    </article>
+
+    <article class="faq-item" id="supervisor">
+      <h3><a href="#supervisor">Can an external agent supervise my teams for me?</a></h3>
+      <p>Yes, optionally. You can bind an external Supervisor agent to watch a team, check in on stalled items and handle routine coordination within the boundaries you set. Decisions reserved for the Director — rosters, budgets, merge policy and safety stops — remain yours.</p>
+      <p class="links"><a class="quiet" href="/docs/guide/supervisor-guide">Read the Supervisor guide</a><a class="quiet" href="/docs/features/external-agent-orchestration">External orchestration guide</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="security" class="faq-band"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <span class="n">03 · Privacy &amp; setup</span>
+    <h2>Privacy, credentials &amp; deployment</h2>
+    <p>Local execution, keys, Docker and your existing agent settings.</p>
+  </div>
+  <div class="faq-list">
+    <article class="faq-item" id="local-and-credentials">
+      <h3><a href="#local-and-credentials">Where does my code run, and who sees my credentials?</a></h3>
+      <p>Everything runs locally on the machine where your repositories and CLI logins live. Synth City never sends your source code, prompts or credentials to an Albiex server.</p>
+      <p>GitHub access uses your local token or a repository-scoped GitHub App, and a Director key protects operator actions. For unattended factory runs on Linux, Synth City also supports separating the controller and agent processes under distinct OS users.</p>
+      <p class="links"><a class="quiet" href="/docs/guide/configure-the-factory">Read the factory configuration guide</a></p>
+    </article>
+
+    <article class="faq-item" id="docker">
+      <h3><a href="#docker">Can I run Synth City in Docker?</a></h3>
+      <p>No — Docker is not supported. Synth City needs to run in the same host environment as your coding-agent CLIs, tmux sessions and local sign-ins. Linux is recommended, with Python 3.11 or newer and Node.js 22.12 or newer.</p>
+      <p class="links"><a class="quiet" href="/technical-information/">Technical information</a><a class="quiet" href="/docs/guide/installation">Installation guide</a></p>
+    </article>
+
+    <article class="faq-item" id="settings-safety">
+      <h3><a href="#settings-safety">Will Synth City overwrite my Claude Code or Codex settings?</a></h3>
+      <p>Synth City only edits your real agent configuration files (such as MCP servers, hooks, permissions and skills) when you explicitly make a change through its configuration pages. It includes built-in Backup &amp; Restore so you can snapshot your setup before making edits.</p>
+      <p class="links"><a class="quiet" href="/docs/features/backup">Backup &amp; Restore guide</a><a class="quiet" href="/docs/features/config">Config guide</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="upgrading" class="faq-band" style="background:#E8ECF0"><div class="wrap faq-grid">
+  <div class="faq-head">
+    <span class="n">04 · Getting started</span>
+    <h2>Upgrading &amp; getting started</h2>
+    <p>Moving from Claude Deck and where to read next.</p>
+  </div>
+  <div class="faq-list">
+    <article class="faq-item" id="migrating-from-claude-deck">
+      <h3><a href="#migrating-from-claude-deck">I used Claude Deck before. How do I move to Synth City?</a></h3>
+      <p>Old <code>claudedeck.org</code> addresses and <code>adrirubio/claude-deck</code> repository links redirect automatically. Upgrading from Claude Deck v3.1 moves your teams, settings, history and backups automatically. Read the migration guide before you start v4 or newer.</p>
+      <p class="links"><a class="quiet" href="/docs/guide/migration-v4">Read the migration guide</a></p>
+    </article>
+
+    <article class="faq-item" id="getting-started-first-team">
+      <h3><a href="#getting-started-first-team">What is the safest way to try Synth City for the first time?</a></h3>
+      <p>Start with one repository, human merge enabled, and a single small labelled issue. Run the install script, prepare your team roster and repository scope, and watch the first attempt move through Agent Mail and Agent Bridge before turning on automatic merge or larger campaigns.</p>
+      <p class="links"><a class="quiet" href="/docs/guide/quick-start">Read the quick start</a><a class="quiet" href="/docs/guide/installation">Installation guide</a></p>
+    </article>
+
+    <article class="faq-item" id="report-bug-or-contribute">
+      <h3><a href="#report-bug-or-contribute">Where can I report a bug, ask a question or contribute?</a></h3>
+      <p>Open an issue on the Synth City GitHub repository. Contributions, bug reports and provider integrations are welcome under the MIT licence.</p>
+      <p class="links"><a class="quiet" href="https://github.com/albiexai/synth-city/issues">Open an issue on GitHub</a><a class="quiet" href="/docs/guide/contributing">Contributing guide</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="next" class="read"><div class="wrap">
+  <h2>Where to go next</h2>
+  <p>Explore how the two loops fit together, or jump straight into the documentation.</p>
+  <ul class="next">
+    <li><a class="quiet" href="/how-it-works/">How it works</a></li>
+    <li><a class="quiet" href="/technical-information/">Technical information</a></li>
+    <li><a class="quiet" href="/docs/">Docs home</a></li>
+    <li><a class="quiet" href="/docs/guide/installation">Installation guide</a></li>
+    <li><a class="quiet" href="/docs/guide/glossary">Glossary</a></li>
+  </ul>
+</div></section>
+
+</BaseLayout>

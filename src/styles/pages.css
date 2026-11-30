@@ -68,3 +68,22 @@ nav a[aria-current="page"]{background-size:100% 1px}
 .loop-key i{display:inline-block;width:26px;height:0;border-top:3px solid}
 .loop-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:720px){.loopmap-wide{display:none}.loopmap-tall{display:block}}
+
+/* FAQ page */
+.faq-jump{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:16px}
+.faq-band{padding:76px 0}
+.faq-grid{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
+.faq-head{position:sticky;top:calc(var(--head) + 28px)}
+.faq-head .n{display:block;font:500 13px var(--mono);color:var(--muted);margin-bottom:10px}
+.faq-head h2{font:400 clamp(28px,2.8vw,38px)/1.12 var(--serif);margin:0 0 10px;max-width:16ch}
+.faq-head p{margin:0;color:var(--muted);font-size:16px;max-width:30ch}
+.faq-list{border-top:1px solid var(--rule)}
+.faq-item{padding:28px 0;border-bottom:1px solid var(--rule);scroll-margin-top:88px}
+.faq-item h3{font:400 clamp(22px,2vw,26px)/1.25 var(--serif);color:var(--graphite);margin:0 0 12px;max-width:44ch;text-wrap:pretty}
+.faq-item h3 a{color:inherit}
+.faq-item h3 a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:5px}
+.faq-item p{margin:0 0 14px;font-size:18px;max-width:62ch;text-wrap:pretty}
+.faq-item p:last-child{margin-bottom:0}
+.faq-item code{font:500 .88em var(--mono);background:rgba(16,26,38,.06);padding:2px 6px;border-radius:4px;color:var(--graphite)}
+.faq-item .links{margin-top:14px}
+@media (max-width:900px){.faq-band{padding:56px 0}.faq-grid{grid-template-columns:1fr;gap:28px}.faq-head{position:static}.faq-head h2,.faq-head p{max-width:none}}

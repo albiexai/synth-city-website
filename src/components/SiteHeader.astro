@@ -4,7 +4,7 @@
 // mention in each page's copy must still be the full Albiex Synth City,
 // with Synth City after that (website-and-docs.md section 4.7).
 interface Props {
-  current?: 'how' | 'technical';
+  current?: 'how' | 'technical' | 'faq';
 }
 
 const { current } = Astro.props;
@@ -18,6 +18,7 @@ const { current } = Astro.props;
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="/how-it-works/" aria-current={current === 'how' ? 'page' : undefined}>How it works</a>
       <a href="/technical-information/" aria-current={current === 'technical' ? 'page' : undefined}>Technical information</a>
+      <a href="/faq/" aria-current={current === 'faq' ? 'page' : undefined}>FAQ</a>
       <a href="/docs/">Documentation</a>
       <a class="nav-gh" href="https://github.com/albiexai/synth-city">Open source on GitHub</a>
     </nav>
