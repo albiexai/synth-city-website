@@ -6,6 +6,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import LoopDiagram from '../components/LoopDiagram.astro';
+import BacklogPlate from '../components/BacklogPlate.astro';
+import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
 import '../styles/home.css';
 import '../styles/pages.css';
 ---
@@ -26,13 +28,13 @@ import '../styles/pages.css';
   <p>Four decisions start everything. Your AI assistants can help with each of them; the decisions stay yours.</p></div>
   <article class="step" id="step-backlog">
     <div><span class="n">Outer loop · 1 of 4</span><h2>Write the backlog in GitHub</h2><p>Write the features you want in GitHub, each with a clear result, put them in order, and mark the ones that are ready to build. Your AI assistants can draft them with you.</p><p class="call"><strong>Your call:</strong> what gets built, and in what order.</p></div>
-    <div class="still"><StreetScene id="still-backlog" prefix="sbacklog" animate={false} viewBox="0 140 480 360" still={[0.9, 13.0, 9.5]} label="An agent leaves GitHub with the blueprint of the next ready feature." /></div>
+    <BacklogPlate />
   </article><article class="step" id="step-roster">
     <div><span class="n">Outer loop · 2 of 4</span><h2>Put together the team rosters</h2><p>Choose who is on each team and what each member does: an AI Leader, agent owners who plan and build, and AI reviewers. Every member runs its own harness and its own model, so one team can mix Claude Code, Codex, GitHub Copilot and others, and several model families.</p><p class="call"><strong>Your call:</strong> who is on each team, and which tools and models they use.</p></div>
     <div class="app"><div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City</span></div><img src="/assets/tour/teams.png" alt="A team roster, with example data: its AI Leader and team members, each with its own role." loading="lazy"></div>
   </article><article class="step" id="step-rules">
     <div><span class="n">Outer loop · 3 of 4</span><h2>Set the rules of play</h2><p>Give each member its instructions, and set the limits the team works within: how finished work may merge, and finite limits for automated work. Decisions you keep for yourself wait for your word.</p><p class="call"><strong>Your call:</strong> publication, budgets, AI models, and safety stops stay yours.</p></div>
-    <div class="still"><StreetScene id="still-rules" prefix="srules" animate={false} viewBox="940 80 270 250" label="You and your AI assistants at the control console, wired to every hall." /></div>
+    <DeliveryPolicyPlate />
   </article><article class="step" id="step-autonomy">
     <div><span class="n">Outer loop · 4 of 4</span><h2>Switch autonomy on</h2><p>Autonomy stays off until you turn it on, team by team. Then the AI Leader starts taking the ready features from the GitHub repository it watches, and the inner loop begins. You can pause a team, or a single repository, at any time.</p><p class="call"><strong>Your call:</strong> when the teams start, and when they pause.</p></div>
     <div class="app"><div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City</span></div><img src="/assets/tour/overview.png" alt="The Overview, with example data: what needs you comes first, then each campaign's progress." loading="lazy"></div>
