@@ -1,0 +1,51 @@
+---
+// Illustrative Agent Bridge Team lanes plate for Technical information (#see).
+// Uses synthetic example/sample-app Release crew sessions locked read-only.
+---
+
+<div
+  class="app plate-ui plate-dark"
+  role="img"
+  aria-label="Example Agent Bridge Team lanes view for Release crew showing two live read-only agent terminals side by side: L1 Leader on Claude Code and B1 Backend on Codex."
+>
+  <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
+  <div class="bridge-body" aria-hidden="true">
+    <div class="bridge-top">
+      <span class="bridge-name">Release crew &middot; 2 live</span>
+      <div class="bridge-chips">
+        <span class="b-chip ro">Read-only</span>
+        <span class="b-chip">Ctrl+Space</span>
+      </div>
+    </div>
+    <div class="lanes">
+      <div class="lane">
+        <div class="lane-head"><span>L1 Leader</span><span class="prov">Claude Code</span></div>
+        <div class="lane-log">
+          <div class="ok">&#10003; Plan approved for #142</div>
+          <div class="dim">&nbsp;&nbsp;scope: 3 files &middot; tests req.</div>
+          <div class="act">&rarr; Checking PR #148 checks</div>
+          <div>&nbsp;&nbsp;backend-tests: <span class="ok">pass</span></div>
+          <div>&nbsp;&nbsp;frontend-build: <span class="ok">pass</span></div>
+          <div class="warn">&bull; Awaiting R1 exact-head</div>
+          <div class="dim">Session bound &middot; tmux %12</div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane-head"><span>B1 Backend</span><span class="prov">Codex</span></div>
+        <div class="lane-log">
+          <div class="dim">$ pytest tests/webhooks</div>
+          <div class="ok">14 passed in 1.82s</div>
+          <div class="dim">$ git push origin feat/142</div>
+          <div class="act">&rarr; Pushed head a8f31c</div>
+          <div>&rarr; Sent handover via</div>
+          <div>&nbsp;&nbsp;Agent Mail to R1</div>
+          <div class="dim">Session bound &middot; tmux %14</div>
+        </div>
+      </div>
+    </div>
+    <div class="bridge-foot">
+      <span>Ctrl+Space: 1&ndash;4 focus pane &middot; r interactive</span>
+      <span>Up to 4 live lanes per team</span>
+    </div>
+  </div>
+</div>

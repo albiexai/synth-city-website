@@ -1,0 +1,94 @@
+---
+// Flat Transit Enamel architecture and trust-boundary diagram for Technical
+// information (#need). Uses the same flat stroke, corner-radius and palette
+// vocabulary as LoopDiagram.astro with zero external requests.
+---
+
+<div class="ti-diagram">
+  <svg
+    viewBox="0 0 640 430"
+    role="img"
+    aria-label="Architecture and trust boundary diagram: Albiex Synth City, local Git workspaces, and local Agent CLIs all stay inside your machine, communicating outbound only with your GitHub repositories and your own AI model providers. Nothing is sent to Albiex."
+  >
+    <defs>
+      <marker id="tb-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#101A26" />
+      </marker>
+      <marker id="tb-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#3D5A80" />
+      </marker>
+    </defs>
+
+    <!-- Local machine perimeter -->
+    <rect x="14" y="16" width="384" height="356" rx="12" fill="#F7F5F0" stroke="#3D5A80" stroke-width="2" stroke-dasharray="7 5" />
+    <text x="32" y="42" class="tb-zone">YOUR MACHINE</text>
+    <text x="380" y="42" text-anchor="end" class="tb-tag">Local host · no Docker</text>
+
+    <!-- Connectors inside perimeter -->
+    <line x1="112" y1="156" x2="112" y2="195" stroke="#101A26" stroke-width="2" marker-start="url(#tb-arr)" marker-end="url(#tb-arr)" />
+    <line x1="300" y1="156" x2="300" y2="195" stroke="#101A26" stroke-width="2" marker-start="url(#tb-arr)" marker-end="url(#tb-arr)" />
+    <line x1="218" y1="255" x2="195" y2="255" stroke="#101A26" stroke-width="2" marker-end="url(#tb-arr)" />
+
+    <!-- Outbound connectors crossing perimeter -->
+    <line x1="382" y1="112" x2="454" y2="112" stroke="#3D5A80" stroke-width="2.2" marker-start="url(#tb-slate)" marker-end="url(#tb-slate)" />
+    <rect x="404" y="88" width="42" height="18" rx="4" fill="#FFFFFF" />
+    <text x="425" y="101" text-anchor="middle" class="tb-wire">HTTPS</text>
+
+    <line x1="382" y1="255" x2="454" y2="255" stroke="#3D5A80" stroke-width="2.2" marker-start="url(#tb-slate)" marker-end="url(#tb-slate)" />
+    <rect x="409" y="231" width="32" height="18" rx="4" fill="#FFFFFF" />
+    <text x="425" y="244" text-anchor="middle" class="tb-wire">API</text>
+
+    <!-- Synth City controller -->
+    <rect x="32" y="60" width="348" height="94" rx="10" fill="#FFFFFF" />
+    <path d="M32 67 a7 7 0 0 1 7 -7 h334 a7 7 0 0 1 7 7 v0 h-348 z" fill="#1B2A3E" />
+    <rect x="32" y="60" width="348" height="94" rx="10" fill="none" stroke="#101A26" stroke-width="1.5" />
+    <text x="48" y="96" class="tb-title">Synth City</text>
+    <text x="48" y="116" class="tb-sub">FastAPI · React UI · Local SQLite</text>
+    <text x="48" y="138" class="tb-line">Work dashboard, merge rules, Agent Mail &amp; Agent Bridge</text>
+
+    <!-- Local Git workspaces -->
+    <rect x="32" y="198" width="160" height="114" rx="10" fill="#FFFFFF" />
+    <path d="M32 205 a7 7 0 0 1 7 -7 h146 a7 7 0 0 1 7 7 v0 h-160 z" fill="#D97706" />
+    <rect x="32" y="198" width="160" height="114" rx="10" fill="none" stroke="#101A26" stroke-width="1.5" />
+    <text x="46" y="232" class="tb-title-sm">Workspaces</text>
+    <text x="46" y="252" class="tb-sub">Isolated per team</text>
+    <text x="46" y="276" class="tb-line">Local repo copies,</text>
+    <text x="46" y="294" class="tb-line">branches &amp; test runs</text>
+
+    <!-- Agent CLIs & tmux -->
+    <rect x="220" y="198" width="160" height="114" rx="10" fill="#FFFFFF" />
+    <path d="M220 205 a7 7 0 0 1 7 -7 h146 a7 7 0 0 1 7 7 v0 h-160 z" fill="#0D9488" />
+    <rect x="220" y="198" width="160" height="114" rx="10" fill="none" stroke="#101A26" stroke-width="1.5" />
+    <text x="234" y="232" class="tb-title-sm">Agent CLIs</text>
+    <text x="234" y="252" class="tb-sub">tmux · Your logins</text>
+    <text x="234" y="276" class="tb-line">Claude, Codex, Copilot,</text>
+    <text x="234" y="294" class="tb-line">OpenCode, Pi, Muse</text>
+
+    <!-- Two-user OS separation callout -->
+    <rect x="32" y="328" width="348" height="28" rx="6" fill="#EFEADF" stroke="#E3DED3" />
+    <text x="206" y="346" text-anchor="middle" class="tb-note">Optional: run controller and agents as separate Linux users</text>
+
+    <!-- External: GitHub -->
+    <rect x="458" y="60" width="168" height="106" rx="10" fill="#FFFFFF" />
+    <path d="M458 67 a7 7 0 0 1 7 -7 h154 a7 7 0 0 1 7 7 v0 h-168 z" fill="#7D8C96" />
+    <rect x="458" y="60" width="168" height="106" rx="10" fill="none" stroke="#101A26" stroke-width="1.5" />
+    <text x="472" y="94" class="tb-title-sm">Your GitHub</text>
+    <text x="472" y="114" class="tb-sub">Issues · PRs · CI</text>
+    <text x="472" y="137" class="tb-line">Ready labels, reviews,</text>
+    <text x="472" y="154" class="tb-line">checks &amp; merges</text>
+
+    <!-- External: AI providers -->
+    <rect x="458" y="198" width="168" height="114" rx="10" fill="#FFFFFF" />
+    <path d="M458 205 a7 7 0 0 1 7 -7 h154 a7 7 0 0 1 7 7 v0 h-168 z" fill="#5B7896" />
+    <rect x="458" y="198" width="168" height="114" rx="10" fill="none" stroke="#101A26" stroke-width="1.5" />
+    <text x="472" y="232" class="tb-title-sm">AI providers</text>
+    <text x="472" y="252" class="tb-sub">Direct from CLIs</text>
+    <text x="472" y="276" class="tb-line">Anthropic, OpenAI,</text>
+    <text x="472" y="294" class="tb-line">Bedrock, OpenRouter</text>
+
+    <!-- Privacy stamp -->
+    <rect x="14" y="388" width="612" height="30" rx="6" fill="#EFEADF" stroke="#E3DED3" />
+    <circle cx="170" cy="403" r="4" fill="#E4572E" />
+    <text x="328" y="407" text-anchor="middle" class="tb-note">No Albiex cloud  ·  No hosted accounts  ·  No telemetry</text>
+  </svg>
+</div>
