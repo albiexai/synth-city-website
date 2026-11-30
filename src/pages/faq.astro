@@ -75,7 +75,7 @@ import '../styles/pages.css';
     <article class="faq-item" id="stay-in-charge">
       <h3><a href="#stay-in-charge">How do I stay in charge? Can agents merge code without review?</a></h3>
       <p>Autonomy stays off until you turn it on, team by team, and you can pause any team or watched repository at any time.</p>
-      <p>Nothing ships unreviewed. For every issue, the builder proposes a plan that the AI Leader must approve before work begins; an independent AI reviewer — a different agent from the builder — must accept the exact commit head; all required CI checks must be green; and no review-hold label may be present. You choose human merge or automatic merge per repository, and set finite effort limits and daily merge caps.</p>
+      <p>Nothing ships unreviewed. For every issue, the builder proposes a plan that the AI Leader must approve before work begins; an independent AI reviewer — a different agent from the builder — must accept the exact commit head; all required CI checks must be green; and, if the repository names a review-hold label, that label must be absent. You choose human merge or automatic merge per repository, and set finite effort limits and daily merge caps.</p>
       <p class="links"><a class="quiet" href="/docs/autonomy">Read the autonomy guide</a><a class="quiet" href="/docs/guide/supervised-factory-playbook">Read the factory playbook</a></p>
     </article>
 
@@ -131,7 +131,7 @@ import '../styles/pages.css';
   <div class="faq-list">
     <article class="faq-item" id="migrating-from-claude-deck">
       <h3><a href="#migrating-from-claude-deck">I used Claude Deck before. How do I move to Synth City?</a></h3>
-      <p>Old <code>claudedeck.org</code> addresses and <code>adrirubio/claude-deck</code> repository links redirect automatically. Upgrading from v3.x keeps your existing database and settings intact — read the migration guide before starting v4 or newer.</p>
+      <p>Old <code>claudedeck.org</code> addresses and <code>adrirubio/claude-deck</code> repository links redirect automatically. Upgrading from Claude Deck v3.1 moves your teams, settings, history and backups automatically. Read the migration guide before you start v4 or newer.</p>
       <p class="links"><a class="quiet" href="/docs/guide/migration-v4">Read the migration guide</a></p>
     </article>
 
