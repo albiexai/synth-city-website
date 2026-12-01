@@ -1,8 +1,8 @@
 ---
-// Home page, ported from the approved v7d mockup in mockup order
-// (website-and-docs.md 4.2). The street scenes all mount through the
-// one shared scene module. First textual product mention uses the
-// full name (section 4.7): the plate key below.
+// Home page for Albiex Synth City.
+// Shares Transit Enamel tokens, header and footer from BaseLayout and
+// global.css. First textual product mention uses the full name
+// (Albiex Synth City) in the street plate key below.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import '../styles/home.css';
@@ -14,43 +14,59 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
   title="Albiex Synth City: Scale product velocity with self-directing AI teams"
   description="Choose what to build. Your AI teams organise the work among themselves, and you, the Director, stay in charge."
 >
-  <div class="wrap hero">
-    <div class="copy">
-      <span class="status"><i></i><span>Open source &middot; works with 6 AI<span class="st-wide"> coding</span> tools</span></span>
-      <h1>Scale product velocity with self&#8209;directing AI teams.</h1>
-      <p class="lede">Choose what to build. Your AI teams organise the work among themselves, and you, the Director, stay in charge.</p>
-      <div class="actions">
-        <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
-      </div>
+  <div class="hero-stage">
+    <div class="hero-aura" aria-hidden="true">
+      <video
+        class="bg-vid"
+        data-rate="0.75"
+        src="/assets/motion/halo-gradient.mp4"
+        poster="/assets/motion/halo-gradient-poster.webp"
+        muted
+        playsinline
+        loop
+        preload="auto"
+      ></video>
+      <div class="hero-scrim"></div>
     </div>
-    <figure class="plate" aria-labelledby="scene-cap">
-      <div class="plate-head">
-        <p id="scene-cap"><span class="cap-wide">Each feature gets its own AI team. Follow the blue parcel from plan to merged.</span><span class="cap-phone">Each feature gets its own AI team. Here, a parcel reaches Verify while you supervise from your console.</span></p>
-        <div class="plate-tools">
-          <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Albiex Synth City control</li></ul>
-          <button class="playpause" type="button" aria-controls="street">
-            <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
-            <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
-            <span>Pause</span>
-          </button>
+
+    <div class="wrap hero">
+      <div class="copy">
+        <span class="status"><i></i><span>Open source &middot; works with 6 AI<span class="st-wide"> coding</span> tools</span></span>
+        <h1>Scale product velocity with self&#8209;directing AI teams.</h1>
+        <p class="lede">Choose what to build. Your AI teams organise the work among themselves, and you, the Director, stay in charge.</p>
+        <div class="actions">
+          <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
         </div>
       </div>
-      <div class="frame">
-        <StreetScene
-          id="street"
-          prefix="hero"
-          hero
-          label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel"
-        />
-        <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
-      </div>
-    </figure>
+      <figure class="plate" aria-labelledby="scene-cap">
+        <div class="plate-head">
+          <p id="scene-cap"><span class="cap-wide">Each feature gets its own AI team. Follow the blue parcel from plan to merged.</span><span class="cap-phone">Each feature gets its own AI team. Here, a parcel reaches Verify while you supervise from your console.</span></p>
+          <div class="plate-tools">
+            <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Albiex Synth City control</li></ul>
+            <button class="playpause" type="button" aria-controls="street">
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+              <span>Pause</span>
+            </button>
+          </div>
+        </div>
+        <div class="frame">
+          <StreetScene
+            id="street"
+            prefix="hero"
+            hero
+            label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel"
+          />
+          <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
+        </div>
+      </figure>
+    </div>
   </div>
 
   <section id="dashboard"><div class="wrap">
-    <h2>Every feature and every team, on one screen</h2>
-    <p class="intro">See which feature each team is on, what it is waiting for, and where you are needed. The capture below uses example data.</p>
+    <h2 data-reveal>Every feature and every team, on one screen</h2>
+    <p class="intro" data-reveal>See which feature each team is on, what it is waiting for, and where you are needed. The capture below uses example data.</p>
     <div class="app">
       <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
       <div class="shot"><img src="/assets/work-active.png" alt="The Work view: four features, each with its team, its state (queued, needs review, needs attention, in progress), its owner and when it last changed." width="1280" height="800" /></div>
@@ -58,22 +74,22 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
   </div></section>
 
   <section id="tools"><div class="wrap">
-    <h2>Works with the AI tools you already pay for</h2>
-    <p class="intro">Each AI team member runs on a coding tool you already use, on your own machine and signed in with your own subscriptions.</p>
-    <ul class="tools"><li><img src="/assets/icons/claude-code.svg" alt="" width="32" height="32" /><span>Claude Code</span></li><li><img src="/assets/icons/openai-icon.svg" alt="" width="32" height="32" /><span>Codex</span></li><li><img src="/assets/icons/github-copilot.svg" alt="" width="32" height="32" /><span>GitHub Copilot</span></li><li><img src="/assets/icons/opencode-icon.svg" alt="" width="32" height="32" /><span>OpenCode 2</span></li><li class="typed"><span>Pi</span></li><li class="typed"><span>Muse Code</span></li><li class="typed"><span>Antigravity CLI (preview)</span></li></ul>
-    <p class="more">More tools are on the way.</p>
+    <h2 data-reveal>Works with the AI tools you already pay for</h2>
+    <p class="intro" data-reveal>Each AI team member runs on a coding tool you already use, on your own machine and signed in with your own subscriptions.</p>
+    <ul class="tools" data-reveal><li><img src="/assets/icons/claude-code.svg" alt="" width="32" height="32" /><span>Claude Code</span></li><li><img src="/assets/icons/openai-icon.svg" alt="" width="32" height="32" /><span>Codex</span></li><li><img src="/assets/icons/github-copilot.svg" alt="" width="32" height="32" /><span>GitHub Copilot</span></li><li><img src="/assets/icons/opencode-icon.svg" alt="" width="32" height="32" /><span>OpenCode 2</span></li><li class="typed"><span>Pi</span></li><li class="typed"><span>Muse Code</span></li><li class="typed"><span>Antigravity CLI (preview)</span></li></ul>
+    <p class="more" data-reveal>More tools are on the way.</p>
   </div></section>
 
   <section id="yours"><div class="wrap split">
     <div>
-      <h2>You decide, they deliver</h2>
+      <h2 data-reveal>You decide, they deliver</h2>
       <ol class="ledger">
-        <li><span class="n">01</span><p>You, the Director, write the features in GitHub and choose who builds them.</p></li>
-        <li><span class="n">02</span><p>You supervise every team with your AI assistants.</p></li>
-        <li><span class="n">03</span><p>You decide whether the results meet your goals.</p></li>
+        <li data-reveal style="--rd:0ms"><span class="n">01</span><p>You, the Director, write the features in GitHub and choose who builds them.</p></li>
+        <li data-reveal style="--rd:110ms"><span class="n">02</span><p>You supervise every team with your AI assistants.</p></li>
+        <li data-reveal style="--rd:220ms"><span class="n">03</span><p>You decide whether the results meet your goals.</p></li>
       </ol>
     </div>
-    <div class="still">
+    <div class="still" data-reveal>
       <img
         src="/assets/illustrations/director-balcony.webp"
         alt="The Director at a glass observation balcony overseeing Synth City workshops, elevated transit line and synthetic teams carrying parcels"
@@ -85,24 +101,203 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     </div>
   </div></section>
 
-  <section id="close" class="closing"><div class="wrap split">
-    <div>
-      <h2 class="big">Ready to watch your features become finished products?</h2>
-      <p class="promise">Free and open source under the MIT licence. It runs on your machine, with the AI tools you already use.</p>
-      <div class="actions">
-        <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
+  <section id="close" class="closing">
+    <div class="close-bg" aria-hidden="true">
+      <video
+        class="bg-vid"
+        data-rate="0.82"
+        data-seam-fade="1"
+        src="/assets/motion/model-city.mp4"
+        poster="/assets/motion/model-city-poster.webp"
+        muted
+        playsinline
+        preload="metadata"
+      ></video>
+      <div class="close-scrim"></div>
+    </div>
+    <button class="playpause motion-pause" type="button" data-pauses="close">
+      <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+      <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+      <span>Pause</span>
+    </button>
+    <div class="wrap">
+      <div class="close-copy">
+        <h2 class="big" data-reveal>Ready to watch your features become finished products?</h2>
+        <p class="promise" data-reveal>Free and open source under the MIT licence. It runs on your machine, with the AI tools you already use.</p>
+        <div class="actions" data-reveal>
+          <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
+        </div>
       </div>
     </div>
-    <div class="still">
-      <img
-        src="/assets/illustrations/city-skyline-rail.webp"
-        alt="Synth City skyline at dusk with warm lit workshop windows and an express transit train gliding into the terminus hall"
-        width="1200"
-        height="896"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  </div></section>
+  </section>
 </BaseLayout>
+
+<script>
+  // Home daylight motion: fail-safe scroll reveals, off-screen video pause,
+  // seamless loop crossfade for the Model City finale, and scroll-perspective
+  // settle on the Work dashboard. Completely disabled under reduced motion.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.bg-vid'));
+
+  function attachSeamLoop(video: HTMLVideoElement) {
+    video.loop = false;
+    let raf = 0;
+    let fading = false;
+    const fadeTo = (target: number, ms = 380) => {
+      cancelAnimationFrame(raf);
+      const from = parseFloat(video.style.opacity || '1');
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - t0) / ms, 1);
+        video.style.opacity = String(from + (target - from) * p);
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration || fading) return;
+      if (video.duration - video.currentTime <= 0.42) {
+        fading = true;
+        fadeTo(0.18, 380);
+      }
+    });
+    video.addEventListener('ended', () => {
+      video.currentTime = 0;
+      fading = false;
+      if (video.dataset.userPaused !== '1') video.play().catch(() => {});
+      fadeTo(1, 420);
+    });
+  }
+
+  // WCAG 2.2.2: each looping video has a pause control. The hero's existing street pause button also pauses the
+  // halo video; the closing band has its own button. A paused video stays paused off and on screen.
+  const setPaused = (v: HTMLVideoElement, paused: boolean) => {
+    v.dataset.userPaused = paused ? '1' : '';
+    if (paused) v.pause();
+    else if (!reduced) v.play().catch(() => {});
+  };
+  const heroVideo = document.querySelector<HTMLVideoElement>('.hero-aura video');
+  const heroButton = document.querySelector<HTMLButtonElement>('.plate .playpause');
+  if (heroVideo && heroButton) {
+    new MutationObserver(() => setPaused(heroVideo, heroButton.classList.contains('is-paused')))
+      .observe(heroButton, { attributes: true, attributeFilter: ['class'] });
+  }
+  const closeVideo = document.querySelector<HTMLVideoElement>('#close video');
+  const closeButton = document.querySelector<HTMLButtonElement>('.motion-pause');
+  if (closeVideo && closeButton) {
+    closeButton.addEventListener('click', () => {
+      const paused = !closeButton.classList.contains('is-paused');
+      closeButton.classList.toggle('is-paused', paused);
+      closeButton.setAttribute('aria-pressed', String(paused));
+      const label = closeButton.querySelector('span');
+      if (label) label.textContent = paused ? 'Play' : 'Pause';
+      setPaused(closeVideo, paused);
+    });
+    if (reduced) closeButton.hidden = true; // nothing moves, so there is nothing to pause
+  }
+
+  if (reduced) {
+    videos.forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  } else {
+    document.documentElement.classList.add('home-motion');
+
+    // Off-screen video playback management
+    const vidIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting && v.dataset.userPaused !== '1') {
+            v.playbackRate = parseFloat(v.dataset.rate || '1');
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { threshold: 0.04 }
+    );
+
+    videos.forEach((v) => {
+      v.muted = true;
+      v.playsInline = true;
+      const rate = parseFloat(v.dataset.rate || '1');
+      v.addEventListener('loadedmetadata', () => {
+        v.playbackRate = rate;
+      });
+      if (v.dataset.seamFade === '1') attachSeamLoop(v);
+      vidIO.observe(v);
+    });
+
+    // Fail-safe viewport-triggered editorial reveals
+    const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const revealIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    );
+    reveals.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) {
+        el.classList.add('is-in');
+      } else {
+        revealIO.observe(el);
+      }
+    });
+
+    // Scroll-perspective settle on #dashboard .app + active ledger tracking
+    const dashApp = document.querySelector<HTMLElement>('#dashboard .app');
+    const ledgerItems = Array.from(document.querySelectorAll<HTMLElement>('#yours .ledger li'));
+    let ticking = false;
+
+    const updateScroll = () => {
+      ticking = false;
+      const vh = window.innerHeight || 860;
+
+      if (dashApp) {
+        const r = dashApp.getBoundingClientRect();
+        const raw = (vh - r.top) / (vh * 0.68);
+        const t = Math.max(0, Math.min(1, raw));
+        const eased = 1 - Math.pow(1 - t, 3);
+        dashApp.style.setProperty('--dash-rx', `${((1 - eased) * 7.5).toFixed(2)}deg`);
+        dashApp.style.setProperty('--dash-s', `${(0.955 + eased * 0.045).toFixed(4)}`);
+        dashApp.style.setProperty('--dash-y', `${((1 - eased) * 26).toFixed(1)}px`);
+      }
+
+      if (ledgerItems.length) {
+        const mid = vh * 0.52;
+        let best = ledgerItems[0];
+        let bestDist = Infinity;
+        ledgerItems.forEach((li) => {
+          const r = li.getBoundingClientRect();
+          const d = Math.abs((r.top + r.bottom) / 2 - mid);
+          if (d < bestDist) {
+            bestDist = d;
+            best = li;
+          }
+        });
+        ledgerItems.forEach((li) => li.classList.toggle('is-active', li === best));
+      }
+    };
+
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    updateScroll();
+  }
+</script>
