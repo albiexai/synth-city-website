@@ -98,6 +98,7 @@ body {
   background: var(--fog);
   color: var(--body);
   font: 400 17px/1.6 var(--sans);
+  overflow-x: clip;
 }
 
 a {
@@ -256,6 +257,28 @@ footer.site-footer .divider {
   display: block;
   width: 100%;
   height: 31px;
+}
+
+@keyframes window-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+footer.site-footer .divider rect[fill='#E4572E'] {
+  animation: window-breathe 4.6s ease-in-out infinite;
+}
+
+footer.site-footer .divider rect[fill='#E4572E']:nth-of-type(even) {
+  animation-delay: 2.1s;
+}
+
+footer.site-footer .divider rect[fill='#5B7896'] {
+  animation: window-breathe 6.2s ease-in-out 1.4s infinite;
 }
 
 footer.site-footer .row {
