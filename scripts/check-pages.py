@@ -41,12 +41,14 @@ class Page(html.parser.HTMLParser):
         if tag == "style":
             self._in_style = True
         attributes = dict(attrs)
-        for name in ("href", "src"):
+        rel = (attributes.get("rel") or "").lower().split()
+        for name in ("href", "src", "poster"):
             value = attributes.get(name)
             if value:
-                # Resource loads (link, script, img) must be self-hosted.
-                # Plain <a> navigation links may point off-site.
-                self.refs.append((tag, value))
+                # Resource loads (link, script, img, video) must be self-hosted.
+                # Plain <a> navigation links and <link rel="canonical"> metadata
+                # may point off-site.
+                self.refs.append((tag, rel, value))
         if tag == "meta" and attributes.get("name") == "robots":
             content = attributes.get("content", "")
             if "noindex" in content:
@@ -100,12 +102,14 @@ def main():
         if parser.robots_noindex:
             errors.append(f"{relative}: production page carries a noindex robots meta")
 
-        for tag, ref in parser.refs:
+        for tag, rel, ref in parser.refs:
             if ref.startswith("#"):
                 continue
             parts = urllib.parse.urlsplit(ref)
             if parts.scheme or parts.netloc:
-                if tag in ("link", "script", "img"):
+                if tag == "link" and "canonical" in rel:
+                    continue
+                if tag in ("link", "script", "img", "video", "source"):
                     errors.append(f"{relative}: external request URL: {ref}")
                 continue
             if parts.scheme in ("mailto", "tel", "data"):

@@ -2,7 +2,7 @@
 // Home page for Albiex Synth City.
 // Shares Transit Enamel tokens, header and footer from BaseLayout and
 // global.css. First textual product mention uses the full name
-// (Albiex Synth City) in the street plate key below.
+// (Albiex Synth City) in the hero lede below.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import '../styles/home.css';
@@ -12,7 +12,8 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
 
 <BaseLayout
   title="Albiex Synth City: Scale product velocity with self-directing AI teams"
-  description="Choose what to build. Your AI teams organise the work among themselves, and you, the Director, stay in charge."
+  description="Albiex Synth City is a self-hosted control centre for your AI coding teams. Label features in GitHub, let teams plan, build and review them locally, and stay in charge as Director."
+  canonicalPath="/"
 >
   <div class="hero-stage">
     <div class="hero-aura" aria-hidden="true">
@@ -31,9 +32,9 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
 
     <div class="wrap hero">
       <div class="copy">
-        <span class="status"><i></i><span>Open source &middot; works with 6 AI<span class="st-wide"> coding</span> tools</span></span>
+        <span class="status"><i></i><span>Self&#8209;hosted &middot; MIT &middot; 6 active AI<span class="st-wide"> coding</span> harnesses</span></span>
         <h1>Scale product velocity with self&#8209;directing AI teams.</h1>
-        <p class="lede">Choose what to build. Your AI teams organise the work among themselves, and you, the Director, stay in charge.</p>
+        <p class="lede">Albiex Synth City runs on your machine above the coding tools you already use. Label features in GitHub, let your AI teams plan, build and review them, and stay in charge as Director.</p>
         <div class="actions">
           <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
           <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
@@ -43,8 +44,8 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
         <div class="plate-head">
           <p id="scene-cap"><span class="cap-wide">Each feature gets its own AI team. Follow the blue parcel from plan to merged.</span><span class="cap-phone">Each feature gets its own AI team. Here, a parcel reaches Verify while you supervise from your console.</span></p>
           <div class="plate-tools">
-            <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Albiex Synth City control</li></ul>
-            <button class="playpause" type="button" aria-controls="street">
+            <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Synth City control</li></ul>
+            <button class="playpause" type="button" aria-controls="street" aria-label="Pause street animation and background">
               <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
               <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
               <span>Pause</span>
@@ -69,15 +70,41 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     <p class="intro" data-reveal>See which feature each team is on, what it is waiting for, and where you are needed. The capture below uses example data.</p>
     <div class="app">
       <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
-      <div class="shot"><img src="/assets/work-active.png" alt="The Work view: four features, each with its team, its state (queued, needs review, needs attention, in progress), its owner and when it last changed." width="1280" height="800" /></div>
+      <div class="shot"><img src="/assets/work-active.png" alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next." width="1280" height="800" loading="lazy" decoding="async" /></div>
     </div>
+    <ul class="home-pillars" data-reveal aria-label="Core guarantees">
+      <li>
+        <h3>Runs on your machine</h3>
+        <p>No Albiex cloud, no account and no telemetry. Code goes only to GitHub and your own AI providers.</p>
+      </li>
+      <li>
+        <h3>Nothing merges unreviewed</h3>
+        <p>Every feature passes Leader plan approval, an independent AI reviewer on the exact commit, and required CI.</p>
+      </li>
+      <li>
+        <h3>Autonomy stays off by default</h3>
+        <p>Arm each team deliberately, cap revisions and daily merges, and pause any repository in one click.</p>
+      </li>
+    </ul>
   </div></section>
 
   <section id="tools"><div class="wrap">
     <h2 data-reveal>Works with the AI tools you already pay for</h2>
-    <p class="intro" data-reveal>Each AI team member runs on a coding tool you already use, on your own machine and signed in with your own subscriptions.</p>
-    <ul class="tools" data-reveal><li><img src="/assets/icons/claude-code.svg" alt="" width="32" height="32" /><span>Claude Code</span></li><li><img src="/assets/icons/openai-icon.svg" alt="" width="32" height="32" /><span>Codex</span></li><li><img src="/assets/icons/github-copilot.svg" alt="" width="32" height="32" /><span>GitHub Copilot</span></li><li><img src="/assets/icons/opencode-icon.svg" alt="" width="32" height="32" /><span>OpenCode 2</span></li><li class="typed"><span>Pi</span></li><li class="typed"><span>Muse Code</span></li><li class="typed"><span>Antigravity CLI (preview)</span></li></ul>
-    <p class="more" data-reveal>More tools are on the way.</p>
+    <p class="intro" data-reveal>Each AI team member runs on a coding tool you already use, on your own machine and signed in with your own subscriptions — so a single team can mix providers and model families.</p>
+    <ul class="tools-grid" data-reveal>
+      <li><img src="/assets/icons/claude-code.svg" alt="" width="30" height="30" /><span>Claude Code</span></li>
+      <li><img src="/assets/icons/openai-icon.svg" alt="" width="30" height="30" /><span>Codex</span></li>
+      <li><img src="/assets/icons/github-copilot.svg" alt="" width="30" height="30" /><span>GitHub Copilot</span></li>
+      <li><img src="/assets/icons/opencode-icon.svg" alt="" width="30" height="30" /><span>OpenCode 2</span></li>
+      <li class="typed"><span>Pi</span></li>
+      <li class="typed"><span>Muse Code</span></li>
+      <li class="typed"><span>Antigravity CLI</span><em class="tool-tag">Preview</em></li>
+      <li class="tools-more"><span>More tools on the way</span></li>
+    </ul>
+    <p class="home-links" data-reveal>
+      <a class="quiet" href="/technical-information/">Read Technical information</a>
+      <a class="quiet" href="/faq/">Read the FAQ</a>
+    </p>
   </div></section>
 
   <section id="yours"><div class="wrap split">
@@ -115,7 +142,7 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       ></video>
       <div class="close-scrim"></div>
     </div>
-    <button class="playpause motion-pause" type="button" data-pauses="close">
+    <button class="playpause motion-pause" type="button" data-pauses="close" aria-pressed="false" aria-label="Pause closing city video">
       <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
       <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
       <span>Pause</span>
@@ -180,8 +207,14 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
   const heroVideo = document.querySelector<HTMLVideoElement>('.hero-aura video');
   const heroButton = document.querySelector<HTMLButtonElement>('.plate .playpause');
   if (heroVideo && heroButton) {
-    new MutationObserver(() => setPaused(heroVideo, heroButton.classList.contains('is-paused')))
-      .observe(heroButton, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => {
+      const paused = heroButton.classList.contains('is-paused');
+      heroButton.setAttribute(
+        'aria-label',
+        paused ? 'Play street animation and background' : 'Pause street animation and background'
+      );
+      setPaused(heroVideo, paused);
+    }).observe(heroButton, { attributes: true, attributeFilter: ['class'] });
   }
   const closeVideo = document.querySelector<HTMLVideoElement>('#close video');
   const closeButton = document.querySelector<HTMLButtonElement>('.motion-pause');
@@ -190,6 +223,7 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       const paused = !closeButton.classList.contains('is-paused');
       closeButton.classList.toggle('is-paused', paused);
       closeButton.setAttribute('aria-pressed', String(paused));
+      closeButton.setAttribute('aria-label', paused ? 'Play closing city video' : 'Pause closing city video');
       const label = closeButton.querySelector('span');
       if (label) label.textContent = paused ? 'Play' : 'Pause';
       setPaused(closeVideo, paused);

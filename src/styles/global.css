@@ -90,7 +90,7 @@
 }
 
 html {
-  scroll-padding-top: var(--head);
+  scroll-padding-top: calc(var(--head) + 20px);
 }
 
 body {
@@ -104,6 +104,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 ::selection {

@@ -21,8 +21,9 @@ CHECKER = ROOT / "scripts" / "check-pages.py"
 
 HTML = """<!doctype html>
 <html><head>
+<link rel="canonical" href="https://albiex.org/">
 <link rel="stylesheet" href="/assets/style.css">
-</head><body><a href="/docs/guide/installation">installation guide</a></body></html>
+</head><body><video src="/assets/clip.mp4" poster="/assets/clip-poster.webp"></video><a href="/docs/guide/installation">installation guide</a></body></html>
 """
 
 CSS = "@font-face { font-family: 'Fixture'; src: url('/fonts/fixture.woff2') format('woff2'); }\n"
@@ -43,6 +44,8 @@ def build_fixture(base):
     (dist / "fonts").mkdir()
     (dist / "index.html").write_text(HTML, encoding="utf-8")
     (dist / "assets" / "style.css").write_text(CSS, encoding="utf-8")
+    (dist / "assets" / "clip.mp4").write_bytes(b"mp4")
+    (dist / "assets" / "clip-poster.webp").write_bytes(b"webp")
     (dist / "fonts" / "fixture.woff2").write_bytes(b"fixture")
     (dist / "fonts" / "LICENSE-OFL.txt").write_text(
         "SIL Open Font License fixture\n", encoding="utf-8"
@@ -99,6 +102,21 @@ def main():
         code, out = run_checker(dist)
         if code == 0:
             failures.append("external CSS url() must fail, got success")
+
+        dist = build_fixture(base / "missing-poster")
+        (dist / "assets" / "clip-poster.webp").unlink()
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("missing video poster must fail, got success")
+
+        dist = build_fixture(base / "external-stylesheet")
+        (dist / "index.html").write_text(
+            HTML.replace("/assets/style.css", "https://example.com/style.css"),
+            encoding="utf-8",
+        )
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("external stylesheet link must fail, got success")
 
     for failure in failures:
         print("FAIL", failure)
