@@ -814,3 +814,8 @@ h2 {
     max-width: none;
   }
 }
+
+/* Pause control for the closing band video (WCAG 2.2.2) */
+.closing { position: relative; }
+.motion-pause { position: absolute; right: 24px; bottom: 20px; z-index: 3; }
+@media (max-width: 720px) { .motion-pause { right: 16px; bottom: 14px; } }

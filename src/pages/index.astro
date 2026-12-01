@@ -115,6 +115,11 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       ></video>
       <div class="close-scrim"></div>
     </div>
+    <button class="playpause motion-pause" type="button" data-pauses="close">
+      <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+      <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+      <span>Pause</span>
+    </button>
     <div class="wrap">
       <div class="close-copy">
         <h2 class="big" data-reveal>Ready to watch your features become finished products?</h2>
@@ -160,9 +165,36 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     video.addEventListener('ended', () => {
       video.currentTime = 0;
       fading = false;
-      video.play().catch(() => {});
+      if (video.dataset.userPaused !== '1') video.play().catch(() => {});
       fadeTo(1, 420);
     });
+  }
+
+  // WCAG 2.2.2: each looping video has a pause control. The hero's existing street pause button also pauses the
+  // halo video; the closing band has its own button. A paused video stays paused off and on screen.
+  const setPaused = (v: HTMLVideoElement, paused: boolean) => {
+    v.dataset.userPaused = paused ? '1' : '';
+    if (paused) v.pause();
+    else if (!reduced) v.play().catch(() => {});
+  };
+  const heroVideo = document.querySelector<HTMLVideoElement>('.hero-aura video');
+  const heroButton = document.querySelector<HTMLButtonElement>('.plate .playpause');
+  if (heroVideo && heroButton) {
+    new MutationObserver(() => setPaused(heroVideo, heroButton.classList.contains('is-paused')))
+      .observe(heroButton, { attributes: true, attributeFilter: ['class'] });
+  }
+  const closeVideo = document.querySelector<HTMLVideoElement>('#close video');
+  const closeButton = document.querySelector<HTMLButtonElement>('.motion-pause');
+  if (closeVideo && closeButton) {
+    closeButton.addEventListener('click', () => {
+      const paused = !closeButton.classList.contains('is-paused');
+      closeButton.classList.toggle('is-paused', paused);
+      closeButton.setAttribute('aria-pressed', String(paused));
+      const label = closeButton.querySelector('span');
+      if (label) label.textContent = paused ? 'Play' : 'Pause';
+      setPaused(closeVideo, paused);
+    });
+    if (reduced) closeButton.hidden = true; // nothing moves, so there is nothing to pause
   }
 
   if (reduced) {
@@ -178,7 +210,7 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       (entries) => {
         entries.forEach((entry) => {
           const v = entry.target as HTMLVideoElement;
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && v.dataset.userPaused !== '1') {
             v.playbackRate = parseFloat(v.dataset.rate || '1');
             v.play().catch(() => {});
           } else {
