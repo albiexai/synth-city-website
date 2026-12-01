@@ -1,7 +1,6 @@
 ---
-// One shared layout for every page (website-and-docs.md section 4.2):
-// shared head, design tokens stylesheet, header and footer.
-// Go-live (v4.0.0): the preview-only noindex directive is removed.
+// One shared layout for every page: shared head, design tokens stylesheet,
+// social sharing metadata, font preloads, header and footer.
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -10,9 +9,13 @@ interface Props {
   title: string;
   description?: string;
   current?: 'how' | 'technical' | 'faq';
+  canonicalPath?: string;
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, canonicalPath } = Astro.props;
+const siteOrigin = 'https://albiex.org';
+const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : undefined;
+const ogImage = `${siteOrigin}/assets/og-card.png`;
 ---
 
 <!doctype html>
@@ -20,8 +23,25 @@ const { title, description, current } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f0" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content="Albiex Synth City" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Albiex Synth City — Scale product velocity with self-directing AI teams" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk-latin-400-normal.woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

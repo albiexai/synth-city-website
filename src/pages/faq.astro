@@ -12,6 +12,7 @@ import '../styles/pages.css';
   title="FAQ — Albiex Synth City"
   description="Frequently asked questions about Albiex Synth City: why the name, how AI teams stay under your authority, supported harnesses, local credentials, and moving from Claude Deck."
   current="faq"
+  canonicalPath="/faq/"
 >
 
 <div class="wrap page-intro">
@@ -35,7 +36,7 @@ import '../styles/pages.css';
     <article class="faq-item" id="why-synth-city">
       <h3><a href="#why-synth-city">Why is it called Synth City?</a></h3>
       <p>Synth City started life as <em>Claude Deck</em>, a configuration UI for Claude Code. As the project grew into a multi-provider software factory — orchestrating Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI side by side — the old name no longer fit, and rightly belonged to Anthropic's ecosystem rather than a multi-agent platform.</p>
-      <p>The new name is a nod to classic science fiction, from Philip K. Dick's <em>Do Androids Dream of Electric Sheep?</em> and <em>Blade Runner</em> to the broader idea of "synths" — synthetic workers. Except instead of a chaotic dystopia, Synth City is built as the opposite: a calm, well-governed city for coding agents. Every synth gets its own workspace, a mailbox, a clear role and visible rules — while you remain the Director in charge.</p>
+      <p>The new name is a nod to classic science fiction, from Philip K. Dick's <em>Do Androids Dream of Electric Sheep?</em> and <em>Blade Runner</em> to the broader idea of &ldquo;synths&rdquo; — synthetic workers. Except instead of a chaotic dystopia, Synth City is built as the opposite: a calm, well-governed city for coding agents. Every synth gets its own workspace, a mailbox, a clear role and visible rules — while you remain the Director in charge.</p>
     </article>
 
     <article class="faq-item" id="what-is-synth-city">
@@ -149,16 +150,27 @@ import '../styles/pages.css';
   </div>
 </div></section>
 
-<section id="next" class="read"><div class="wrap">
+<section id="next" class="ti-band"><div class="wrap">
   <h2>Where to go next</h2>
-  <p>Explore how the two loops fit together, or jump straight into the documentation.</p>
-  <ul class="next">
-    <li><a class="quiet" href="/how-it-works/">How it works</a></li>
-    <li><a class="quiet" href="/technical-information/">Technical information</a></li>
-    <li><a class="quiet" href="/docs/">Docs home</a></li>
-    <li><a class="quiet" href="/docs/guide/installation">Installation guide</a></li>
-    <li><a class="quiet" href="/docs/guide/glossary">Glossary</a></li>
-  </ul>
+  <div class="ti-handoff">
+    <div>
+      <h3>See how the factory works</h3>
+      <p>Walk through the outer and inner loops visually, or browse the complete product glossary.</p>
+      <ul class="ti-handoff-links">
+        <li><a class="quiet" href="/how-it-works/">See how it works</a></li>
+        <li><a class="quiet" href="/docs/guide/glossary">Glossary</a></li>
+        <li><a class="quiet" href="/docs/">Docs home</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ready to evaluate or install?</h3>
+      <p>Inspect the privacy boundary, supported harnesses and four-step local installation.</p>
+      <div class="actions">
+        <a class="btn" href="/technical-information/">Technical information <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/docs/guide/installation">Installation guide</a>
+      </div>
+    </div>
+  </div>
 </div></section>
 
 </BaseLayout>

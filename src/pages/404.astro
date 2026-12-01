@@ -1,0 +1,22 @@
+---
+// Branded 404 page served automatically by Cloudflare Pages (dist/404.html).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/home.css';
+import '../styles/pages.css';
+---
+
+<BaseLayout
+  title="Page not found — Albiex Synth City"
+  description="The page you requested could not be found on the Albiex Synth City website."
+>
+  <div class="wrap not-found">
+    <h1>Page not found</h1>
+    <p class="lede">That address is not on the map — the page may have moved or the link may have a typo. Here are the main pages for Albiex Synth City:</p>
+    <div class="actions">
+      <a class="btn" href="/">Back to home <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn ghost" href="/how-it-works/">How it works</a>
+      <a class="btn ghost" href="/technical-information/">Technical information</a>
+      <a class="btn ghost" href="/docs/">Documentation</a>
+    </div>
+  </div>
+</BaseLayout>

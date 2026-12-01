@@ -239,5 +239,10 @@ pre.term-body{margin:0;padding:22px 24px;font:500 13.5px/1.75 var(--mono);backgr
 .ti-handoff p{font-size:17px;margin:0;max-width:44ch;color:var(--muted)}
 .ti-handoff .actions{justify-content:flex-start;margin-top:22px}
 .ti-handoff-links{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:16px}
+.share-quote{font:400 clamp(21px,2vw,25px)/1.32 var(--serif)!important;color:var(--graphite)!important;max-width:34ch!important}
+.not-found{padding-top:112px;padding-bottom:96px}
+.not-found h1{margin:0 0 14px}
+.not-found .lede{margin:0 0 28px;max-width:52ch}
+.not-found .actions{justify-content:flex-start}
 @media (max-width:1020px){.ti-specs{grid-template-columns:1fr 1fr}.ti-specs li:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--rule)}.ti-specs li:nth-child(4){border-top:1px solid var(--rule)}.ti-split,.ti-vis-grid,.ti-handoff{grid-template-columns:1fr;gap:36px}.ti-harnesses{grid-template-columns:1fr}}
 @media (max-width:720px){.ti-specs{grid-template-columns:1fr}.ti-specs li,.ti-specs li + li{padding:14px 0;border-left:0;border-top:1px solid var(--rule)}.ti-specs li:first-child{border-top:0}.lanes{grid-template-columns:1fr}.ti-band{padding:64px 0}.ti-req-row{grid-template-columns:1fr;gap:3px}.plate-dark .app-bar span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}pre.term-body{font-size:12px;padding:16px}}
