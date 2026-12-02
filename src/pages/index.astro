@@ -10,8 +10,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import BacklogPlate from '../components/BacklogPlate.astro';
 import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
-import AgentMailPlate from '../components/AgentMailPlate.astro';
-import AgentBridgePlate from '../components/AgentBridgePlate.astro';
 import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
 import '../styles/plates.css';
 import '../styles/home.css';
@@ -24,56 +22,56 @@ const capabilities = [
     num: '01',
     short: 'GitHub backlog',
     desc: 'Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.',
-    note: 'GitHub-native queue · label-driven dispatch',
+    note: 'GitHub queue · label dispatch',
   },
   {
     id: 'overview',
     num: '02',
     short: 'Production overview',
     desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
-    note: 'Example data · multi-repository control room',
+    note: 'Example data · 2 repositories',
   },
   {
     id: 'work',
     num: '03',
     short: 'Work dashboard',
     desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
-    note: 'Example data · example/sample-app',
+    note: 'Example data · sample-app',
   },
   {
     id: 'teams',
     num: '04',
     short: 'Multi-harness teams',
     desc: 'Give the builder, Leader and reviewer their own harness and model family — so a different model challenges every diff.',
-    note: 'Example data · Release crew mixing Claude Code & Codex',
+    note: 'Example data · Release crew',
   },
   {
     id: 'mail',
     num: '05',
     short: 'Agent Mail',
     desc: 'Every plan proposal, clarification and handover between agents is saved locally so you can read how each decision was reached.',
-    note: 'Local SQLite history · full decision log',
+    note: 'Example data · local SQLite log',
   },
   {
     id: 'bridge',
     num: '06',
     short: 'Agent Bridge',
     desc: 'Watch every running agent\'s live terminal session side by side, locked read-only by default until you choose to step in.',
-    note: 'Live tmux sessions · up to 4 panes per team',
+    note: 'Example data · live tmux lanes',
   },
   {
     id: 'policy',
     num: '07',
     short: 'Deterministic merge gates',
     desc: 'Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.',
-    note: 'Enforced in backend code · never prompts alone',
+    note: 'Backend rules · not prompts',
   },
   {
     id: 'boundary',
     num: '08',
     short: 'Local trust boundary',
     desc: 'Runs natively on your host with a single local SQLite database. Credentials and source code never pass through Albiex servers.',
-    note: 'Zero Albiex cloud · zero telemetry',
+    note: 'Zero Albiex cloud · local only',
   },
 ];
 ---
@@ -308,11 +306,31 @@ const capabilities = [
             </div>
 
             <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
-              <AgentMailPlate />
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
+                <img
+                  src="/assets/tour/agent-mail.png"
+                  alt="The Synth City Agent Mail Conversations view with example data for Release crew: five connected participants and seven recorded messages covering plan approvals, review handovers, exact-head sign-off on #142, and campaign scope checks."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
 
             <div id="sp-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-bridge" hidden>
-              <AgentBridgePlate />
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
+                <img
+                  src="/assets/tour/agent-bridge.png"
+                  alt="The Synth City Agent Bridge Team lanes view with example data for Release crew: three live side-by-side agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, and R1 Reviewer on OpenCode, each locked read-only by default."
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
 
             <div id="sp-panel-policy" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-policy" hidden>

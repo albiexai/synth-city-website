@@ -839,7 +839,7 @@ body.home-page main > section.sp-band {
   border-radius: 18px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  grid-template-columns: minmax(290px, 376px) minmax(0, 1fr);
   box-shadow: 0 28px 64px -38px rgba(16, 26, 38, 0.24);
 }
 
@@ -852,13 +852,13 @@ body.home-page main > section.sp-band {
 }
 
 .sp-sidebar-head {
-  padding: 20px 24px 16px;
+  padding: 18px 22px 14px;
   border-bottom: 1px solid #e6e1d6;
   background: #f9f7f2;
 }
 
 .sp-sidebar-head h2 {
-  font: 400 clamp(24px, 2vw, 32px)/1.08 var(--serif);
+  font: 400 clamp(23px, 1.9vw, 30px)/1.08 var(--serif);
   letter-spacing: -0.018em;
   color: var(--graphite);
   margin: 0;
@@ -878,16 +878,12 @@ body.home-page main > section.sp-band {
   border-bottom: 1px solid #ece7dd;
   background: transparent;
   text-align: left;
-  padding: 11px 24px;
+  padding: 10px 22px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 5px;
   transition: background 0.16s;
-}
-
-.sp-item:last-child {
-  border-bottom: 0;
 }
 
 .sp-item:hover {
@@ -896,7 +892,7 @@ body.home-page main > section.sp-band {
 
 .sp-item.is-on {
   background: #fff;
-  padding: 13px 24px 15px;
+  padding: 12px 22px 14px;
 }
 
 .sp-item-top {
@@ -1083,18 +1079,21 @@ body.home-page main > section.sp-band {
 
 .sp-stage {
   position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 26px;
-  height: clamp(440px, calc(100svh - var(--head) - 165px), 660px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 20px 24px;
+  height: clamp(476px, calc(100svh - var(--head) - 160px), 640px);
+  container-type: size;
   overflow: hidden;
 }
 
 .sp-slide {
+  --sp-img-h: min(calc(100cqh - 40px), calc((min(100cqw, 1020px) - 2px) / 1.6));
+  --sp-card-h: calc(var(--sp-img-h) + 40px);
+  --sp-card-w: calc(var(--sp-img-h) * 1.6 + 2px);
   width: 100%;
-  max-width: 1040px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1119,44 +1118,143 @@ body.home-page main > section.sp-band {
   animation: sp-zoom-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Keep bitmap screenshots & plates strictly inside the viewport height on laptops */
+/* Lock ALL 8 capability cards (5 real 16:10 screenshots + 3 structured plates)
+   to the exact same outer width & height inside the stage so switching tabs
+   never resizes the sheet or the framed visual. */
 .sp-slide .app {
-  width: 100%;
+  width: var(--sp-card-w);
+  height: var(--sp-card-h);
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
   box-shadow: 0 24px 56px -28px rgba(16, 26, 38, 0.32);
 }
 
-.sp-slide .sp-img-app {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
+.sp-slide .app-bar {
+  flex: none;
 }
 
 .sp-slide .sp-img-app img {
+  flex: 1;
+  min-height: 0;
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: clamp(360px, calc(100svh - var(--head) - 245px), 580px);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0f141c;
 }
 
-.sp-slide .plate-ui {
-  max-width: 900px;
-  margin: 0 auto;
+.sp-slide .plate-gh .gh-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(14px, 3.6cqh, 28px) clamp(18px, 3.2cqw, 30px);
+}
+
+.sp-slide .plate-gh .gh-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.sp-slide .plate-gh .gh-row {
+  padding: clamp(9px, 2.2cqh, 16px) 12px;
+}
+
+.sp-slide .plate-gh .gh-row.next {
+  margin: clamp(4px, 1cqh, 8px) -10px;
+  padding: clamp(10px, 2.3cqh, 16px) 22px;
+}
+
+.sp-slide .plate-gh .gh-title {
+  font-size: clamp(14px, 1.85cqw, 16px);
+}
+
+.sp-slide .plate-policy .sc-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 4.4cqh, 34px) clamp(20px, 3.6cqw, 34px);
+}
+
+.sp-slide .plate-policy .sc-head {
+  flex: none;
+  padding-bottom: clamp(12px, 2.8cqh, 20px);
+  margin-bottom: clamp(14px, 3.2cqh, 24px);
+}
+
+.sp-slide .plate-policy .sc-title {
+  font-size: clamp(15px, 2cqw, 18px);
+}
+
+.sp-slide .plate-policy .sc-sub {
+  font-size: clamp(12px, 1.4cqw, 13px);
+}
+
+.sp-slide .plate-policy .sc-grid {
+  flex: 1;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(12px, 2.8cqh, 20px);
+}
+
+.sp-slide .plate-policy .sc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(14px, 3cqh, 24px) clamp(16px, 2.6cqw, 24px);
+}
+
+.sp-slide .plate-policy .sc-k {
+  font-size: clamp(11px, 1.25cqw, 12px);
+  margin-bottom: 8px;
+}
+
+.sp-slide .plate-policy .sc-note {
+  font-size: clamp(12.5px, 1.5cqw, 14px);
+  margin-top: 8px;
+}
+
+.sp-slide .plate-policy .chip-dark,
+.sp-slide .plate-policy .chip-green,
+.sp-slide .plate-policy .chip-amber,
+.sp-slide .plate-policy .chip-red {
+  font-size: clamp(11.5px, 1.35cqw, 12.5px);
+  padding: 4px 10px;
 }
 
 .sp-slide .ti-diagram {
-  width: 100%;
-  max-width: min(860px, calc((100svh - var(--head) - 210px) * 1.48));
+  width: var(--sp-card-w);
+  height: var(--sp-card-h);
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3cqh, 24px) clamp(18px, 3cqw, 32px);
   margin: 0 auto;
-  box-shadow: 0 22px 50px -30px rgba(16, 26, 38, 0.22);
+  box-shadow: 0 24px 56px -28px rgba(16, 26, 38, 0.24);
+}
+
+.sp-slide .ti-diagram svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .sp-foot {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
+  gap: 8px 18px;
   padding: 12px 24px;
   background: #fff;
   border-top: 1px solid #e6e1d6;
@@ -1165,8 +1263,10 @@ body.home-page main > section.sp-band {
 
 .sp-foot-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
+  flex-wrap: nowrap;
+  gap: 10px 22px;
+  flex: none;
+  white-space: nowrap;
 }
 
 .sp-foot-links .quiet {
@@ -1181,6 +1281,10 @@ body.home-page main > section.sp-band {
 .sp-note {
   font: 500 12px var(--mono);
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 /* ---------------- SCREEN 3: FULL-BLEED DIRECTOR AUTHORITY SHEET ---------------- */
@@ -1419,6 +1523,10 @@ body.home-page main > section.director-band {
     grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
   }
 
+  .sp-note {
+    display: none;
+  }
+
   .director-sheet {
     grid-template-columns: 1fr;
   }
@@ -1467,19 +1575,65 @@ body.home-page main > section.director-band {
   }
 
   .sp-stage {
+    container-type: normal;
+    display: block;
     height: auto;
     min-height: 220px;
     padding: 14px;
+    overflow: visible;
   }
 
-  .sp-slide .sp-img-app {
-    width: 100%;
+  .sp-slide {
+    height: auto;
   }
 
-  .sp-slide .sp-img-app img {
+  .sp-slide .app,
+  .sp-slide .ti-diagram {
     width: 100%;
     height: auto;
     max-height: none;
+  }
+
+  .sp-slide .sp-img-app img {
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .sp-slide .ti-diagram svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .sp-slide .plate-gh .gh-body,
+  .sp-slide .plate-policy .sc-body {
+    padding: 16px;
+  }
+
+  .sp-slide .plate-gh .gh-row {
+    padding: 12px 10px;
+  }
+
+  .sp-slide .plate-gh .gh-row.next {
+    margin: 6px -8px;
+    padding: 12px 16px;
+  }
+
+  .sp-slide .plate-policy .sc-grid {
+    flex: none;
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .sp-slide .plate-policy .sc-card {
+    padding: 13px 14px;
+  }
+
+  .sp-foot,
+  .sp-foot-links {
+    flex-wrap: wrap;
+    white-space: normal;
   }
 }
 
