@@ -232,10 +232,6 @@ header.site-header .wrap {
   width: auto;
 }
 
-header.site-header.is-dark .logo img {
-  height: 42px;
-}
-
 nav.site-nav {
   display: flex;
   flex-wrap: nowrap;
