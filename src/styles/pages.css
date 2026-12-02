@@ -220,7 +220,7 @@ body.sub-page main > section.sub-band:not(.is-first) .sp-sheet {
   background: #fff;
   border: 1px solid #dcd6ca;
   border-radius: 18px;
-  overflow: hidden;
+  overflow: clip;
   box-shadow: 0 24px 60px -36px rgba(16, 26, 38, 0.18);
 }
 
