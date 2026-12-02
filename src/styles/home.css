@@ -159,6 +159,12 @@ h2 {
   transition: border-color 0.2s;
 }
 
+/* The display above would otherwise override the hidden attribute that the
+   reduced-motion path sets on pause toggles. */
+.playpause[hidden] {
+  display: none;
+}
+
 .playpause:hover {
   border-color: var(--signal);
 }

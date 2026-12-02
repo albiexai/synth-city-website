@@ -375,6 +375,11 @@ const glossary = [
 </BaseLayout>
 
 <script>
+  // Under reduced motion the street animation doesn't run, so its pause toggle has nothing to pause.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLButtonElement>('.playpause').forEach((b) => (b.hidden = true));
+  }
+
   // 1. Interactive Outer Loop Spotlight sheet (manual step-through, 0px resize)
   const outerSheet = document.querySelector<HTMLElement>('[data-sp-group="outer"]');
   if (outerSheet) {

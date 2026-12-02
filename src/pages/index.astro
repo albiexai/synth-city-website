@@ -647,6 +647,8 @@ const capabilities = [
       setPaused(heroVideo, paused);
     }).observe(heroButton, { attributes: true, attributeFilter: ['class'] });
   }
+  // Under reduced motion nothing animates, so the street and background toggle has nothing to pause.
+  if (reduced && heroButton) heroButton.hidden = true;
   const closeVideo = document.querySelector<HTMLVideoElement>('#close video');
   const closeButton = document.querySelector<HTMLButtonElement>('.motion-pause');
   if (closeVideo && closeButton) {
