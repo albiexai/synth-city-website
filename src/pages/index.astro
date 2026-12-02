@@ -1,22 +1,90 @@
 ---
 // Home page for Albiex Synth City.
-// Shares Transit Enamel tokens, header and footer from BaseLayout and
-// global.css. First textual product mention uses the full name
-// (Albiex Synth City) in the hero lede below.
+// Blue-Hour Transit Graphite Hero + interactive StreetScene / Work stage +
+// full-width AI Harnesses strip above the fold, rising into a full-height
+// Interactive Spotlight Sheet (01-08 readable full-scale product views),
+// full-bleed Director authority sheet, and Model City closing finale.
+// First textual product mention uses the full name (Albiex Synth City) in
+// the hero lede below.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
+import BacklogPlate from '../components/BacklogPlate.astro';
+import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
+import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
+import '../styles/plates.css';
 import '../styles/home.css';
 
 const githubUrl = 'https://github.com/albiexai/synth-city';
+
+const capabilities = [
+  {
+    id: 'backlog',
+    num: '01',
+    short: 'GitHub backlog',
+    desc: 'Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.',
+    note: 'GitHub queue · label dispatch',
+  },
+  {
+    id: 'overview',
+    num: '02',
+    short: 'Production overview',
+    desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
+    note: 'Example data · 2 repositories',
+  },
+  {
+    id: 'work',
+    num: '03',
+    short: 'Work dashboard',
+    desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
+    note: 'Example data · sample-app',
+  },
+  {
+    id: 'teams',
+    num: '04',
+    short: 'Multi-harness teams',
+    desc: 'Give the builder, Leader and reviewer their own harness and model family — so a different model challenges every diff.',
+    note: 'Example data · Release crew',
+  },
+  {
+    id: 'mail',
+    num: '05',
+    short: 'Agent Mail',
+    desc: 'Every plan proposal, clarification and handover between agents is saved locally so you can read how each decision was reached.',
+    note: 'Example data · local SQLite log',
+  },
+  {
+    id: 'bridge',
+    num: '06',
+    short: 'Agent Bridge',
+    desc: 'Watch every running agent\'s live terminal session side by side, locked read-only by default until you choose to step in.',
+    note: 'Example data · live tmux lanes',
+  },
+  {
+    id: 'policy',
+    num: '07',
+    short: 'Deterministic merge gates',
+    desc: 'Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.',
+    note: 'Backend rules · not prompts',
+  },
+  {
+    id: 'boundary',
+    num: '08',
+    short: 'Local trust boundary',
+    desc: 'Runs natively on your host with a single local SQLite database. Credentials and source code never pass through Albiex servers.',
+    note: 'Zero Albiex cloud · local only',
+  },
+];
 ---
 
 <BaseLayout
   title="Albiex Synth City: Scale product velocity with self-directing AI teams"
   description="Albiex Synth City is a self-hosted control centre for your AI coding teams. Label features in GitHub, let teams plan, build and review them locally, and stay in charge as Director."
   canonicalPath="/"
+  headerTheme="dark"
+  bodyClass="home-page"
 >
-  <div class="hero-stage">
-    <div class="hero-aura" aria-hidden="true">
+  <section class="bh-hero" aria-label="Overview">
+    <div class="bh-hero-bg" aria-hidden="true">
       <video
         class="bg-vid"
         data-rate="0.75"
@@ -27,106 +95,294 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
         loop
         preload="auto"
       ></video>
-      <div class="hero-scrim"></div>
+      <div class="bh-hero-scrim"></div>
     </div>
 
-    <div class="wrap hero">
-      <div class="copy">
-        <span class="status"><i></i><span>Self&#8209;hosted &middot; MIT &middot; 6 active AI<span class="st-wide"> coding</span> harnesses</span></span>
-        <h1>Scale product velocity with self&#8209;directing AI teams.</h1>
-        <p class="lede">Albiex Synth City runs on your machine above the coding tools you already use. Label features in GitHub, let your AI teams plan, build and review them, and stay in charge as Director.</p>
-        <div class="actions">
-          <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
+    <div class="wrap bh-hero-inner">
+      <div class="bh-hero-split">
+        <div class="bh-copy">
+          <span class="bh-status"><i></i><span>Self&#8209;hosted &middot; MIT &middot; 6 active AI<span class="st-wide"> coding</span> harnesses</span></span>
+          <h1>Scale product velocity with self&#8209;directing AI teams.</h1>
+          <p class="bh-lede">Albiex Synth City runs on your machine above the coding tools you already use. Label features in GitHub, let your AI teams plan, build and review them, and stay in charge as Director.</p>
+          <div class="bh-actions">
+            <a class="btn" href="/how-it-works/">See how it works <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn ghost" href={githubUrl}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get started on GitHub</a>
+          </div>
+          <ul class="bh-micro-proof" aria-label="Key guarantees">
+            <li>Zero Albiex cloud</li>
+            <li>Independent AI review</li>
+            <li>Autonomy off by default</li>
+          </ul>
         </div>
+
+        <figure class="bh-stage plate" data-tab="street" aria-labelledby="scene-cap">
+          <div class="bh-stage-bar">
+            <div class="bh-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bh-tabs" role="tablist" aria-label="Hero product view">
+              <button
+                id="tab-street"
+                class="bh-tab is-on"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-street"
+                data-tab-target="street"
+              >Live City Street</button>
+              <button
+                id="tab-work"
+                class="bh-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-work"
+                tabindex="-1"
+                data-tab-target="work"
+              >Work Dashboard</button>
+            </div>
+            <div class="bh-stage-tools">
+              <button class="playpause" type="button" aria-controls="street" aria-label="Pause street animation and background">
+                <svg class="i-pause" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+                <svg class="i-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+                <span>Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bh-stage-body">
+            <div id="panel-street" class="frame" role="tabpanel" aria-labelledby="tab-street">
+              <StreetScene
+                id="street"
+                prefix="hero"
+                hero
+                label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel"
+              />
+              <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
+            </div>
+            <div id="panel-work" class="bh-work-panel" role="tabpanel" aria-labelledby="tab-work" hidden>
+              <img
+                src="/assets/work-active.png"
+                alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
+                width="1280"
+                height="800"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="bh-stage-foot">
+            <p id="scene-cap" class="foot-street">
+              <span class="cap-wide">Each feature gets its own AI team &mdash; follow the blue parcel from Plan to Merged.</span>
+              <span class="cap-phone">Each feature gets its own AI team. Here, a parcel reaches Verify while you supervise.</span>
+            </p>
+            <ul class="key foot-street" aria-hidden="true">
+              <li><svg width="8" height="15" viewBox="-10 -10 20 46"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li>
+              <li><svg width="10" height="14" viewBox="-12 -15 24 30"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></svg>Assistants</li>
+              <li><svg width="28" height="14" viewBox="-12 -15 68 30"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon transform="translate(22 0)" points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon transform="translate(44 0)" points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/></svg>AI teams</li>
+            </ul>
+            <div class="foot-work">
+              <span>Example data (example/sample-app) &mdash; every active feature, team, owner and pull request.</span>
+              <span class="bh-live-dot">Factory running</span>
+            </div>
+          </div>
+        </figure>
       </div>
-      <figure class="plate" aria-labelledby="scene-cap">
-        <div class="plate-head">
-          <p id="scene-cap"><span class="cap-wide">Each feature gets its own AI team. Follow the blue parcel from plan to merged.</span><span class="cap-phone">Each feature gets its own AI team. Here, a parcel reaches Verify while you supervise from your console.</span></p>
-          <div class="plate-tools">
-            <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Synth City control</li></ul>
-            <button class="playpause" type="button" aria-controls="street" aria-label="Pause street animation and background">
-              <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
-              <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
-              <span>Pause</span>
-            </button>
+
+      <div id="tools" class="bh-harnesses">
+        <div class="bh-harness-meta">
+          <span>Works natively on your machine with the AI coding subscriptions you already pay for.</span>
+          <a href="/technical-information/">Harnesses &amp; architecture <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="bh-harness-list" aria-label="Supported AI coding harnesses">
+          <li><img src="/assets/icons/claude-code.svg" alt="" width="24" height="24" /><span>Claude Code</span></li>
+          <li><img class="inv-dark" src="/assets/icons/openai-icon.svg" alt="" width="24" height="24" /><span>Codex</span></li>
+          <li><img class="inv-dark" src="/assets/icons/github-copilot.svg" alt="" width="24" height="24" /><span>GitHub Copilot</span></li>
+          <li><img class="inv-dark" src="/assets/icons/opencode-icon.svg" alt="" width="24" height="24" /><span>OpenCode 2</span></li>
+          <li class="typed"><span>Pi</span></li>
+          <li class="typed"><span>Muse Code</span></li>
+          <li class="typed"><span>Antigravity CLI</span><em class="tool-tag">Preview</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="sp-band" aria-labelledby="factory-heading">
+    <div class="wrap">
+      <div class="sp-sheet">
+        <div class="sp-sidebar">
+          <div class="sp-sidebar-head">
+            <span class="kicker">The software factory</span>
+            <h2 id="factory-heading">Everything your AI teams need to ship safely</h2>
+          </div>
+
+          <div class="sp-nav" role="tablist" aria-orientation="vertical" aria-label="Synth City capabilities">
+            {capabilities.map((cap, idx) => (
+              <button
+                id={`sp-tab-${cap.id}`}
+                class:list={['sp-item', { 'is-on': idx === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`sp-panel-${cap.id}`}
+                tabindex={idx === 0 ? 0 : -1}
+                data-sp-index={idx}
+                data-sp-note={cap.note}
+              >
+                <span class="sp-item-top">
+                  <span class="sp-num">{cap.num}</span>
+                  <span class="sp-title">{cap.short}</span>
+                </span>
+                <span class="sp-desc">{cap.desc}</span>
+                <span class="sp-prog" aria-hidden="true"><i></i></span>
+              </button>
+            ))}
           </div>
         </div>
-        <div class="frame">
-          <StreetScene
-            id="street"
-            prefix="hero"
-            hero
-            label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel"
-          />
-          <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
+
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <ul class="sp-guarantees" aria-label="Core guarantees">
+              <li>Runs on your machine</li>
+              <li>Nothing merges unreviewed</li>
+              <li>Autonomy off by default</li>
+            </ul>
+            <div class="sp-controls">
+              <button class="sp-ctrl-btn" type="button" data-sp-pause aria-pressed="false" aria-label="Pause capability slideshow">
+                Pause auto
+              </button>
+              <div class="sp-arrows">
+                <button class="sp-arr" type="button" data-sp-prev aria-label="Previous capability">&larr;</button>
+                <span class="sp-counter" aria-live="polite">01 / 08</span>
+                <button class="sp-arr" type="button" data-sp-next aria-label="Next capability">&rarr;</button>
+              </div>
+            </div>
+          </div>
+          <p class="sp-mobile-desc" data-sp-desc-out>{capabilities[0].desc}</p>
+
+          <div class="sp-stage">
+            <div id="sp-panel-backlog" class="sp-slide is-on" role="tabpanel" aria-labelledby="sp-tab-backlog">
+              <BacklogPlate />
+            </div>
+
+            <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
+                <img
+                  src="/assets/tour/overview.png"
+                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-work" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-work" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
+                <img
+                  src="/assets/work-active.png"
+                  alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-teams" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-teams" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
+                <img
+                  src="/assets/tour/teams.png"
+                  alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code and Codex CLI seats, each online and wakeable."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
+                <img
+                  src="/assets/tour/agent-mail.png"
+                  alt="The Synth City Agent Mail Conversations view with example data for Release crew: five connected participants and seven recorded messages covering plan approvals, review handovers, exact-head sign-off on #142, and campaign scope checks."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-bridge" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
+                <img
+                  src="/assets/tour/agent-bridge.png"
+                  alt="The Synth City Agent Bridge Team lanes view with example data for Release crew: three live side-by-side agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, and R1 Reviewer on OpenCode, each locked read-only by default."
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-policy" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-policy" hidden>
+              <DeliveryPolicyPlate />
+            </div>
+
+            <div id="sp-panel-boundary" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-boundary" hidden>
+              <TrustBoundaryDiagram />
+            </div>
+          </div>
+
+          <div class="sp-foot">
+            <div class="sp-foot-links">
+              <a class="quiet" href="/how-it-works/">Explore how the two loops work &rarr;</a>
+              <a class="quiet" href="/technical-information/">Read Technical information &rarr;</a>
+            </div>
+            <span class="sp-note" data-sp-note-out>{capabilities[0].note}</span>
+          </div>
         </div>
-      </figure>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="dashboard"><div class="wrap">
-    <h2 data-reveal>Every feature and every team, on one screen</h2>
-    <p class="intro" data-reveal>See which feature each team is on, what it is waiting for, and where you are needed. The capture below uses example data.</p>
-    <div class="app">
-      <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
-      <div class="shot"><img src="/assets/work-active.png" alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next." width="1280" height="800" loading="lazy" decoding="async" /></div>
+  <section id="yours" class="director-band">
+    <div class="wrap">
+      <div class="director-sheet">
+        <div class="director-copy">
+          <span class="kicker">Director authority</span>
+          <h2 data-reveal>You decide, they deliver</h2>
+          <ol class="ledger">
+            <li data-reveal style="--rd:0ms"><span class="n">01</span><p>You, the Director, write the features in GitHub and choose who builds them.</p></li>
+            <li data-reveal style="--rd:110ms"><span class="n">02</span><p>You supervise every team with your AI assistants.</p></li>
+            <li data-reveal style="--rd:220ms"><span class="n">03</span><p>You decide whether the results meet your goals.</p></li>
+          </ol>
+          <p class="home-links" data-reveal>
+            <a class="quiet" href="/faq/">Read the FAQ</a>
+            <a class="quiet" href="/how-it-works/">Walk through the loops</a>
+          </p>
+        </div>
+        <div class="director-art" data-reveal>
+          <img
+            src="/assets/illustrations/director-balcony.webp"
+            alt="The Director at a glass observation balcony overseeing Synth City workshops, elevated transit line and synthetic teams carrying parcels"
+            width="1200"
+            height="896"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
     </div>
-    <ul class="home-pillars" data-reveal aria-label="Core guarantees">
-      <li>
-        <h3>Runs on your machine</h3>
-        <p>No Albiex cloud, no account and no telemetry. Code goes only to GitHub and your own AI providers.</p>
-      </li>
-      <li>
-        <h3>Nothing merges unreviewed</h3>
-        <p>Every feature passes Leader plan approval, an independent AI reviewer on the exact commit, and required CI.</p>
-      </li>
-      <li>
-        <h3>Autonomy stays off by default</h3>
-        <p>Arm each team deliberately, cap revisions and daily merges, and pause any repository in one click.</p>
-      </li>
-    </ul>
-  </div></section>
-
-  <section id="tools"><div class="wrap">
-    <h2 data-reveal>Works with the AI tools you already pay for</h2>
-    <p class="intro" data-reveal>Each AI team member runs on a coding tool you already use, on your own machine and signed in with your own subscriptions — so a single team can mix providers and model families.</p>
-    <ul class="tools-grid" data-reveal>
-      <li><img src="/assets/icons/claude-code.svg" alt="" width="30" height="30" /><span>Claude Code</span></li>
-      <li><img src="/assets/icons/openai-icon.svg" alt="" width="30" height="30" /><span>Codex</span></li>
-      <li><img src="/assets/icons/github-copilot.svg" alt="" width="30" height="30" /><span>GitHub Copilot</span></li>
-      <li><img src="/assets/icons/opencode-icon.svg" alt="" width="30" height="30" /><span>OpenCode 2</span></li>
-      <li class="typed"><span>Pi</span></li>
-      <li class="typed"><span>Muse Code</span></li>
-      <li class="typed"><span>Antigravity CLI</span><em class="tool-tag">Preview</em></li>
-      <li class="tools-more"><span>More tools on the way</span></li>
-    </ul>
-    <p class="home-links" data-reveal>
-      <a class="quiet" href="/technical-information/">Read Technical information</a>
-      <a class="quiet" href="/faq/">Read the FAQ</a>
-    </p>
-  </div></section>
-
-  <section id="yours"><div class="wrap split">
-    <div>
-      <h2 data-reveal>You decide, they deliver</h2>
-      <ol class="ledger">
-        <li data-reveal style="--rd:0ms"><span class="n">01</span><p>You, the Director, write the features in GitHub and choose who builds them.</p></li>
-        <li data-reveal style="--rd:110ms"><span class="n">02</span><p>You supervise every team with your AI assistants.</p></li>
-        <li data-reveal style="--rd:220ms"><span class="n">03</span><p>You decide whether the results meet your goals.</p></li>
-      </ol>
-    </div>
-    <div class="still" data-reveal>
-      <img
-        src="/assets/illustrations/director-balcony.webp"
-        alt="The Director at a glass observation balcony overseeing Synth City workshops, elevated transit line and synthetic teams carrying parcels"
-        width="1200"
-        height="896"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  </div></section>
+  </section>
 
   <section id="close" class="closing">
     <div class="close-bg" aria-hidden="true">
@@ -161,12 +417,189 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
 </BaseLayout>
 
 <script>
-  // Home daylight motion: fail-safe scroll reveals, off-screen video pause,
-  // seamless loop crossfade for the Model City finale, and scroll-perspective
-  // settle on the Work dashboard. Completely disabled under reduced motion.
+  // Home interaction & motion: accessible Hero tabs (Live City Street / Work
+  // Dashboard), Interactive Spotlight capability tour with calm pausable
+  // auto-advance, WCAG 2.2.2 video pause controls, seamless Model City loop,
+  // fail-safe editorial reveals, and active ledger tracking.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.bg-vid'));
 
+  // 1. Accessible Hero showcase tabs
+  const stage = document.querySelector<HTMLElement>('.bh-stage');
+  const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.bh-tab'));
+  const streetPanel = document.getElementById('panel-street');
+  const workPanel = document.getElementById('panel-work');
+
+  function selectHeroTab(target: string, focusTab = false) {
+    if (!stage) return;
+    stage.setAttribute('data-tab', target);
+    heroTabs.forEach((tab) => {
+      const on = tab.dataset.tabTarget === target;
+      tab.classList.toggle('is-on', on);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focusTab) tab.focus();
+    });
+    if (streetPanel) streetPanel.hidden = target !== 'street';
+    if (workPanel) workPanel.hidden = target !== 'work';
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  }
+
+  heroTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectHeroTab(tab.dataset.tabTarget || 'street'));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = heroTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + heroTabs.length) % heroTabs.length];
+        selectHeroTab(next.dataset.tabTarget || 'street', true);
+      }
+    });
+  });
+
+  // 2. Interactive Spotlight capability tour (#dashboard)
+  const spSheet = document.querySelector<HTMLElement>('.sp-sheet');
+  const spItems = Array.from(document.querySelectorAll<HTMLButtonElement>('.sp-item'));
+  const spSlides = Array.from(document.querySelectorAll<HTMLElement>('.sp-slide'));
+  const spCounter = document.querySelector<HTMLElement>('.sp-counter');
+  const spNoteOut = document.querySelector<HTMLElement>('[data-sp-note-out]');
+  const spDescOut = document.querySelector<HTMLElement>('[data-sp-desc-out]');
+  const spPauseBtn = document.querySelector<HTMLButtonElement>('[data-sp-pause]');
+  const spPrevBtn = document.querySelector<HTMLButtonElement>('[data-sp-prev]');
+  const spNextBtn = document.querySelector<HTMLButtonElement>('[data-sp-next]');
+
+  if (spSheet && spItems.length && spSlides.length) {
+    let spIdx = 0;
+    let spPaused = reduced;
+    let spHover = false;
+    let spInView = false;
+    let spTimer = 0;
+
+    const updatePauseUi = () => {
+      spSheet.classList.toggle('is-paused', spPaused || spHover || !spInView);
+      if (spPauseBtn) {
+        spPauseBtn.textContent = spPaused ? 'Play auto' : 'Pause auto';
+        spPauseBtn.setAttribute('aria-pressed', String(spPaused));
+        spPauseBtn.setAttribute(
+          'aria-label',
+          spPaused ? 'Play capability slideshow' : 'Pause capability slideshow'
+        );
+      }
+    };
+
+    const resetSpTimer = () => {
+      window.clearInterval(spTimer);
+      updatePauseUi();
+      if (spPaused || spHover || !spInView) return;
+      spTimer = window.setInterval(() => showSp(spIdx + 1), 6000);
+    };
+
+    const showSp = (idx: number, focusTab = false) => {
+      spIdx = (idx + spItems.length) % spItems.length;
+      spItems.forEach((btn, i) => {
+        const on = i === spIdx;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+        // Restart CSS linear progress animation cleanly
+        const bar = btn.querySelector<HTMLElement>('.sp-prog i');
+        if (bar) {
+          bar.style.animation = 'none';
+          if (on) {
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          }
+        }
+        if (on && focusTab) btn.focus();
+      });
+      spSlides.forEach((slide, i) => {
+        const on = i === spIdx;
+        slide.classList.toggle('is-on', on);
+        slide.hidden = !on;
+      });
+      if (spCounter) {
+        spCounter.textContent = `${String(spIdx + 1).padStart(2, '0')} / ${String(spItems.length).padStart(2, '0')}`;
+      }
+      if (spNoteOut) {
+        spNoteOut.textContent = spItems[spIdx].dataset.spNote || '';
+      }
+      if (spDescOut) {
+        spDescOut.textContent = spItems[spIdx].querySelector('.sp-desc')?.textContent || '';
+      }
+      resetSpTimer();
+    };
+
+    spItems.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        spPaused = true;
+        showSp(i);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(i + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(i - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(spItems.length - 1, true);
+        }
+      });
+    });
+
+    spPrevBtn?.addEventListener('click', () => {
+      spPaused = true;
+      showSp(spIdx - 1);
+    });
+    spNextBtn?.addEventListener('click', () => {
+      spPaused = true;
+      showSp(spIdx + 1);
+    });
+    spPauseBtn?.addEventListener('click', () => {
+      spPaused = !spPaused;
+      resetSpTimer();
+    });
+    if (reduced && spPauseBtn) spPauseBtn.hidden = true;
+
+    spSheet.addEventListener('mouseenter', () => {
+      spHover = true;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('mouseleave', () => {
+      spHover = false;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('focusin', () => {
+      spHover = true;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('focusout', (e) => {
+      if (!spSheet.contains(e.relatedTarget as Node | null)) {
+        spHover = false;
+        resetSpTimer();
+      }
+    });
+
+    // Only auto-advance while the Spotlight sheet is actually in view
+    const spIO = new IntersectionObserver(
+      (entries) => {
+        spInView = Boolean(entries[0]?.isIntersecting);
+        resetSpTimer();
+      },
+      { threshold: 0.25 }
+    );
+    spIO.observe(spSheet);
+    showSp(0);
+  }
+
+  // 3. Seamless loop crossfade + WCAG 2.2.2 video pause controls
   function attachSeamLoop(video: HTMLVideoElement) {
     video.loop = false;
     let raf = 0;
@@ -197,15 +630,13 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     });
   }
 
-  // WCAG 2.2.2: each looping video has a pause control. The hero's existing street pause button also pauses the
-  // halo video; the closing band has its own button. A paused video stays paused off and on screen.
   const setPaused = (v: HTMLVideoElement, paused: boolean) => {
     v.dataset.userPaused = paused ? '1' : '';
     if (paused) v.pause();
     else if (!reduced) v.play().catch(() => {});
   };
-  const heroVideo = document.querySelector<HTMLVideoElement>('.hero-aura video');
-  const heroButton = document.querySelector<HTMLButtonElement>('.plate .playpause');
+  const heroVideo = document.querySelector<HTMLVideoElement>('.bh-hero-bg video');
+  const heroButton = document.querySelector<HTMLButtonElement>('.bh-stage .playpause');
   if (heroVideo && heroButton) {
     new MutationObserver(() => {
       const paused = heroButton.classList.contains('is-paused');
@@ -216,6 +647,8 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       setPaused(heroVideo, paused);
     }).observe(heroButton, { attributes: true, attributeFilter: ['class'] });
   }
+  // Under reduced motion nothing animates, so the street and background toggle has nothing to pause.
+  if (reduced && heroButton) heroButton.hidden = true;
   const closeVideo = document.querySelector<HTMLVideoElement>('#close video');
   const closeButton = document.querySelector<HTMLButtonElement>('.motion-pause');
   if (closeVideo && closeButton) {
@@ -228,7 +661,7 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       if (label) label.textContent = paused ? 'Play' : 'Pause';
       setPaused(closeVideo, paused);
     });
-    if (reduced) closeButton.hidden = true; // nothing moves, so there is nothing to pause
+    if (reduced) closeButton.hidden = true;
   }
 
   if (reduced) {
@@ -239,7 +672,6 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
   } else {
     document.documentElement.classList.add('home-motion');
 
-    // Off-screen video playback management
     const vidIO = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -266,7 +698,6 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       vidIO.observe(v);
     });
 
-    // Fail-safe viewport-triggered editorial reveals
     const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const revealIO = new IntersectionObserver(
       (entries) => {
@@ -277,7 +708,7 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
     );
     reveals.forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -288,48 +719,30 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       }
     });
 
-    // Scroll-perspective settle on #dashboard .app + active ledger tracking
-    const dashApp = document.querySelector<HTMLElement>('#dashboard .app');
     const ledgerItems = Array.from(document.querySelectorAll<HTMLElement>('#yours .ledger li'));
     let ticking = false;
-
     const updateScroll = () => {
       ticking = false;
-      const vh = window.innerHeight || 860;
-
-      if (dashApp) {
-        const r = dashApp.getBoundingClientRect();
-        const raw = (vh - r.top) / (vh * 0.68);
-        const t = Math.max(0, Math.min(1, raw));
-        const eased = 1 - Math.pow(1 - t, 3);
-        dashApp.style.setProperty('--dash-rx', `${((1 - eased) * 7.5).toFixed(2)}deg`);
-        dashApp.style.setProperty('--dash-s', `${(0.955 + eased * 0.045).toFixed(4)}`);
-        dashApp.style.setProperty('--dash-y', `${((1 - eased) * 26).toFixed(1)}px`);
-      }
-
-      if (ledgerItems.length) {
-        const mid = vh * 0.52;
-        let best = ledgerItems[0];
-        let bestDist = Infinity;
-        ledgerItems.forEach((li) => {
-          const r = li.getBoundingClientRect();
-          const d = Math.abs((r.top + r.bottom) / 2 - mid);
-          if (d < bestDist) {
-            bestDist = d;
-            best = li;
-          }
-        });
-        ledgerItems.forEach((li) => li.classList.toggle('is-active', li === best));
-      }
+      if (!ledgerItems.length) return;
+      const mid = (window.innerHeight || 860) * 0.52;
+      let best = ledgerItems[0];
+      let bestDist = Infinity;
+      ledgerItems.forEach((li) => {
+        const r = li.getBoundingClientRect();
+        const d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestDist) {
+          bestDist = d;
+          best = li;
+        }
+      });
+      ledgerItems.forEach((li) => li.classList.toggle('is-active', li === best));
     };
-
     const schedule = () => {
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(updateScroll);
       }
     };
-
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
     updateScroll();

@@ -8,15 +8,28 @@ import '../styles/pages.css';
 <BaseLayout
   title="Page not found — Albiex Synth City"
   description="The page you requested could not be found on the Albiex Synth City website."
+  headerTheme="dark"
+  bodyClass="sub-page"
 >
-  <div class="wrap not-found">
-    <h1>Page not found</h1>
-    <p class="lede">That address is not on the map — the page may have moved or the link may have a typo. Here are the main pages for Albiex Synth City:</p>
-    <div class="actions">
-      <a class="btn" href="/">Back to home <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn ghost" href="/how-it-works/">How it works</a>
-      <a class="btn ghost" href="/technical-information/">Technical information</a>
-      <a class="btn ghost" href="/docs/">Documentation</a>
+  <section class="sub-hero" aria-label="Page not found">
+    <div class="wrap">
+      <span class="sub-kicker"><i></i><span>404 &middot; Off the map</span></span>
+      <h1>Page not found</h1>
+      <p class="sub-lede">That address is not on the map &mdash; the page may have moved or the link may have a typo. Here are the main pages for Albiex Synth City:</p>
     </div>
-  </div>
+  </section>
+
+  <section class="sub-band is-first">
+    <div class="wrap">
+      <div class="sub-sheet not-found-sheet">
+        <div class="actions">
+          <a class="btn" href="/">Back to home <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="/how-it-works/">How it works</a>
+          <a class="btn ghost" href="/technical-information/">Technical information</a>
+          <a class="btn ghost" href="/faq/">FAQ</a>
+          <a class="btn ghost" href="/docs/">Documentation</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

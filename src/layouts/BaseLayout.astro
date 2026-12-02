@@ -10,12 +10,22 @@ interface Props {
   description?: string;
   current?: 'how' | 'technical' | 'faq';
   canonicalPath?: string;
+  headerTheme?: 'light' | 'dark';
+  bodyClass?: string;
 }
 
-const { title, description, current, canonicalPath } = Astro.props;
+const {
+  title,
+  description,
+  current,
+  canonicalPath,
+  headerTheme = 'light',
+  bodyClass,
+} = Astro.props;
 const siteOrigin = 'https://albiex.org';
 const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : undefined;
 const ogImage = `${siteOrigin}/assets/og-card.png`;
+const themeColor = headerTheme === 'dark' ? '#0c1521' : '#f7f5f0';
 ---
 
 <!doctype html>
@@ -23,7 +33,7 @@ const ogImage = `${siteOrigin}/assets/og-card.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="theme-color" content={themeColor} />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -46,9 +56,10 @@ const ogImage = `${siteOrigin}/assets/og-card.png`;
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body>
+  <body class={bodyClass}>
+    <div class="site-guides" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader current={current} />
+    <SiteHeader current={current} theme={headerTheme} />
     <main id="main">
       <slot />
     </main>

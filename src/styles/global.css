@@ -80,9 +80,9 @@
   --sans: 'Hanken Grotesk', system-ui, sans-serif;
   --mono: 'JetBrains Mono', monospace;
   --sign: 'Chakra Petch', sans-serif;
-  --edge: 40px;
-  --max: 1280px;
-  --head: 68px;
+  --edge: clamp(20px, 3.4vw, 64px);
+  --max: 1920px;
+  --head: 64px;
 }
 
 * {
@@ -127,6 +127,39 @@ button:focus-visible {
   padding: 0 var(--edge);
 }
 
+/* Subtle Transit Enamel architectural outer rails on wide displays */
+.site-guides {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .site-guides {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .site-guides::before,
+  .site-guides::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    border-left: 1px dashed rgba(16, 26, 38, 0.09);
+  }
+
+  .site-guides::before {
+    left: calc(max(0px, (100vw - var(--max)) / 2) + var(--edge) - 20px);
+  }
+
+  .site-guides::after {
+    right: calc(max(0px, (100vw - var(--max)) / 2) + var(--edge) - 20px);
+  }
+}
+
 .skip {
   position: absolute;
   left: var(--edge);
@@ -147,10 +180,46 @@ button:focus-visible {
 header.site-header {
   position: sticky;
   top: 0;
-  z-index: 5;
-  background: rgba(251, 251, 250, 0.92);
-  backdrop-filter: blur(6px);
+  z-index: 20;
+  background: rgba(251, 251, 250, 0.93);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
+}
+
+header.site-header.is-dark {
+  background: rgba(12, 21, 33, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: #f5f3ee;
+}
+
+header.site-header.is-dark nav.site-nav {
+  color: #cbd8e6;
+}
+
+header.site-header.is-dark nav.site-nav a:hover,
+header.site-header.is-dark nav.site-nav a[aria-current='page'] {
+  color: #ffffff;
+}
+
+header.site-header.is-dark nav.site-nav a[aria-current='page'] {
+  background-size: 100% 2px;
+}
+
+header.site-header.is-dark .pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f7f5f0;
+}
+
+header.site-header.is-dark .pill:hover {
+  border-color: var(--signal);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+header.site-header.is-dark .menu {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f7f5f0;
 }
 
 header.site-header .wrap {
@@ -175,19 +244,20 @@ header.site-header .wrap {
 nav.site-nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: 28px;
+  gap: 30px;
   font-size: 15px;
   margin-left: auto;
   white-space: nowrap;
 }
 
 nav.site-nav a {
-  background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.25s;
+  padding: 4px 0;
+  background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.25s, color 0.15s;
 }
 
 nav.site-nav a:hover {
-  background-size: 100% 1px;
+  background-size: 100% 2px;
 }
 
 .nav-gh {
@@ -348,6 +418,16 @@ footer.site-footer .legal {
     padding: 12px 0;
     font-size: 17px;
     border-bottom: 1px solid var(--rule);
+  }
+
+  header.site-header.is-dark.open nav.site-nav {
+    background: #0c1521;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    color: #f5f3ee;
+  }
+
+  header.site-header.is-dark.open nav.site-nav a {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
   }
 
   footer.site-footer .row {

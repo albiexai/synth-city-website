@@ -1,15 +1,67 @@
 ---
 // How it works page for Albiex Synth City.
-// Shares Transit Enamel tokens, header and footer from BaseLayout,
-// home.css and pages.css. First textual product mention uses the full
-// name (Albiex Synth City), with Synth City after that.
+// Shares the Blue-Hour Control Room hero, warm stone ground, elevated
+// architectural sheets, and container-locked equal-height visual stage from
+// BaseLayout, home.css and pages.css. First textual product mention uses the
+// full name (Albiex Synth City), with Synth City after that.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import LoopDiagram from '../components/LoopDiagram.astro';
 import BacklogPlate from '../components/BacklogPlate.astro';
 import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
+import '../styles/plates.css';
 import '../styles/home.css';
 import '../styles/pages.css';
+
+const outerSteps = [
+  {
+    id: 'step-backlog',
+    key: 'backlog',
+    num: '01',
+    title: 'Write the backlog in GitHub',
+    desc: 'Write the features you want in GitHub, each with a clear result, put them in order, and mark the ones that are ready to build. Your AI assistants can draft them with you.',
+    call: 'what gets built, and in what order.',
+    note: 'GitHub queue · label dispatch',
+  },
+  {
+    id: 'step-roster',
+    key: 'roster',
+    num: '02',
+    title: 'Put together the team rosters',
+    desc: 'Choose who is on each team and what each member does: an AI Leader, agent owners who plan and build, and AI reviewers. Every member runs its own harness and model family.',
+    call: 'who is on each team, and which tools and models they use.',
+    note: 'Example data · Release crew',
+  },
+  {
+    id: 'step-rules',
+    key: 'rules',
+    num: '03',
+    title: 'Set the rules of play',
+    desc: 'Give each member its instructions, and set the limits the team works within: how finished work may merge, and finite limits for automated work. Decisions you keep wait for your word.',
+    call: 'publication, budgets, AI models, and safety stops stay yours.',
+    note: 'Backend rules · not prompts',
+  },
+  {
+    id: 'step-autonomy',
+    key: 'autonomy',
+    num: '04',
+    title: 'Switch autonomy on',
+    desc: 'Autonomy stays off until you turn it on, team by team. Then the AI Leader starts taking ready features from the GitHub repository it watches, and you can pause any repo in one click.',
+    call: 'when the teams start, and when they pause.',
+    note: 'Example data · 2 repositories',
+  },
+];
+
+const glossary = [
+  ['Feature', 'something you want built, with a clear result.'],
+  ['AI team', 'the AI agents working on your features.'],
+  ['Agent owner', 'the AI agent who plans and builds one feature.'],
+  ['AI Leader', 'the AI agent who approves the plans and coordinates the team.'],
+  ['AI reviewer', 'an AI agent who checks work they did not build.'],
+  ['Harness', 'the agent tool a team member runs.'],
+  ['Synth City', 'your self-hosted control centre and the AI teams working through your GitHub backlog.'],
+  ['Merged', "finished work joined into the project's shared version on GitHub."],
+];
 ---
 
 <BaseLayout
@@ -17,99 +69,417 @@ import '../styles/pages.css';
   description="Albiex Synth City runs two loops: you set up the work and the teams, and each team carries one ready feature at a time back to GitHub."
   current="how"
   canonicalPath="/how-it-works/"
+  headerTheme="dark"
+  bodyClass="sub-page"
 >
-
-<div class="wrap page-intro">
-  <h1>How it works</h1>
-  <p class="lede">Albiex Synth City runs two loops. In the outer loop, you set up the work and the teams. In the inner loop, each team takes one ready feature at a time and carries it, finished, back to GitHub.</p>
-</div>
-
-<section id="outer"><div class="wrap">
-  <div class="loop-head"><h2>The outer loop: you set up the work and the teams</h2>
-  <p>Four decisions start everything. Your AI assistants can help with each of them; the decisions stay yours.</p></div>
-  <article class="step" id="step-backlog">
-    <div><span class="n">Outer loop · 1 of 4</span><h2>Write the backlog in GitHub</h2><p>Write the features you want in GitHub, each with a clear result, put them in order, and mark the ones that are ready to build. Your AI assistants can draft them with you.</p><p class="call"><strong>Your call:</strong> what gets built, and in what order.</p></div>
-    <BacklogPlate />
-  </article><article class="step" id="step-roster">
-    <div><span class="n">Outer loop · 2 of 4</span><h2>Put together the team rosters</h2><p>Choose who is on each team and what each member does: an AI Leader, agent owners who plan and build, and AI reviewers. Every member runs its own harness and its own model, so one team can mix Claude Code, Codex, GitHub Copilot and others, and several model families.</p><p class="call"><strong>Your call:</strong> who is on each team, and which tools and models they use.</p></div>
-    <div class="app"><div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div><img src="/assets/tour/teams.png" alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code and Codex CLI seats, each online and wakeable." width="1280" height="800" loading="lazy" decoding="async" /></div>
-  </article><article class="step" id="step-rules">
-    <div><span class="n">Outer loop · 3 of 4</span><h2>Set the rules of play</h2><p>Give each member its instructions, and set the limits the team works within: how finished work may merge, and finite limits for automated work. Decisions you keep for yourself wait for your word.</p><p class="call"><strong>Your call:</strong> publication, budgets, AI models, and safety stops stay yours.</p></div>
-    <DeliveryPolicyPlate />
-  </article><article class="step" id="step-autonomy">
-    <div><span class="n">Outer loop · 4 of 4</span><h2>Switch autonomy on</h2><p>Autonomy stays off until you turn it on, team by team. Then the AI Leader starts taking the ready features from the GitHub repository it watches, and the inner loop begins. You can pause a team, or a single repository, at any time.</p><p class="call"><strong>Your call:</strong> when the teams start, and when they pause.</p></div>
-    <div class="app"><div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div><img src="/assets/tour/overview.png" alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)." width="1280" height="800" loading="lazy" decoding="async" /></div>
-  </article>
-</div></section>
-
-<section id="inner" style="background:#EFEADF"><div class="wrap">
-  <div class="loop-head"><h2>The inner loop: each team carries a feature to GitHub</h2>
-  <p>Every ready feature gets its own AI team, and teams work side by side at their own pace. Inside each team, the same five stages repeat for every feature.</p></div>
-  <div class="walk" style="margin-top:28px"><figure class="plate" aria-labelledby="scene-cap">
-    <div class="plate-head">
-      <p id="scene-cap"><span class="cap-wide">The inner loop, running: choose a stage to read about it below.</span><span class="cap-phone">The inner loop, running: choose a stage to read about it below.</span></p>
-      <div class="plate-tools">
-        <ul class="key"><li><svg width="9" height="18" viewBox="-10 -10 20 46" aria-hidden="true"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li><li><svg width="12" height="16" viewBox="-12 -15 24 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>Your AI assistants</li><li><svg width="34" height="16" viewBox="-12 -15 68 30" aria-hidden="true"><g transform="translate(0 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(22 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g><g transform="translate(44 0)"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></g></svg>AI agents: one colour per feature in progress</li><li><i class="sw" style="background:#7D8C96"></i>GitHub</li><li><i class="sw" style="background:#1B2A3E"></i>Synth City control</li></ul>
-        <button class="playpause" type="button" aria-controls="street" aria-label="Pause inner-loop street animation">
-          <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
-          <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
-          <span>Pause</span>
-        </button>
+  <section class="sub-hero" aria-label="Introduction">
+    <div class="wrap">
+      <div class="sub-hero-head">
+        <div class="sub-hero-copy">
+          <span class="sub-kicker"><i></i><span>How it works &middot; Two loops</span></span>
+          <h1>How it works</h1>
+          <p class="sub-lede">Albiex Synth City runs two loops. In the outer loop, you set up the work and the teams. In the inner loop, each team takes one ready feature at a time and carries it, finished, back to GitHub.</p>
+        </div>
+      </div>
+      <div class="sub-hero-meta">
+        <ul class="sub-jump" aria-label="On this page">
+          <li><a href="#outer"><span class="jn">01</span>Outer loop</a></li>
+          <li><a href="#inner"><span class="jn">02</span>Inner loop</a></li>
+          <li><a href="#highlights"><span class="jn">03</span>Highlights</a></li>
+          <li><a href="#words"><span class="jn">04</span>Glossary</a></li>
+          <li><a href="#share"><span class="jn">05</span>Next steps</a></li>
+        </ul>
+        <ul class="sub-hero-facts" aria-label="Loop summary">
+          <li>4 Director decisions</li>
+          <li>5 stages per feature</li>
+          <li>Autonomy off by default</li>
+        </ul>
       </div>
     </div>
-    <div class="frame"><StreetScene id="street" prefix="hiw" steps label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel" />
-      <ol class="steps" aria-label="Jump to a stage"><li><a href="#stage-plan">Plan</a></li><li><a href="#stage-build">Build</a></li><li><a href="#stage-review">Review</a></li><li><a href="#stage-verify">Verify</a></li><li><a href="#stage-merged">Merged</a></li></ol></div>
-  </figure></div>
-  <LoopDiagram />
-  <div class="inner-shot">
-    <p>Follow every feature as it moves: the Work view shows each one's team, owner and stage, and what it is waiting for.</p>
-    <div class="app"><div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
-    <img src="/assets/work-active.png" alt="The Synth City Work view with example data for example/sample-app: four features, each with its team, state, owner and pull request." width="1280" height="800" loading="lazy" decoding="async" /></div>
-  </div>
-</div></section>
+  </section>
 
-<section id="highlights"><div class="wrap">
-  <h2>Highlights: what makes Synth City different</h2>
-  <ul class="hl">
-    <li><h3>Your tools, your subscriptions, your choice of models.</h3><p>Synth City works with the AI harnesses you already use, the agent tools your team members run: Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview) today, with more on the way. Each one runs signed in with your own subscriptions. Every role in a team gets its own harness and its own model, so a team can mix model families.</p></li>
-    <li><h3>Adversarial reviews.</h3><p>The AI reviewer is a different agent from the one who built the work — another agent whose job is to challenge it. And because each role carries its own model choice, you can give the reviewer role a different model family from the builder's, for a second perspective on the same work.</p></li>
-    <li><h3>Agent Mail: read how your team works together.</h3><p>Your AI team members talk to each other through Agent Mail as they work — asking questions, sharing context, and handing work over. Every message is kept, so you can read exactly how the team reached each decision. When a decision is yours, they can reach you the same way.</p></li>
-    <li><h3>Agent Bridge: watch every agent at work.</h3><p>Agent Bridge shows each agent's live session side by side, with a live preview of what it is doing right now. Look over any agent's shoulder, at any time.</p></li>
-    <li><h3>The production dashboard.</h3><p>One overview keeps all of Synth City in view: what needs you first, and how every team's work is going.</p></li>
-    <li><h3>Deterministic merge gates and finite limits.</h3><p>Backend rules enforce plan approvals, independent exact-head reviews, required CI checks, revision budgets and daily merge caps — never relying on prompts alone to keep automated work safe.</p></li>
-  </ul>
-</div></section>
+  <section id="outer" class="sub-band is-first" aria-labelledby="outer-heading">
+    <div class="wrap">
+      <div class="sp-sheet sub-sp" data-sp-group="outer">
+        <div class="sp-sidebar">
+          <div class="sp-sidebar-head">
+            <span class="kicker">Outer loop &middot; 4 Director calls</span>
+            <h2 id="outer-heading">You set up the work and the teams</h2>
+            <p class="sp-sidebar-copy">Four decisions start everything. Your AI assistants can help with each of them; the decisions stay yours.</p>
+          </div>
 
-<section id="words"><div class="wrap">
-  <h2>Words on this page</h2>
-  <dl class="words"><dt>Feature</dt><dd>something you want built, with a clear result.</dd><dt>AI team</dt><dd>the AI agents working on your features.</dd><dt>Agent owner</dt><dd>the AI agent who plans and builds one feature.</dd><dt>AI Leader</dt><dd>the AI agent who approves the plans and coordinates the team.</dd><dt>AI reviewer</dt><dd>an AI agent who checks work they did not build.</dd><dt>Harness</dt><dd>the agent tool a team member runs.</dd><dt>Synth City</dt><dd>your self-hosted control centre and the AI teams working through your GitHub backlog.</dd><dt>Merged</dt><dd>finished work joined into the project's shared version on GitHub.</dd></dl>
-</div></section>
+          <div class="sp-nav" role="tablist" aria-orientation="vertical" aria-label="Outer loop steps">
+            {outerSteps.map((step, idx) => (
+              <button
+                id={step.id}
+                class:list={['sp-item', { 'is-on': idx === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`outer-panel-${step.key}`}
+                tabindex={idx === 0 ? 0 : -1}
+                data-sp-index={idx}
+                data-sp-note={step.note}
+                data-sp-call={step.call}
+              >
+                <span class="sp-item-top">
+                  <span class="sp-num">{step.num}</span>
+                  <span class="sp-title">{step.title}</span>
+                </span>
+                <span class="sp-desc">{step.desc}</span>
+                <span class="sp-call"><strong>Your call:</strong> {step.call}</span>
+              </button>
+            ))}
+          </div>
+        </div>
 
-<section id="share" class="ti-band" style="background:#E8ECF0"><div class="wrap">
-  <h2>Share or go deeper</h2>
-  <div class="ti-handoff">
-    <div>
-      <h3>Send this to a colleague</h3>
-      <p class="share-quote">&ldquo;Worth a look: Albiex Synth City &mdash; your GitHub backlog, planned, built and reviewed by self-hosted AI teams.&rdquo;</p>
-      <div class="actions">
-        <button class="btn ghost" type="button" data-copy-share aria-live="polite">Copy summary &amp; link</button>
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <span class="sp-step-tag" data-sp-tag>Outer loop &middot; Step 1 of 4</span>
+            <div class="sp-controls">
+              <div class="sp-arrows">
+                <button class="sp-arr" type="button" data-sp-prev aria-label="Previous outer loop step">&larr;</button>
+                <span class="sp-counter" aria-live="polite">01 / 04</span>
+                <button class="sp-arr" type="button" data-sp-next aria-label="Next outer loop step">&rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="sp-mobile-desc" data-sp-desc-out>{outerSteps[0].desc}</p>
+          <p class="sp-mobile-call"><strong>Your call:</strong> <span data-sp-call-out>{outerSteps[0].call}</span></p>
+
+          <div class="sp-stage">
+            <div id="outer-panel-backlog" class="sp-slide is-on" role="tabpanel" aria-labelledby="step-backlog">
+              <BacklogPlate />
+            </div>
+
+            <div id="outer-panel-roster" class="sp-slide" role="tabpanel" aria-labelledby="step-roster" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
+                <img
+                  src="/assets/tour/teams.png"
+                  alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code and Codex CLI seats, each online and wakeable."
+                  width="1280"
+                  height="800"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="outer-panel-rules" class="sp-slide" role="tabpanel" aria-labelledby="step-rules" hidden>
+              <DeliveryPolicyPlate />
+            </div>
+
+            <div id="outer-panel-autonomy" class="sp-slide" role="tabpanel" aria-labelledby="step-autonomy" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
+                <img
+                  src="/assets/tour/overview.png"
+                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
+                  width="1280"
+                  height="800"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-foot">
+            <div class="sp-foot-links">
+              <a class="quiet" href="#inner">Next: watch the inner loop &darr;</a>
+              <a class="quiet" href="/technical-information/">Read Technical information &rarr;</a>
+            </div>
+            <span class="sp-note" data-sp-note-out>{outerSteps[0].note}</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div>
-      <h3>Ready to look under the hood?</h3>
-      <p>Review the local privacy boundary, four-step installation, supported harnesses, and built-in safety defaults.</p>
-      <div class="actions">
-        <a class="btn" href="/technical-information/">Technical information <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="/faq/">Read the FAQ</a>
+  </section>
+
+  <section id="inner" class="sub-band" aria-labelledby="inner-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Inner loop &middot; 5 stages per feature</span>
+            <h2 id="inner-heading">Each team carries a feature to GitHub</h2>
+            <p>Every ready feature gets its own AI team, and teams work side by side at their own pace. Inside each team, the same five stages repeat for every feature.</p>
+          </div>
+        </div>
+
+        <figure class="hiw-inner-window" data-tab="street" aria-labelledby="scene-cap" style="margin:0">
+          <div class="bh-stage-bar">
+            <div class="bh-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bh-tabs" role="tablist" aria-label="Inner loop view">
+              <button
+                id="hiw-tab-street"
+                class="bh-tab is-on"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="hiw-panel-street"
+                data-hiw-target="street"
+              >Live Street View</button>
+              <button
+                id="hiw-tab-work"
+                class="bh-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="hiw-panel-work"
+                tabindex="-1"
+                data-hiw-target="work"
+              >Work Dashboard</button>
+            </div>
+            <div class="bh-stage-tools">
+              <button class="playpause" type="button" aria-controls="street" aria-label="Pause inner-loop street animation">
+                <svg class="i-pause" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+                <svg class="i-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg>
+                <span>Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hiw-inner-body">
+            <div id="hiw-panel-street" class="frame" role="tabpanel" aria-labelledby="hiw-tab-street">
+              <StreetScene
+                id="street"
+                prefix="hiw"
+                steps
+                label="Synth City signal works: three AI teams guide their feature parcels through Plan, Build, Review and Verify, finished parcels ride the rail back to GitHub alone, and you supervise every hall by wire from your control panel"
+              />
+              <ol class="steps" aria-label="Jump to a stage">
+                <li><a href="#stage-plan">Plan</a></li>
+                <li><a href="#stage-build">Build</a></li>
+                <li><a href="#stage-review">Review</a></li>
+                <li><a href="#stage-verify">Verify</a></li>
+                <li><a href="#stage-merged">Merged</a></li>
+              </ol>
+            </div>
+
+            <div id="hiw-panel-work" class="bh-work-panel" role="tabpanel" aria-labelledby="hiw-tab-work" hidden>
+              <img
+                src="/assets/work-active.png"
+                alt="The Synth City Work view with example data for example/sample-app: four features, each with its team, state, owner and pull request."
+                width="1280"
+                height="800"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="bh-stage-foot">
+            <p id="scene-cap" class="foot-street">
+              <span class="cap-wide">The inner loop, running &mdash; select a stage pill above to jump into the flow diagram below.</span>
+              <span class="cap-phone">The inner loop, running &mdash; tap a stage to jump below.</span>
+            </p>
+            <ul class="key foot-street" aria-hidden="true">
+              <li><svg width="8" height="15" viewBox="-10 -10 20 46"><circle r="7.5" fill="#F5C77A" stroke="#101A26" stroke-width="2"/><rect x="-8" y="8" width="16" height="27" rx="6" fill="#F59E0B" stroke="#101A26" stroke-width="2"/></svg>You</li>
+              <li><svg width="10" height="14" viewBox="-12 -15 24 30"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#FBBF24" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon points="0,-7 5,0 0,7 -5,0" fill="#14B8A6"/></svg>Assistants</li>
+              <li><svg width="28" height="14" viewBox="-12 -15 68 30"><polygon points="0,-14 10.5,0 0,14 -10.5,0" fill="#60A5FA" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon transform="translate(22 0)" points="0,-14 10.5,0 0,14 -10.5,0" fill="#A3E635" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/><polygon transform="translate(44 0)" points="0,-14 10.5,0 0,14 -10.5,0" fill="#FB7185" stroke="#101A26" stroke-width="2" stroke-linejoin="round"/></svg>AI teams</li>
+              <li><i class="sw" style="background:#7D8C96"></i>GitHub</li>
+            </ul>
+            <div class="foot-work">
+              <span>Example data (example/sample-app) &mdash; follow every feature's team, owner, stage, and pull request in the Work view.</span>
+              <span class="bh-live-dot">Factory running</span>
+            </div>
+          </div>
+        </figure>
+
+        <div class="hiw-diagram-panel">
+          <div class="hiw-diagram-label">
+            <h3>Stage-by-stage handovers and review loops</h3>
+            <span>Plan &rarr; Build &rarr; Review &rarr; Verify &rarr; Merged</span>
+          </div>
+          <LoopDiagram />
+        </div>
       </div>
     </div>
-  </div>
-</div></section>
+  </section>
 
+  <section id="highlights" class="sub-band" aria-labelledby="highlights-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Highlights</span>
+            <h2 id="highlights-heading">What makes Synth City different</h2>
+          </div>
+        </div>
+        <ul class="hl">
+          <li><span class="hl-num">01</span><h3>Your tools, your subscriptions, your choice of models.</h3><p>Synth City works with the AI harnesses you already use, the agent tools your team members run: Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview) today, with more on the way. Each one runs signed in with your own subscriptions. Every role in a team gets its own harness and its own model, so a team can mix model families.</p></li>
+          <li><span class="hl-num">02</span><h3>Adversarial reviews.</h3><p>The AI reviewer is a different agent from the one who built the work &mdash; another agent whose job is to challenge it. And because each role carries its own model choice, you can give the reviewer role a different model family from the builder's, for a second perspective on the same work.</p></li>
+          <li><span class="hl-num">03</span><h3>Agent Mail: read how your team works together.</h3><p>Your AI team members talk to each other through Agent Mail as they work &mdash; asking questions, sharing context, and handing work over. Every message is kept, so you can read exactly how the team reached each decision. When a decision is yours, they can reach you the same way.</p></li>
+          <li><span class="hl-num">04</span><h3>Agent Bridge: watch every agent at work.</h3><p>Agent Bridge shows each agent's live session side by side, with a live preview of what it is doing right now. Look over any agent's shoulder, at any time.</p></li>
+          <li><span class="hl-num">05</span><h3>The production dashboard.</h3><p>One overview keeps all of Synth City in view: what needs you first, and how every team's work is going.</p></li>
+          <li><span class="hl-num">06</span><h3>Deterministic merge gates and finite limits.</h3><p>Backend rules enforce plan approvals, independent exact-head reviews, required CI checks, revision budgets and daily merge caps &mdash; never relying on prompts alone to keep automated work safe.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="words" class="sub-band" aria-labelledby="words-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Glossary</span>
+            <h2 id="words-heading">Words on this page</h2>
+          </div>
+        </div>
+        <dl class="words">
+          {glossary.map(([term, def]) => (
+            <div class="words-row">
+              <dt>{term}</dt>
+              <dd>{def}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="share" class="sub-band" aria-labelledby="share-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Next steps</span>
+            <h2 id="share-heading">Share or go deeper</h2>
+          </div>
+        </div>
+        <div class="handoff-grid">
+          <div class="handoff-col">
+            <div>
+              <h3>Send this to a colleague</h3>
+              <p class="share-quote">&ldquo;Worth a look: Albiex Synth City &mdash; your GitHub backlog, planned, built and reviewed by self-hosted AI teams.&rdquo;</p>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" type="button" data-copy-share aria-live="polite">Copy summary &amp; link</button>
+            </div>
+          </div>
+          <div class="handoff-col">
+            <div>
+              <h3>Ready to look under the hood?</h3>
+              <p>Review the local privacy boundary, four-step installation, supported harnesses, and built-in safety defaults.</p>
+            </div>
+            <div class="actions">
+              <a class="btn" href="/technical-information/">Technical information <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn ghost" href="/faq/">Read the FAQ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
-  // On phones the vertical diagram is shown, so stage links jump to its boxes.
+  // Under reduced motion the street animation doesn't run, so its pause toggle has nothing to pause.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLButtonElement>('.playpause').forEach((b) => (b.hidden = true));
+  }
+
+  // 1. Interactive Outer Loop Spotlight sheet (manual step-through, 0px resize)
+  const outerSheet = document.querySelector<HTMLElement>('[data-sp-group="outer"]');
+  if (outerSheet) {
+    const items = Array.from(outerSheet.querySelectorAll<HTMLButtonElement>('.sp-item'));
+    const slides = Array.from(outerSheet.querySelectorAll<HTMLElement>('.sp-slide'));
+    const counter = outerSheet.querySelector<HTMLElement>('.sp-counter');
+    const tag = outerSheet.querySelector<HTMLElement>('[data-sp-tag]');
+    const noteOut = outerSheet.querySelector<HTMLElement>('[data-sp-note-out]');
+    const descOut = outerSheet.querySelector<HTMLElement>('[data-sp-desc-out]');
+    const callOut = outerSheet.querySelector<HTMLElement>('[data-sp-call-out]');
+    const prevBtn = outerSheet.querySelector<HTMLButtonElement>('[data-sp-prev]');
+    const nextBtn = outerSheet.querySelector<HTMLButtonElement>('[data-sp-next]');
+    let idx = 0;
+
+    const showStep = (next: number, focusTab = false) => {
+      idx = (next + items.length) % items.length;
+      items.forEach((btn, i) => {
+        const on = i === idx;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+        if (on && focusTab) btn.focus();
+      });
+      slides.forEach((slide, i) => {
+        const on = i === idx;
+        slide.classList.toggle('is-on', on);
+        slide.hidden = !on;
+      });
+      if (counter) counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      if (tag) tag.textContent = `Outer loop · Step ${idx + 1} of ${items.length}`;
+      if (noteOut) noteOut.textContent = items[idx].dataset.spNote || '';
+      if (descOut) descOut.textContent = items[idx].querySelector('.sp-desc')?.textContent || '';
+      if (callOut) callOut.textContent = items[idx].dataset.spCall || '';
+    };
+
+    items.forEach((btn, i) => {
+      btn.addEventListener('click', () => showStep(i));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          showStep(i + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showStep(i - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          showStep(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          showStep(items.length - 1, true);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => showStep(idx - 1));
+    nextBtn?.addEventListener('click', () => showStep(idx + 1));
+
+    // Support direct deep links (#step-backlog, #step-roster, #step-rules, #step-autonomy)
+    const syncHash = () => {
+      const id = window.location.hash.slice(1);
+      const match = items.findIndex((b) => b.id === id);
+      if (match >= 0) showStep(match);
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+  }
+
+  // 2. Inner Loop view switcher (Live Street View | Work Dashboard)
+  const innerWin = document.querySelector<HTMLElement>('.hiw-inner-window');
+  const innerTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hiw-target]'));
+  const innerStreet = document.getElementById('hiw-panel-street');
+  const innerWork = document.getElementById('hiw-panel-work');
+
+  function selectInnerTab(target: string, focusTab = false) {
+    if (!innerWin) return;
+    innerWin.setAttribute('data-tab', target);
+    innerTabs.forEach((tab) => {
+      const on = tab.dataset.hiwTarget === target;
+      tab.classList.toggle('is-on', on);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focusTab) tab.focus();
+    });
+    if (innerStreet) innerStreet.hidden = target !== 'street';
+    if (innerWork) innerWork.hidden = target !== 'work';
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  }
+
+  innerTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectInnerTab(tab.dataset.hiwTarget || 'street'));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = innerTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + innerTabs.length) % innerTabs.length];
+        selectInnerTab(next.dataset.hiwTarget || 'street', true);
+      }
+    });
+  });
+
+  // 3. On phones the vertical diagram is shown, so stage links jump to its boxes.
   document.querySelectorAll('.steps a').forEach((a) => {
     a.addEventListener('click', (e) => {
       if (!matchMedia('(max-width: 720px)').matches) return;
@@ -125,7 +495,7 @@ import '../styles/pages.css';
     });
   });
 
-  // Real copy action for sharing the page summary with a colleague.
+  // 4. Real copy action for sharing the page summary with a colleague.
   const shareBtn = document.querySelector<HTMLButtonElement>('[data-copy-share]');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {

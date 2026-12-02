@@ -5,15 +5,21 @@
 // with Synth City after that (website-and-docs.md section 4.7).
 interface Props {
   current?: 'how' | 'technical' | 'faq';
+  theme?: 'light' | 'dark';
 }
 
-const { current } = Astro.props;
+const { current, theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'is-dark': isDark }]}>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Albiex Synth City — home">
-      <img src="/brand/albiex-logo-compact.svg" alt="Albiex Synth City" height="44" />
+      <img
+        src={isDark ? '/brand/albiex-logo-compact-dark.svg' : '/brand/albiex-logo-compact.svg'}
+        alt="Albiex Synth City"
+        height="44"
+      />
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="/how-it-works/" aria-current={current === 'how' ? 'page' : undefined}>How it works</a>

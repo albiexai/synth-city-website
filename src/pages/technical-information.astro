@@ -1,17 +1,38 @@
 ---
 // Technical information page for Albiex Synth City.
-// Shares the Transit Enamel palette, typography, header and footer from
-// BaseLayout, home.css and pages.css. First textual product mention uses
-// the full name (Albiex Synth City), with Synth City after that.
+// Shares the Blue-Hour Control Room hero, warm stone ground, elevated
+// architectural sheets, and container-locked equal-height visual stage from
+// BaseLayout, home.css and pages.css. First textual product mention uses the
+// full name (Albiex Synth City), with Synth City after that.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
 import InstallTerminalPlate from '../components/InstallTerminalPlate.astro';
-import AgentMailPlate from '../components/AgentMailPlate.astro';
-import AgentBridgePlate from '../components/AgentBridgePlate.astro';
+import '../styles/plates.css';
 import '../styles/home.css';
 import '../styles/pages.css';
 
 const githubUrl = 'https://github.com/albiexai/synth-city';
+
+const visibilityViews = [
+  {
+    id: 'vis-tab-mail',
+    panelId: 'vis-panel-mail',
+    num: '01',
+    title: 'Agent Mail: the structured decision trail',
+    desc: 'Every question, plan approval, context request and handover between team members is stored in durable local SQLite mailboxes — so you can trace why any change happened, even after restarts.',
+    tag: 'Live visibility · Agent Mail',
+    note: 'Example data · local SQLite log',
+  },
+  {
+    id: 'vis-tab-bridge',
+    panelId: 'vis-panel-bridge',
+    num: '02',
+    title: 'Agent Bridge: live sessions side by side',
+    desc: "Look over any agent's shoulder in real time across mixed providers. Contextual views open locked read-only by default — toggle interactive control only when you choose to step in.",
+    tag: 'Live visibility · Team lanes',
+    note: 'Example data · live tmux lanes',
+  },
+];
 ---
 
 <BaseLayout
@@ -19,324 +40,513 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
   description="Architecture, privacy boundary, requirements, four-step local installation, supported harnesses, and built-in safety defaults for Albiex Synth City."
   current="technical"
   canonicalPath="/technical-information/"
+  headerTheme="dark"
+  bodyClass="sub-page"
 >
-
-<div class="wrap page-intro">
-  <h1>Technical information</h1>
-  <p class="lede">Albiex Synth City runs on your own machine, with the AI coding tools you already pay for — clear enough to evaluate in two minutes, light enough to install in five.</p>
-
-  <ul class="ti-specs" aria-label="Technical overview">
-    <li>
-      <span class="k">Deployment</span>
-      <span class="v">Local machine only</span>
-      <span class="d">Runs natively alongside your CLIs. No cloud control plane or Docker.</span>
-    </li>
-    <li>
-      <span class="k">Data &amp; privacy</span>
-      <span class="v">Zero telemetry</span>
-      <span class="d">Logins and SQLite history stay on your machine. Code goes only to GitHub and your own AI providers.</span>
-    </li>
-    <li>
-      <span class="k">AI harnesses</span>
-      <span class="v">6 active + 1 preview</span>
-      <span class="d">Assign a different harness and model to every seat on a team.</span>
-    </li>
-    <li>
-      <span class="k">Licence</span>
-      <span class="v">Open source (MIT)</span>
-      <span class="d">Free to inspect, self-host and adapt directly from GitHub.</span>
-    </li>
-  </ul>
-
-  <ul class="ti-jump" aria-label="On this page">
-    <li><a class="quiet" href="#need">Boundary &amp; requirements</a></li>
-    <li><a class="quiet" href="#install">Install in 4 steps</a></li>
-    <li><a class="quiet" href="#harnesses">Harnesses &amp; models</a></li>
-    <li><a class="quiet" href="#see">Live visibility</a></li>
-    <li><a class="quiet" href="#teams">Turning on teams</a></li>
-  </ul>
-</div>
-
-<section id="need" class="ti-band">
-  <div class="wrap ti-split center">
-    <div class="ti-copy">
-      <h2>Runs on your machine — nothing goes to Albiex</h2>
-      <p>Synth City sits directly alongside the coding-agent CLIs and sign-ins your team already trusts. There is no hosted Synth City account, no external database to operate, and no credentials sent to Albiex.</p>
-      <p>Because it coordinates local CLIs, tmux sessions and repository copies directly, Synth City runs natively on the host rather than inside Docker. For stricter separation, the controller and the AI agents can run under different Linux users.</p>
-
-      <dl class="ti-req">
-        <div class="ti-req-row">
-          <dt>Python</dt>
-          <dd>3.11 or newer</dd>
+  <section class="sub-hero" aria-label="Technical overview">
+    <div class="wrap">
+      <div class="sub-hero-head">
+        <div class="sub-hero-copy">
+          <span class="sub-kicker"><i></i><span>Technical information &middot; Local architecture</span></span>
+          <h1>Technical information</h1>
+          <p class="sub-lede">Albiex Synth City runs on your own machine, with the AI coding tools you already pay for &mdash; clear enough to evaluate in two minutes, light enough to install in five.</p>
         </div>
-        <div class="ti-req-row">
-          <dt>Node.js</dt>
-          <dd>22.12 or newer</dd>
-        </div>
-        <div class="ti-req-row">
-          <dt>Agent CLI</dt>
-          <dd>At least one supported harness on the same host<span>Signed in with your existing subscription or cloud provider credentials.</span></dd>
-        </div>
-        <div class="ti-req-row">
-          <dt>Operating system</dt>
-          <dd>Linux recommended<span>Required for live tmux pane binding and Agent Mail capability-token enforcement.</span></dd>
-        </div>
-      </dl>
-
-      <p class="links"><a class="quiet" href="/docs/guide/installation">Check tool-specific notes in the installation guide</a></p>
-    </div>
-
-    <TrustBoundaryDiagram />
-  </div>
-</section>
-
-<section id="install" class="ti-band" style="background:#EFEADF">
-  <div class="wrap ti-split center">
-    <div class="ti-copy">
-      <h2>Up and running in four steps</h2>
-      <p>Synth City runs straight from a local checkout with a single SQLite database file. There is no database server, message broker, or cloud infrastructure to provision.</p>
-
-      <ol class="ti-ledger">
-        <li>
-          <span class="n">01</span>
-          <div>
-            <strong>Clone the repository</strong>
-            <p>Fetch the open-source codebase onto the host where your agent CLIs live.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">02</span>
-          <div>
-            <strong>Run the install script</strong>
-            <p>Sets up the local Python virtual environment and installs UI and docs packages.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">03</span>
-          <div>
-            <strong>Start and open in your browser</strong>
-            <p>Launches the local API and dashboard so you can inspect harnesses right away.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">04</span>
-          <div>
-            <strong>Verify the installation</strong>
-            <p>Run the two short checks in the guide to confirm backend and frontend builds.</p>
-          </div>
-        </li>
-      </ol>
-
-      <p class="links"><a class="quiet" href="/docs/guide/installation">Read the installation guide</a></p>
-    </div>
-
-    <InstallTerminalPlate />
-  </div>
-</section>
-
-<section id="harnesses" class="ti-band">
-  <div class="wrap">
-    <h2>Mix the AI harnesses and models you already pay for</h2>
-    <p class="lede">A harness is the agent tool a team member runs. Install the ones you want on the same host, signed in with your existing subscriptions, then assign each role its own harness and model.</p>
-
-    <div class="ti-call">
-      <strong>No single-vendor lock-in:</strong> One team can build a feature with one harness and model family, and run the independent review on another — without paying for a separate hosted platform.
-    </div>
-
-    <ul class="ti-harnesses">
-      <li>
-        <span class="h-mark"><img src="/assets/icons/claude-code.svg" alt="" width="28" height="28" /></span>
-        <div>
-          <div class="h-head"><span class="h-name">Claude Code</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">Full native configuration, permissions, MCP, hooks, Agent Mail edit-guard, Anthropic and Amazon Bedrock.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><img src="/assets/icons/openai-icon.svg" alt="" width="28" height="28" /></span>
-        <div>
-          <div class="h-head"><span class="h-name">Codex</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">Native configuration, MCP, plugins and read-only Plans views, Agent Mail and Bridge, OpenAI and Amazon Bedrock.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><img src="/assets/icons/github-copilot.svg" alt="" width="28" height="28" /></span>
-        <div>
-          <div class="h-head"><span class="h-name">GitHub Copilot</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">Team seats, Agent Mail and live Bridge sessions with custom agents, plan mode and session resume.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><img src="/assets/icons/opencode-icon.svg" alt="" width="28" height="28" /></span>
-        <div>
-          <div class="h-head"><span class="h-name">OpenCode 2</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">Private standalone server per seat, exact session resume, multi-provider models and Amazon Bedrock.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><span class="h-mono" aria-hidden="true">Pi</span></span>
-        <div>
-          <div class="h-head"><span class="h-name">Pi</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">OpenRouter model support, plain team launches, repository-local Agent Mail extension and exact resume.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><span class="h-mono" aria-hidden="true">M</span></span>
-        <div>
-          <div class="h-head"><span class="h-name">Muse Code</span><span class="h-tag">Active</span></div>
-          <p class="h-desc">Meta's <code>muse</code> CLI with managed Agent Mail MCP setup, lifecycle hooks and live Bridge viewing.</p>
-        </div>
-      </li>
-      <li>
-        <span class="h-mark"><span class="h-mono" aria-hidden="true">A</span></span>
-        <div>
-          <div class="h-head"><span class="h-name">Antigravity CLI</span><span class="h-tag preview">Preview</span></div>
-          <p class="h-desc">Google's <code>agy</code> CLI — Agent Mail setup and read-only activity observation today; team members cannot be launched yet.</p>
-        </div>
-      </li>
-      <li class="h-more">
-        <span class="h-mark"><span class="h-mono" aria-hidden="true">+</span></span>
-        <div>
-          <div class="h-head"><span class="h-name">More on the way</span></div>
-          <p class="h-desc">Synth City's provider registry is designed to add new agent CLIs without changing your GitHub workflow or governance rules.</p>
-        </div>
-      </li>
-    </ul>
-
-    <p class="links"><a class="quiet" href="/docs/features/harnesses">Read the harness guide</a></p>
-  </div>
-</section>
-
-<section id="see" class="ti-band" style="background:#FFFFFF">
-  <div class="wrap">
-    <h2>See how your agents work — zero black boxes</h2>
-    <p class="lede">Two built-in views let you audit every decision and watch every live terminal without getting in the team's way. The example views below show how both look during an active run.</p>
-
-    <div class="ti-vis-grid">
-      <div class="ti-vis-col">
-        <h3>Agent Mail: the structured decision trail</h3>
-        <p>Every question, plan approval, context request and handover between team members is stored in durable mailboxes — so you can trace why any change happened, even after restarts.</p>
-        <AgentMailPlate />
-        <p class="vis-foot"><a class="quiet" href="/docs/features/agent-mail">Read the Agent Mail guide</a></p>
       </div>
 
-      <div class="ti-vis-col">
-        <h3>Agent Bridge: watch live sessions side by side</h3>
-        <p>Look over any agent's shoulder in real time across mixed providers. Contextual views open locked read-only by default — toggle interactive control only when you want to step in.</p>
-        <AgentBridgePlate />
-        <p class="vis-foot"><a class="quiet" href="/docs/features/agent-bridge">Read the Agent Bridge guide</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="teams" class="ti-band" style="background:#E8ECF0">
-  <div class="wrap ti-split">
-    <div class="ti-copy">
-      <h2>Autonomy stays off until you turn it on</h2>
-      <p>Installing Synth City changes nothing in your repositories. Each team and watched repository is armed deliberately, one switch at a time:</p>
-
-      <ol class="ti-ledger">
+      <ul class="sub-specs" aria-label="Key technical specifications">
         <li>
-          <span class="n">01</span>
-          <div>
-            <strong>Connect GitHub access</strong>
-            <p>Give Synth City access to GitHub from the host environment where it runs.</p>
-          </div>
+          <span class="k">Deployment</span>
+          <span class="v">Local machine only</span>
+          <span class="d">Runs natively alongside your CLIs. No cloud control plane or Docker.</span>
         </li>
         <li>
-          <span class="n">02</span>
-          <div>
-            <strong>Prepare each team roster</strong>
-            <p>Choose your roles, harnesses and AI Leader, then launch the Leader.</p>
-          </div>
+          <span class="k">Data &amp; privacy</span>
+          <span class="v">Zero telemetry</span>
+          <span class="d">Logins and SQLite history stay on your host. Code goes only to GitHub and your AI providers.</span>
         </li>
         <li>
-          <span class="n">03</span>
-          <div>
-            <strong>Select a watched repository</strong>
-            <p>Pick the GitHub repository Synth City should monitor for ready work.</p>
-          </div>
+          <span class="k">AI harnesses</span>
+          <span class="v">6 active + 1 preview</span>
+          <span class="d">Assign a different harness and model family to every seat on a team.</span>
         </li>
         <li>
-          <span class="n">04</span>
-          <div>
-            <strong>Label features when they can start</strong>
-            <p>Issues stay untouched until you mark them ready in GitHub.</p>
-          </div>
-        </li>
-        <li>
-          <span class="n">05</span>
-          <div>
-            <strong>Set merge rules and finite budgets</strong>
-            <p>Choose human or gated auto-merge, set limits, then turn autonomy on.</p>
-          </div>
-        </li>
-      </ol>
-
-      <p class="links">
-        <a class="quiet" href="/docs/autonomy">Read the autonomy guide</a>
-        <a class="quiet" href="/docs/features/agent-teams">Read the Teams guide</a>
-      </p>
-    </div>
-
-    <aside class="ti-guarantees" aria-label="Built-in safety posture">
-      <div class="ti-g-head">
-        <h3>Built-in safety posture</h3>
-        <span class="ti-g-state">Autonomy: Off by default</span>
-      </div>
-      <ul class="ti-g-list">
-        <li>
-          <strong>Nothing runs unattended until armed</strong>
-          <p>Selecting harnesses or reviewing launch plans never launches an agent or claims GitHub work.</p>
-        </li>
-        <li>
-          <strong>Independent review on the exact commit</strong>
-          <p>A builder cannot approve its own work. Merge gates verify independent reviewer acceptance on the exact commit head plus every required CI check.</p>
-        </li>
-        <li>
-          <strong>Finite effort and daily merge caps</strong>
-          <p>Revision budgets and 24-hour merge caps halt automated work cleanly and escalate rather than looping forever.</p>
-        </li>
-        <li>
-          <strong>Pause any repository independently</strong>
-          <p>Freeze one repository in a click while other teams continue, or apply the repository's configured review-hold label to block automatic merge immediately.</p>
+          <span class="k">Licence</span>
+          <span class="v">Open source (MIT)</span>
+          <span class="d">Free to inspect, self-host and adapt directly from GitHub.</span>
         </li>
       </ul>
-    </aside>
-  </div>
-</section>
 
-<section id="next" class="ti-band">
-  <div class="wrap">
-    <h2>Where to go next</h2>
-    <div class="ti-handoff">
-      <div>
-        <h3>Evaluating for your team?</h3>
-        <p>Walk through the end-to-end delivery loop, review how teams stay within your authority, or check the most common architecture questions.</p>
-        <ul class="ti-handoff-links">
-          <li><a class="quiet" href="/how-it-works/">See how it works</a></li>
-          <li><a class="quiet" href="/docs/guide/operating-model">Operating model</a></li>
-          <li><a class="quiet" href="/faq/">Read the FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Ready to install it?</h3>
-        <p>Everything is open source under the MIT licence. Follow the step-by-step installation guide or grab the repository directly from GitHub.</p>
-        <div class="actions">
-          <a class="btn" href="/docs/guide/installation">Read the installation guide <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn ghost" href={githubUrl}>
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
-            View source on GitHub
-          </a>
-        </div>
-        <ul class="ti-handoff-links">
-          <li><a class="quiet" href="/docs/guide/quick-start">Quick start</a></li>
-          <li><a class="quiet" href="/docs/">Docs home</a></li>
-          <li><a class="quiet" href="/docs/guide/architecture">Architecture</a></li>
+      <div class="sub-hero-meta">
+        <ul class="sub-jump" aria-label="On this page">
+          <li><a href="#need"><span class="jn">01</span>Boundary &amp; requirements</a></li>
+          <li><a href="#install"><span class="jn">02</span>Install in 4 steps</a></li>
+          <li><a href="#harnesses"><span class="jn">03</span>Harnesses &amp; models</a></li>
+          <li><a href="#see"><span class="jn">04</span>Live visibility</a></li>
+          <li><a href="#teams"><span class="jn">05</span>Turning on teams</a></li>
         </ul>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section id="need" class="sub-band is-first" aria-labelledby="need-heading">
+    <div class="wrap">
+      <div class="sub-sheet sub-split-sheet">
+        <div class="sub-split-copy">
+          <span class="kicker">Local trust boundary</span>
+          <h2 id="need-heading">Runs on your machine &mdash; nothing goes to Albiex</h2>
+          <p>Synth City sits directly alongside the coding-agent CLIs and sign-ins your team already trusts. There is no hosted Synth City account, no external database to operate, and no credentials sent to Albiex.</p>
+          <p>Because it coordinates local CLIs, tmux sessions and repository copies directly, Synth City runs natively on the host rather than inside Docker. For stricter separation, the controller and the AI agents can run under different Linux users.</p>
+
+          <dl class="ti-req">
+            <div class="ti-req-row">
+              <dt>Python</dt>
+              <dd>3.11 or newer</dd>
+            </div>
+            <div class="ti-req-row">
+              <dt>Node.js</dt>
+              <dd>22.12 or newer</dd>
+            </div>
+            <div class="ti-req-row">
+              <dt>Agent CLI</dt>
+              <dd>At least one supported harness on the same host<span>Signed in with your existing subscription or cloud provider credentials.</span></dd>
+            </div>
+            <div class="ti-req-row">
+              <dt>Operating system</dt>
+              <dd>Linux recommended<span>Required for live tmux pane binding and Agent Mail capability-token enforcement.</span></dd>
+            </div>
+          </dl>
+
+          <p class="links"><a class="quiet" href="/docs/guide/installation">Check tool-specific notes in the installation guide &rarr;</a></p>
+        </div>
+
+        <div class="sub-split-stage">
+          <TrustBoundaryDiagram />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="sub-band" aria-labelledby="install-heading">
+    <div class="wrap">
+      <div class="sub-sheet sub-split-sheet">
+        <div class="sub-split-copy">
+          <span class="kicker">Local installation</span>
+          <h2 id="install-heading">Up and running in four steps</h2>
+          <p>Synth City runs straight from a local checkout with a single SQLite database file. There is no database server, message broker, or cloud infrastructure to provision.</p>
+
+          <ol class="ti-ledger">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <strong>Clone the repository</strong>
+                <p>Fetch the open-source codebase onto the host where your agent CLIs live.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <strong>Run the install script</strong>
+                <p>Sets up the local Python virtual environment and installs UI and docs packages.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <strong>Start and open in your browser</strong>
+                <p>Launches the local API and dashboard so you can inspect harnesses right away.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div>
+                <strong>Verify the installation</strong>
+                <p>Run the two short checks in the guide to confirm backend and frontend builds.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="links"><a class="quiet" href="/docs/guide/installation">Read the installation guide &rarr;</a></p>
+        </div>
+
+        <div class="sub-split-stage">
+          <InstallTerminalPlate />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="harnesses" class="sub-band" aria-labelledby="harnesses-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">AI harnesses &amp; models</span>
+            <h2 id="harnesses-heading">Mix the AI harnesses and models you already pay for</h2>
+            <p>Install the agent CLIs you want on the same host, signed in with your existing subscriptions, then assign each role its own harness and model family.</p>
+          </div>
+          <div class="ti-call">
+            <strong>No single-vendor lock-in:</strong> Build a feature with one harness and model family, and run the independent review on another &mdash; without paying for a separate hosted platform.
+          </div>
+        </div>
+
+        <ul class="ti-harnesses">
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><img src="/assets/icons/claude-code.svg" alt="" width="24" height="24" /></span>
+                <span class="h-name">Claude Code</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">Full native configuration, permissions, MCP, hooks, Agent Mail edit-guard, Anthropic and Amazon Bedrock.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><img src="/assets/icons/openai-icon.svg" alt="" width="24" height="24" /></span>
+                <span class="h-name">Codex</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">Native configuration, MCP, plugins and read-only Plans views, Agent Mail and Bridge, OpenAI and Amazon Bedrock.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><img src="/assets/icons/github-copilot.svg" alt="" width="24" height="24" /></span>
+                <span class="h-name">GitHub Copilot</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">Team seats, Agent Mail and live Bridge sessions with custom agents, plan mode and session resume.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><img src="/assets/icons/opencode-icon.svg" alt="" width="24" height="24" /></span>
+                <span class="h-name">OpenCode 2</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">Private standalone server per seat, exact session resume, multi-provider models and Amazon Bedrock.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><span class="h-mono" aria-hidden="true">Pi</span></span>
+                <span class="h-name">Pi</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">OpenRouter model support, plain team launches, repository-local Agent Mail extension and exact resume.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><span class="h-mono" aria-hidden="true">M</span></span>
+                <span class="h-name">Muse Code</span>
+              </div>
+              <span class="h-tag">Active</span>
+            </div>
+            <p class="h-desc">Meta's <code>muse</code> CLI with managed Agent Mail MCP setup, lifecycle hooks and live Bridge viewing.</p>
+          </li>
+          <li>
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><span class="h-mono" aria-hidden="true">A</span></span>
+                <span class="h-name">Antigravity CLI</span>
+              </div>
+              <span class="h-tag preview">Preview</span>
+            </div>
+            <p class="h-desc">Google's <code>agy</code> CLI &mdash; Agent Mail setup and read-only activity observation today; team members cannot be launched yet.</p>
+          </li>
+          <li class="h-more">
+            <div class="h-top">
+              <div class="h-brand">
+                <span class="h-mark"><span class="h-mono" aria-hidden="true">+</span></span>
+                <span class="h-name">More on the way</span>
+              </div>
+            </div>
+            <p class="h-desc">Synth City's provider registry adds new agent CLIs without changing your GitHub workflow or governance rules.</p>
+          </li>
+        </ul>
+
+        <div class="sub-sheet-foot">
+          <a class="quiet" href="/docs/features/harnesses">Read the harness guide &rarr;</a>
+          <span class="meta">6 active harnesses &middot; 1 preview &middot; your own subscriptions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="see" class="sub-band" aria-labelledby="see-heading">
+    <div class="wrap">
+      <div class="sp-sheet sub-sp" data-sp-group="visibility">
+        <div class="sp-sidebar">
+          <div class="sp-sidebar-head">
+            <span class="kicker">Live visibility</span>
+            <h2 id="see-heading">See how your agents work &mdash; zero black boxes</h2>
+            <p class="sp-sidebar-copy">Audit every recorded handover and watch every live terminal side by side without getting in the team's way.</p>
+          </div>
+
+          <div class="sp-nav" role="tablist" aria-orientation="vertical" aria-label="Live visibility views">
+            {visibilityViews.map((view, idx) => (
+              <button
+                id={view.id}
+                class:list={['sp-item', { 'is-on': idx === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={view.panelId}
+                tabindex={idx === 0 ? 0 : -1}
+                data-sp-index={idx}
+                data-sp-tag-text={view.tag}
+                data-sp-note={view.note}
+              >
+                <span class="sp-item-top">
+                  <span class="sp-num">{view.num}</span>
+                  <span class="sp-title">{view.title}</span>
+                </span>
+                <span class="sp-desc">{view.desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <span class="sp-step-tag" data-sp-tag>{visibilityViews[0].tag}</span>
+            <div class="sp-controls">
+              <div class="sp-arrows">
+                <button class="sp-arr" type="button" data-sp-prev aria-label="Previous visibility view">&larr;</button>
+                <span class="sp-counter" aria-live="polite">01 / 02</span>
+                <button class="sp-arr" type="button" data-sp-next aria-label="Next visibility view">&rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="sp-mobile-desc" data-sp-desc-out>{visibilityViews[0].desc}</p>
+
+          <div class="sp-stage">
+            <div id="vis-panel-mail" class="sp-slide is-on" role="tabpanel" aria-labelledby="vis-tab-mail">
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
+                <img
+                  src="/assets/tour/agent-mail.png"
+                  alt="The Synth City Agent Mail Conversations view with example data for Release crew: five connected participants and seven recorded messages covering plan approvals, review handovers, exact-head sign-off on #142, and campaign scope checks."
+                  width="1280"
+                  height="800"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="vis-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="vis-tab-bridge" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
+                <img
+                  src="/assets/tour/agent-bridge.png"
+                  alt="The Synth City Agent Bridge Team lanes view with example data for Release crew: three live side-by-side agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, and R1 Reviewer on OpenCode, each locked read-only by default."
+                  width="1440"
+                  height="900"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-foot">
+            <div class="sp-foot-links">
+              <a class="quiet" href="/docs/features/agent-mail">Read the Agent Mail guide &rarr;</a>
+              <a class="quiet" href="/docs/features/agent-bridge">Read the Agent Bridge guide &rarr;</a>
+            </div>
+            <span class="sp-note" data-sp-note-out>{visibilityViews[0].note}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teams" class="sub-band" aria-labelledby="teams-heading">
+    <div class="wrap">
+      <div class="sub-sheet sub-split-sheet">
+        <div class="sub-split-copy">
+          <span class="kicker">Governed autonomy</span>
+          <h2 id="teams-heading">Autonomy stays off until you turn it on</h2>
+          <p>Installing Synth City changes nothing in your repositories. Each team and watched repository is armed deliberately, one switch at a time:</p>
+
+          <ol class="ti-ledger">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <strong>Connect GitHub access</strong>
+                <p>Give Synth City access to GitHub from the host environment where it runs.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <strong>Prepare each team roster</strong>
+                <p>Choose your roles, harnesses and AI Leader, then launch the Leader.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <strong>Select a watched repository</strong>
+                <p>Pick the GitHub repository Synth City should monitor for ready work.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div>
+                <strong>Label features when they can start</strong>
+                <p>Issues stay untouched until you mark them ready in GitHub.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">05</span>
+              <div>
+                <strong>Set merge rules and finite budgets</strong>
+                <p>Choose human or gated auto-merge, set limits, then turn autonomy on.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="links">
+            <a class="quiet" href="/docs/autonomy">Read the autonomy guide &rarr;</a>
+            <a class="quiet" href="/docs/features/agent-teams">Read the Teams guide &rarr;</a>
+          </p>
+        </div>
+
+        <div class="sub-split-stage">
+          <aside class="ti-guarantees" aria-label="Built-in safety posture">
+            <div class="ti-g-head">
+              <h3>Built-in safety posture</h3>
+              <span class="ti-g-state">Autonomy: Off by default</span>
+            </div>
+            <ul class="ti-g-list">
+              <li>
+                <strong>Nothing runs unattended until armed</strong>
+                <p>Selecting harnesses or reviewing launch plans never launches an agent or claims GitHub work.</p>
+              </li>
+              <li>
+                <strong>Independent review on the exact commit</strong>
+                <p>A builder cannot approve its own work. Merge gates verify independent reviewer acceptance on the exact commit head plus every required CI check.</p>
+              </li>
+              <li>
+                <strong>Finite effort and daily merge caps</strong>
+                <p>Revision budgets and 24-hour merge caps halt automated work cleanly and escalate rather than looping forever.</p>
+              </li>
+              <li>
+                <strong>Pause any repository independently</strong>
+                <p>Freeze one repository in a click while other teams continue, or apply the repository's configured review-hold label to block automatic merge immediately.</p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="sub-band" aria-labelledby="next-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Next steps</span>
+            <h2 id="next-heading">Where to go next</h2>
+          </div>
+        </div>
+        <div class="handoff-grid">
+          <div class="handoff-col">
+            <div>
+              <h3>Evaluating for your team?</h3>
+              <p>Walk through the end-to-end delivery loop, review how teams stay within your authority, or check the most common architecture questions.</p>
+            </div>
+            <ul class="ti-handoff-links">
+              <li><a class="quiet" href="/how-it-works/">See how it works</a></li>
+              <li><a class="quiet" href="/docs/guide/operating-model">Operating model</a></li>
+              <li><a class="quiet" href="/faq/">Read the FAQ</a></li>
+            </ul>
+          </div>
+          <div class="handoff-col">
+            <div>
+              <h3>Ready to install it?</h3>
+              <p>Everything is open source under the MIT licence. Follow the step-by-step installation guide or grab the repository directly from GitHub.</p>
+              <div class="actions">
+                <a class="btn" href="/docs/guide/installation">Read the installation guide <span aria-hidden="true">&rarr;</span></a>
+                <a class="btn ghost" href={githubUrl}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                  View source on GitHub
+                </a>
+              </div>
+            </div>
+            <ul class="ti-handoff-links">
+              <li><a class="quiet" href="/docs/guide/quick-start">Quick start</a></li>
+              <li><a class="quiet" href="/docs/">Docs home</a></li>
+              <li><a class="quiet" href="/docs/guide/architecture">Architecture</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const visSheet = document.querySelector<HTMLElement>('[data-sp-group="visibility"]');
+  if (visSheet) {
+    const items = Array.from(visSheet.querySelectorAll<HTMLButtonElement>('.sp-item'));
+    const slides = Array.from(visSheet.querySelectorAll<HTMLElement>('.sp-slide'));
+    const counter = visSheet.querySelector<HTMLElement>('.sp-counter');
+    const tag = visSheet.querySelector<HTMLElement>('[data-sp-tag]');
+    const noteOut = visSheet.querySelector<HTMLElement>('[data-sp-note-out]');
+    const descOut = visSheet.querySelector<HTMLElement>('[data-sp-desc-out]');
+    const prevBtn = visSheet.querySelector<HTMLButtonElement>('[data-sp-prev]');
+    const nextBtn = visSheet.querySelector<HTMLButtonElement>('[data-sp-next]');
+    let idx = 0;
+
+    const showVis = (next: number, focusTab = false) => {
+      idx = (next + items.length) % items.length;
+      items.forEach((btn, i) => {
+        const on = i === idx;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+        if (on && focusTab) btn.focus();
+      });
+      slides.forEach((slide, i) => {
+        const on = i === idx;
+        slide.classList.toggle('is-on', on);
+        slide.hidden = !on;
+      });
+      if (counter) counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      if (tag) tag.textContent = items[idx].dataset.spTagText || '';
+      if (noteOut) noteOut.textContent = items[idx].dataset.spNote || '';
+      if (descOut) descOut.textContent = items[idx].querySelector('.sp-desc')?.textContent || '';
+    };
+
+    items.forEach((btn, i) => {
+      btn.addEventListener('click', () => showVis(i));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          showVis(i + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showVis(i - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          showVis(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          showVis(items.length - 1, true);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => showVis(idx - 1));
+    nextBtn?.addEventListener('click', () => showVis(idx + 1));
+  }
+</script>
