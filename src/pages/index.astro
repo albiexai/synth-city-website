@@ -20,60 +20,60 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
 
 const capabilities = [
   {
-    id: 'work',
-    num: '01',
-    short: 'Work dashboard',
-    desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
-    note: 'Example data · example/sample-app',
-  },
-  {
     id: 'backlog',
-    num: '02',
+    num: '01',
     short: 'GitHub backlog',
     desc: 'Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.',
     note: 'GitHub-native queue · label-driven dispatch',
   },
   {
-    id: 'teams',
+    id: 'overview',
+    num: '02',
+    short: 'Production overview',
+    desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
+    note: 'Example data · multi-repository control room',
+  },
+  {
+    id: 'work',
     num: '03',
+    short: 'Work dashboard',
+    desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
+    note: 'Example data · example/sample-app',
+  },
+  {
+    id: 'teams',
+    num: '04',
     short: 'Multi-harness teams',
     desc: 'Give the builder, Leader and reviewer their own harness and model family — so a different model challenges every diff.',
     note: 'Example data · Release crew mixing Claude Code & Codex',
   },
   {
-    id: 'policy',
-    num: '04',
-    short: 'Deterministic merge gates',
-    desc: 'Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.',
-    note: 'Enforced in backend code · never prompts alone',
-  },
-  {
     id: 'mail',
     num: '05',
-    short: 'Agent Mail audit trail',
+    short: 'Agent Mail',
     desc: 'Every plan proposal, clarification and handover between agents is saved locally so you can read how each decision was reached.',
     note: 'Local SQLite history · full decision log',
   },
   {
     id: 'bridge',
     num: '06',
-    short: 'Agent Bridge live lanes',
+    short: 'Agent Bridge',
     desc: 'Watch every running agent\'s live terminal session side by side, locked read-only by default until you choose to step in.',
     note: 'Live tmux sessions · up to 4 panes per team',
   },
   {
-    id: 'boundary',
+    id: 'policy',
     num: '07',
+    short: 'Deterministic merge gates',
+    desc: 'Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.',
+    note: 'Enforced in backend code · never prompts alone',
+  },
+  {
+    id: 'boundary',
+    num: '08',
     short: 'Local trust boundary',
     desc: 'Runs natively on your host with a single local SQLite database. Credentials and source code never pass through Albiex servers.',
     note: 'Zero Albiex cloud · zero telemetry',
-  },
-  {
-    id: 'overview',
-    num: '08',
-    short: 'Production overview',
-    desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
-    note: 'Example data · multi-repository control room',
   },
 ];
 ---
@@ -261,7 +261,25 @@ const capabilities = [
           <p class="sp-mobile-desc" data-sp-desc-out>{capabilities[0].desc}</p>
 
           <div class="sp-stage">
-            <div id="sp-panel-work" class="sp-slide is-on" role="tabpanel" aria-labelledby="sp-tab-work">
+            <div id="sp-panel-backlog" class="sp-slide is-on" role="tabpanel" aria-labelledby="sp-tab-backlog">
+              <BacklogPlate />
+            </div>
+
+            <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
+                <img
+                  src="/assets/tour/overview.png"
+                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div id="sp-panel-work" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-work" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
                 <img
@@ -269,13 +287,10 @@ const capabilities = [
                   alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
                   width="1280"
                   height="800"
+                  loading="lazy"
                   decoding="async"
                 />
               </div>
-            </div>
-
-            <div id="sp-panel-backlog" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-backlog" hidden>
-              <BacklogPlate />
             </div>
 
             <div id="sp-panel-teams" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-teams" hidden>
@@ -292,10 +307,6 @@ const capabilities = [
               </div>
             </div>
 
-            <div id="sp-panel-policy" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-policy" hidden>
-              <DeliveryPolicyPlate />
-            </div>
-
             <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
               <AgentMailPlate />
             </div>
@@ -304,22 +315,12 @@ const capabilities = [
               <AgentBridgePlate />
             </div>
 
-            <div id="sp-panel-boundary" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-boundary" hidden>
-              <TrustBoundaryDiagram />
+            <div id="sp-panel-policy" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-policy" hidden>
+              <DeliveryPolicyPlate />
             </div>
 
-            <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
-              <div class="app sp-img-app">
-                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
-                <img
-                  src="/assets/tour/overview.png"
-                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+            <div id="sp-panel-boundary" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-boundary" hidden>
+              <TrustBoundaryDiagram />
             </div>
           </div>
 
