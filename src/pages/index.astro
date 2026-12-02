@@ -1,10 +1,11 @@
 ---
 // Home page for Albiex Synth City.
 // Blue-Hour Transit Graphite Hero + interactive StreetScene / Work stage +
-// full-width AI Harnesses strip above the fold, rising into a daylight
-// hairline-divided Architectural Bento Sheet, full-bleed Director sheet,
-// and Model City closing finale. First textual product mention uses the
-// full name (Albiex Synth City) in the hero lede below.
+// full-width AI Harnesses strip above the fold, rising into a full-height
+// Interactive Spotlight Sheet (01-08 readable full-scale product views),
+// full-bleed Director authority sheet, and Model City closing finale.
+// First textual product mention uses the full name (Albiex Synth City) in
+// the hero lede below.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import BacklogPlate from '../components/BacklogPlate.astro';
@@ -16,6 +17,65 @@ import '../styles/plates.css';
 import '../styles/home.css';
 
 const githubUrl = 'https://github.com/albiexai/synth-city';
+
+const capabilities = [
+  {
+    id: 'work',
+    num: '01',
+    short: 'Work dashboard',
+    desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
+    note: 'Example data · example/sample-app',
+  },
+  {
+    id: 'backlog',
+    num: '02',
+    short: 'GitHub backlog',
+    desc: 'Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.',
+    note: 'GitHub-native queue · label-driven dispatch',
+  },
+  {
+    id: 'teams',
+    num: '03',
+    short: 'Multi-harness teams',
+    desc: 'Give the builder, Leader and reviewer their own harness and model family — so a different model challenges every diff.',
+    note: 'Example data · Release crew mixing Claude Code & Codex',
+  },
+  {
+    id: 'policy',
+    num: '04',
+    short: 'Deterministic merge gates',
+    desc: 'Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.',
+    note: 'Enforced in backend code · never prompts alone',
+  },
+  {
+    id: 'mail',
+    num: '05',
+    short: 'Agent Mail audit trail',
+    desc: 'Every plan proposal, clarification and handover between agents is saved locally so you can read how each decision was reached.',
+    note: 'Local SQLite history · full decision log',
+  },
+  {
+    id: 'bridge',
+    num: '06',
+    short: 'Agent Bridge live lanes',
+    desc: 'Watch every running agent\'s live terminal session side by side, locked read-only by default until you choose to step in.',
+    note: 'Live tmux sessions · up to 4 panes per team',
+  },
+  {
+    id: 'boundary',
+    num: '07',
+    short: 'Local trust boundary',
+    desc: 'Runs natively on your host with a single local SQLite database. Credentials and source code never pass through Albiex servers.',
+    note: 'Zero Albiex cloud · zero telemetry',
+  },
+  {
+    id: 'overview',
+    num: '08',
+    short: 'Production overview',
+    desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
+    note: 'Example data · multi-repository control room',
+  },
+];
 ---
 
 <BaseLayout
@@ -147,135 +207,130 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     </div>
   </section>
 
-  <section id="dashboard" class="bento-band">
-    <div class="wrap bento-layout">
-      <div class="bento-rail">
-        <span class="kicker">The software factory</span>
-        <h2 data-reveal>Everything your AI teams need to ship safely</h2>
-        <p data-reveal>Real Git workspaces, independent review, auditable handovers and deterministic merge gates &mdash; running locally above your existing tools.</p>
+  <section id="dashboard" class="sp-band" aria-labelledby="factory-heading">
+    <div class="wrap">
+      <div class="sp-sheet">
+        <div class="sp-sidebar">
+          <div class="sp-sidebar-head">
+            <span class="kicker">The software factory</span>
+            <h2 id="factory-heading">Everything your AI teams need to ship safely</h2>
+          </div>
 
-        <ul class="rail-pillars" data-reveal aria-label="Core guarantees">
-          <li>
-            <h3>Runs on your machine</h3>
-            <p>No Albiex cloud, no account and zero telemetry. Code goes only to GitHub and your own AI providers.</p>
-          </li>
-          <li>
-            <h3>Nothing merges unreviewed</h3>
-            <p>Leader plan approval, independent exact-head AI review and required CI checks enforced in code.</p>
-          </li>
-          <li>
-            <h3>Autonomy stays off by default</h3>
-            <p>Arm each team deliberately, cap revisions and daily merges, and pause any repository in one click.</p>
-          </li>
-        </ul>
+          <div class="sp-nav" role="tablist" aria-orientation="vertical" aria-label="Synth City capabilities">
+            {capabilities.map((cap, idx) => (
+              <button
+                id={`sp-tab-${cap.id}`}
+                class:list={['sp-item', { 'is-on': idx === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`sp-panel-${cap.id}`}
+                tabindex={idx === 0 ? 0 : -1}
+                data-sp-index={idx}
+                data-sp-note={cap.note}
+              >
+                <span class="sp-item-top">
+                  <span class="sp-num">{cap.num}</span>
+                  <span class="sp-title">{cap.short}</span>
+                </span>
+                <span class="sp-desc">{cap.desc}</span>
+                <span class="sp-prog" aria-hidden="true"><i></i></span>
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <p class="rail-links" data-reveal>
-          <a class="quiet" href="/how-it-works/">Explore how the two loops work &rarr;</a>
-          <a class="quiet" href="/technical-information/">Read Technical information &rarr;</a>
-        </p>
-      </div>
+        <div class="sp-main">
+          <div class="sp-toolbar">
+            <ul class="sp-guarantees" aria-label="Core guarantees">
+              <li>Runs on your machine</li>
+              <li>Nothing merges unreviewed</li>
+              <li>Autonomy off by default</li>
+            </ul>
+            <div class="sp-controls">
+              <button class="sp-ctrl-btn" type="button" data-sp-pause aria-pressed="false" aria-label="Pause capability slideshow">
+                Pause auto
+              </button>
+              <div class="sp-arrows">
+                <button class="sp-arr" type="button" data-sp-prev aria-label="Previous capability">&larr;</button>
+                <span class="sp-counter" aria-live="polite">01 / 08</span>
+                <button class="sp-arr" type="button" data-sp-next aria-label="Next capability">&rarr;</button>
+              </div>
+            </div>
+          </div>
+          <p class="sp-mobile-desc" data-sp-desc-out>{capabilities[0].desc}</p>
 
-      <div class="bento-sheet" aria-label="Synth City product capabilities">
-        <article class="bento-cell span-3">
-          <div class="bento-visual dark-stage">
-            <img
-              src="/assets/work-active.png"
-              alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
-              width="1280"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="bento-copy">
-            <h3>Every feature and every team, on one screen</h3>
-            <p>Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting. Captures use example data.</p>
-          </div>
-        </article>
+          <div class="sp-stage">
+            <div id="sp-panel-work" class="sp-slide is-on" role="tabpanel" aria-labelledby="sp-tab-work">
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
+                <img
+                  src="/assets/work-active.png"
+                  alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
+                  width="1280"
+                  height="800"
+                  decoding="async"
+                />
+              </div>
+            </div>
 
-        <article class="bento-cell span-3">
-          <div class="bento-visual">
-            <BacklogPlate />
-          </div>
-          <div class="bento-copy">
-            <h3>Start from your GitHub backlog</h3>
-            <p>Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.</p>
-          </div>
-        </article>
+            <div id="sp-panel-backlog" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-backlog" hidden>
+              <BacklogPlate />
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual dark-stage">
-            <img
-              src="/assets/tour/teams.png"
-              alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code and Codex CLI seats, each online and wakeable."
-              width="1280"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="bento-copy">
-            <h3>Mix harnesses and models per seat</h3>
-            <p>Give the builder, Leader and reviewer their own harness and model family &mdash; so a different model challenges every diff.</p>
-          </div>
-        </article>
+            <div id="sp-panel-teams" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-teams" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
+                <img
+                  src="/assets/tour/teams.png"
+                  alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code and Codex CLI seats, each online and wakeable."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual dark-stage">
-            <DeliveryPolicyPlate />
-          </div>
-          <div class="bento-copy">
-            <h3>Deterministic merge gates</h3>
-            <p>Backend rules enforce exact-head review sign-off, required CI checks, revision caps, daily merge budgets and review-hold stops.</p>
-          </div>
-        </article>
+            <div id="sp-panel-policy" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-policy" hidden>
+              <DeliveryPolicyPlate />
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual">
-            <AgentMailPlate />
-          </div>
-          <div class="bento-copy">
-            <h3>Agent Mail audit trail</h3>
-            <p>Every plan proposal, clarification and handover between agents is saved locally so you can read how each decision was reached.</p>
-          </div>
-        </article>
+            <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
+              <AgentMailPlate />
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual dark-stage">
-            <AgentBridgePlate />
-          </div>
-          <div class="bento-copy">
-            <h3>Agent Bridge live lanes</h3>
-            <p>Watch every running agent's live terminal session side by side, locked read-only by default until you choose to step in.</p>
-          </div>
-        </article>
+            <div id="sp-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-bridge" hidden>
+              <AgentBridgePlate />
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual">
-            <TrustBoundaryDiagram />
-          </div>
-          <div class="bento-copy">
-            <h3>Local trust boundary</h3>
-            <p>Runs natively on your host with a single local SQLite database. Credentials and source code never pass through Albiex servers.</p>
-          </div>
-        </article>
+            <div id="sp-panel-boundary" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-boundary" hidden>
+              <TrustBoundaryDiagram />
+            </div>
 
-        <article class="bento-cell span-2">
-          <div class="bento-visual dark-stage">
-            <img
-              src="/assets/tour/overview.png"
-              alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
-              width="1280"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
+            <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
+                <img
+                  src="/assets/tour/overview.png"
+                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
-          <div class="bento-copy">
-            <h3>Production control room</h3>
-            <p>One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.</p>
+
+          <div class="sp-foot">
+            <div class="sp-foot-links">
+              <a class="quiet" href="/how-it-works/">Explore how the two loops work &rarr;</a>
+              <a class="quiet" href="/technical-information/">Read Technical information &rarr;</a>
+            </div>
+            <span class="sp-note" data-sp-note-out>{capabilities[0].note}</span>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -344,22 +399,22 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
 
 <script>
   // Home interaction & motion: accessible Hero tabs (Live City Street / Work
-  // Dashboard), WCAG 2.2.2 video pause controls, off-screen playback pausing,
-  // seamless crossfade loop for Model City, fail-safe editorial reveals, and
-  // active ledger tracking. All motion is disabled under prefers-reduced-motion.
+  // Dashboard), Interactive Spotlight capability tour with calm pausable
+  // auto-advance, WCAG 2.2.2 video pause controls, seamless Model City loop,
+  // fail-safe editorial reveals, and active ledger tracking.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.bg-vid'));
 
-  // Accessible Hero showcase tabs
+  // 1. Accessible Hero showcase tabs
   const stage = document.querySelector<HTMLElement>('.bh-stage');
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.bh-tab'));
+  const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.bh-tab'));
   const streetPanel = document.getElementById('panel-street');
   const workPanel = document.getElementById('panel-work');
 
-  function selectTab(target: string, focusTab = false) {
+  function selectHeroTab(target: string, focusTab = false) {
     if (!stage) return;
     stage.setAttribute('data-tab', target);
-    tabs.forEach((tab) => {
+    heroTabs.forEach((tab) => {
       const on = tab.dataset.tabTarget === target;
       tab.classList.toggle('is-on', on);
       tab.setAttribute('aria-selected', String(on));
@@ -371,17 +426,161 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
 
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectTab(tab.dataset.tabTarget || 'street'));
+  heroTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectHeroTab(tab.dataset.tabTarget || 'street'));
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-        selectTab(next.dataset.tabTarget || 'street', true);
+        const next = heroTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + heroTabs.length) % heroTabs.length];
+        selectHeroTab(next.dataset.tabTarget || 'street', true);
       }
     });
   });
 
+  // 2. Interactive Spotlight capability tour (#dashboard)
+  const spSheet = document.querySelector<HTMLElement>('.sp-sheet');
+  const spItems = Array.from(document.querySelectorAll<HTMLButtonElement>('.sp-item'));
+  const spSlides = Array.from(document.querySelectorAll<HTMLElement>('.sp-slide'));
+  const spCounter = document.querySelector<HTMLElement>('.sp-counter');
+  const spNoteOut = document.querySelector<HTMLElement>('[data-sp-note-out]');
+  const spDescOut = document.querySelector<HTMLElement>('[data-sp-desc-out]');
+  const spPauseBtn = document.querySelector<HTMLButtonElement>('[data-sp-pause]');
+  const spPrevBtn = document.querySelector<HTMLButtonElement>('[data-sp-prev]');
+  const spNextBtn = document.querySelector<HTMLButtonElement>('[data-sp-next]');
+
+  if (spSheet && spItems.length && spSlides.length) {
+    let spIdx = 0;
+    let spPaused = reduced;
+    let spHover = false;
+    let spInView = false;
+    let spTimer = 0;
+
+    const updatePauseUi = () => {
+      spSheet.classList.toggle('is-paused', spPaused || spHover || !spInView);
+      if (spPauseBtn) {
+        spPauseBtn.textContent = spPaused ? 'Play auto' : 'Pause auto';
+        spPauseBtn.setAttribute('aria-pressed', String(spPaused));
+        spPauseBtn.setAttribute(
+          'aria-label',
+          spPaused ? 'Play capability slideshow' : 'Pause capability slideshow'
+        );
+      }
+    };
+
+    const resetSpTimer = () => {
+      window.clearInterval(spTimer);
+      updatePauseUi();
+      if (spPaused || spHover || !spInView) return;
+      spTimer = window.setInterval(() => showSp(spIdx + 1), 6000);
+    };
+
+    const showSp = (idx: number, focusTab = false) => {
+      spIdx = (idx + spItems.length) % spItems.length;
+      spItems.forEach((btn, i) => {
+        const on = i === spIdx;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+        // Restart CSS linear progress animation cleanly
+        const bar = btn.querySelector<HTMLElement>('.sp-prog i');
+        if (bar) {
+          bar.style.animation = 'none';
+          if (on) {
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          }
+        }
+        if (on && focusTab) btn.focus();
+      });
+      spSlides.forEach((slide, i) => {
+        const on = i === spIdx;
+        slide.classList.toggle('is-on', on);
+        slide.hidden = !on;
+      });
+      if (spCounter) {
+        spCounter.textContent = `${String(spIdx + 1).padStart(2, '0')} / ${String(spItems.length).padStart(2, '0')}`;
+      }
+      if (spNoteOut) {
+        spNoteOut.textContent = spItems[spIdx].dataset.spNote || '';
+      }
+      if (spDescOut) {
+        spDescOut.textContent = spItems[spIdx].querySelector('.sp-desc')?.textContent || '';
+      }
+      resetSpTimer();
+    };
+
+    spItems.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        spPaused = true;
+        showSp(i);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(i + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(i - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          spPaused = true;
+          showSp(spItems.length - 1, true);
+        }
+      });
+    });
+
+    spPrevBtn?.addEventListener('click', () => {
+      spPaused = true;
+      showSp(spIdx - 1);
+    });
+    spNextBtn?.addEventListener('click', () => {
+      spPaused = true;
+      showSp(spIdx + 1);
+    });
+    spPauseBtn?.addEventListener('click', () => {
+      spPaused = !spPaused;
+      resetSpTimer();
+    });
+    if (reduced && spPauseBtn) spPauseBtn.hidden = true;
+
+    spSheet.addEventListener('mouseenter', () => {
+      spHover = true;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('mouseleave', () => {
+      spHover = false;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('focusin', () => {
+      spHover = true;
+      resetSpTimer();
+    });
+    spSheet.addEventListener('focusout', (e) => {
+      if (!spSheet.contains(e.relatedTarget as Node | null)) {
+        spHover = false;
+        resetSpTimer();
+      }
+    });
+
+    // Only auto-advance while the Spotlight sheet is actually in view
+    const spIO = new IntersectionObserver(
+      (entries) => {
+        spInView = Boolean(entries[0]?.isIntersecting);
+        resetSpTimer();
+      },
+      { threshold: 0.25 }
+    );
+    spIO.observe(spSheet);
+    showSp(0);
+  }
+
+  // 3. Seamless loop crossfade + WCAG 2.2.2 video pause controls
   function attachSeamLoop(video: HTMLVideoElement) {
     video.loop = false;
     let raf = 0;
@@ -412,8 +611,6 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
     });
   }
 
-  // WCAG 2.2.2 pause wiring: Hero button pauses StreetScene + halo video;
-  // closing button pauses Model City video.
   const setPaused = (v: HTMLVideoElement, paused: boolean) => {
     v.dataset.userPaused = paused ? '1' : '';
     if (paused) v.pause();
@@ -480,7 +677,6 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       vidIO.observe(v);
     });
 
-    // Fail-safe viewport-triggered editorial reveals
     const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const revealIO = new IntersectionObserver(
       (entries) => {
@@ -502,7 +698,6 @@ const githubUrl = 'https://github.com/albiexai/synth-city';
       }
     });
 
-    // Active ledger tracking on #yours
     const ledgerItems = Array.from(document.querySelectorAll<HTMLElement>('#yours .ledger li'));
     let ticking = false;
     const updateScroll = () => {
