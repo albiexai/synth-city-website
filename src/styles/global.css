@@ -193,7 +193,16 @@ header.site-header.is-dark {
 }
 
 header.site-header.is-dark nav.site-nav {
-  color: #d7e2ee;
+  color: #cbd8e6;
+}
+
+header.site-header.is-dark nav.site-nav a:hover,
+header.site-header.is-dark nav.site-nav a[aria-current='page'] {
+  color: #ffffff;
+}
+
+header.site-header.is-dark nav.site-nav a[aria-current='page'] {
+  background-size: 100% 2px;
 }
 
 header.site-header.is-dark .pill {
@@ -242,12 +251,13 @@ nav.site-nav {
 }
 
 nav.site-nav a {
-  background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.25s;
+  padding: 4px 0;
+  background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.25s, color 0.15s;
 }
 
 nav.site-nav a:hover {
-  background-size: 100% 1px;
+  background-size: 100% 2px;
 }
 
 .nav-gh {
