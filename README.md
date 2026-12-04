@@ -35,10 +35,30 @@ The build output is `dist/`. The generated VitePress documentation under `docs/`
 The pages under `docs/` are generated. Do not edit them by hand.
 
 - **Source repository:** [albiexai/synth-city](https://github.com/albiexai/synth-city), directory `docs/` (Markdown and VitePress configuration)
-- **Last synced commit:** `de42cf4885136aa92fccfd1126fcf5755fe9b11d` (`master`, after Blue-Hour theme PR `#1974`)
-- **Build method:** run `npm ci && npm run check:changelog && npm run build` in the Synth City `docs/` directory (or run `scripts/deploy-docs.sh` from Synth City `master`), then replace this repository's `docs/` directory with `docs/.vitepress/dist`.
+- **Last synced commit:** see the latest `docs: sync from synth-city` commit on `master`
 - **Self-hosted docs fonts:** `Newsreader`, `Hanken Grotesk`, and `JetBrains Mono` (SIL OFL 1.1) are bundled with `LICENSE-OFL.txt` under `docs/fonts/`.
 - **Excluded from the public build:** `docs/plans/`, `docs/superpowers/`, and `docs/deploy/`.
+
+### Syncing `/docs/` after a release
+
+Run the **Sync docs from Synth City** workflow (`.github/workflows/sync-docs.yml`) after each `synth-city` release:
+
+1. In GitHub, open **Actions → Sync docs from Synth City → Run workflow** (or run `gh workflow run sync-docs.yml -f ref=v4.5.0`).
+2. Supply one `ref` input: either a **release tag** (for example `v4.5.0`) or a **full 40-character commit SHA** that is on `albiexai/synth-city`'s `master` branch. Any other ref (branch names, short SHAs, missing tags, or off-`master` commits) is refused.
+3. The **`build` job** (`permissions: contents: read`, `persist-credentials: false`) checks out `albiexai/synth-city` read-only at that ref, installs locked dependencies (`npm ci`), runs `npm run check:changelog` (when present) and `npm run build`, verifies the result with `npm run check`, `npm test`, and `python3 scripts/audit-docs.py dist` (zero external requests on `/docs/`, every internal link and asset resolves, and custom fonts load from `/docs/fonts/` with `LICENSE-OFL.txt`), and uploads `docs/` as an artifact.
+4. The **`publish` job** (`needs: build`, `permissions: contents: write`, running no `npm` or build scripts) downloads the artifact and checks whether `docs/` changed (`scripts/docs-changed.py`). If `docs/` changed, it pushes a new `docs/sync-*` branch and writes the compare link, proposed title (`docs: sync from synth-city <ref>`), and PR description to the job summary. If `docs/` is already up to date, it finishes without pushing a branch.
+5. Open the pull request from the compare link in the job summary so `check-pages.yml` runs on it. The workflow never opens PRs, never pushes to `master`, and never deploys; production deployment happens through the existing deploy workflow only after review and Director merge.
+
+To run the same sync and checks locally without pushing a branch:
+
+```bash
+scripts/sync-docs.sh <tag-or-full-master-sha>
+npm run check
+npm test
+npm run audit:docs
+```
+
+> **Repository setting note:** the Director is leaving **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests** off. A PR opened with `GITHUB_TOKEN` would not trigger `check-pages.yml`, and the setting would also allow Actions to approve PRs; opening the PR manually from the job summary's compare link keeps both protections intact.
 
 ## Product screenshots
 

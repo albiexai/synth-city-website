@@ -1,0 +1,200 @@
+name: Sync docs from Synth City
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Synth City release tag (e.g. v4.5.0) or full 40-char commit SHA on master"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      ref: ${{ steps.sync.outputs.ref }}
+      ref_kind: ${{ steps.sync.outputs.ref_kind }}
+      source_sha: ${{ steps.sync.outputs.source_sha }}
+      short_sha: ${{ steps.sync.outputs.short_sha }}
+      check_line: ${{ steps.verify.outputs.check_line }}
+      test_pages_line: ${{ steps.verify.outputs.test_pages_line }}
+      test_docs_line: ${{ steps.verify.outputs.test_docs_line }}
+      test_changed_line: ${{ steps.verify.outputs.test_changed_line }}
+      audit_line: ${{ steps.verify.outputs.audit_line }}
+    steps:
+      - name: Check out website repository (read-only, no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install website dependencies (locked)
+        run: npm ci
+
+      - name: Validate ref, build Synth City docs, and sync docs/
+        id: sync
+        env:
+          SYNC_REF: ${{ inputs.ref }}
+        run: bash scripts/sync-docs.sh
+
+      - name: Run website checks and /docs/ audit
+        id: verify
+        run: |
+          set -euo pipefail
+          check_out="$(npm run check)"
+          echo "$check_out"
+          check_line="$(printf '%s\n' "$check_out" | grep 'check-pages:' | tail -n 1)"
+
+          test_out="$(npm test)"
+          echo "$test_out"
+          test_pages_line="$(printf '%s\n' "$test_out" | grep 'test-check-pages:' | tail -n 1)"
+          test_docs_line="$(printf '%s\n' "$test_out" | grep 'test-audit-docs:' | tail -n 1)"
+          test_changed_line="$(printf '%s\n' "$test_out" | grep 'test-docs-changed:' | tail -n 1)"
+
+          audit_out="$(python3 scripts/audit-docs.py dist)"
+          echo "$audit_out"
+          audit_line="$(printf '%s\n' "$audit_out" | grep 'audit-docs:' | tail -n 1)"
+
+          {
+            printf 'check_line=%s\n' "$check_line"
+            printf 'test_pages_line=%s\n' "$test_pages_line"
+            printf 'test_docs_line=%s\n' "$test_docs_line"
+            printf 'test_changed_line=%s\n' "$test_changed_line"
+            printf 'audit_line=%s\n' "$audit_line"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload built docs/ artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-docs
+          path: docs/
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: false
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out website repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Download built docs/ artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: built-docs
+          path: _built_docs
+
+      - name: Check whether docs/ changed
+        id: diff
+        env:
+          SYNC_REF: ${{ needs.build.outputs.ref }}
+          SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          if python3 scripts/docs-changed.py docs _built_docs; then
+            rm -rf docs
+            mv _built_docs docs
+            if [[ -z "$(git status --porcelain -- docs/)" ]]; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              printf 'docs/ is already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            status=$?
+            if [[ "$status" -eq 1 ]]; then
+              rm -rf _built_docs
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              printf 'docs/ is already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+            else
+              exit "$status"
+            fi
+          fi
+
+      - name: Commit synced docs, push branch, and write PR summary
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          SYNC_REF: ${{ needs.build.outputs.ref }}
+          REF_KIND: ${{ needs.build.outputs.ref_kind }}
+          SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
+          SHORT_SHA: ${{ needs.build.outputs.short_sha }}
+          CHECK_LINE: ${{ needs.build.outputs.check_line }}
+          TEST_PAGES_LINE: ${{ needs.build.outputs.test_pages_line }}
+          TEST_DOCS_LINE: ${{ needs.build.outputs.test_docs_line }}
+          TEST_CHANGED_LINE: ${{ needs.build.outputs.test_changed_line }}
+          AUDIT_LINE: ${{ needs.build.outputs.audit_line }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ "$REF_KIND" == "master-commit" ]]; then
+            slug="$SHORT_SHA"
+          else
+            slug="$(printf '%s' "$SYNC_REF" | tr -c 'A-Za-z0-9._-' '-' | sed 's/^-*//;s/-*$//')"
+          fi
+          branch="docs/sync-${slug}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            branch="${branch}-${RUN_ID}"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$branch"
+          git add docs/
+          git commit -m "docs: sync from synth-city ${SYNC_REF}" \
+            -m "Built from albiexai/synth-city ${REF_KIND} ${SYNC_REF} (${SOURCE_SHA}) with locked dependencies."
+          git push origin "$branch"
+
+          compare_url="https://github.com/albiexai/synth-city-website/compare/master...${branch}?expand=1"
+          pr_title="docs: sync from synth-city ${SYNC_REF}"
+
+          cat <<EOF >> "$GITHUB_STEP_SUMMARY"
+          ## Docs sync branch ready
+
+          - **Branch pushed:** \`${branch}\`
+          - **Open pull request:** [Compare and open PR](${compare_url})
+          - **Compare URL:** ${compare_url}
+          - **Proposed title:** \`${pr_title}\`
+
+          Open the PR from the link above so \`check-pages.yml\` runs on it. This workflow never opens PRs, never pushes to \`master\`, and never deploys.
+
+          ### Proposed PR description
+
+          \`\`\`markdown
+          ## Summary
+
+          Documentation sync from \`albiexai/synth-city\`:
+
+          - **Requested ref:** \`${SYNC_REF}\` (${REF_KIND})
+          - **Source commit:** \`${SOURCE_SHA}\`
+          - **Build method:** \`scripts/sync-docs.sh\` (\`npm ci\`, \`npm run check:changelog\` when present, \`npm run build\` in \`docs/\`)
+
+          This workflow never pushes to \`master\` and never deploys. Production deployment happens via the existing production deploy workflow only after review and Director merge.
+
+          ## Checks
+
+          - \`npm run check\`: \`${CHECK_LINE}\`
+          - \`npm test\`: \`${TEST_PAGES_LINE}\` / \`${TEST_DOCS_LINE}\` / \`${TEST_CHANGED_LINE}\`
+          - \`python3 scripts/audit-docs.py dist\`: \`${AUDIT_LINE}\` (0 external requests on \`/docs/\`, all internal links and assets resolved, self-hosted fonts loaded from \`/docs/fonts/\` with \`LICENSE-OFL.txt\`)
+
+          ## What was not verified
+
+          - Live production deployment (not deployed until merged to \`master\`).
+          - Interactive browser rendering (verified statically across all built \`/docs/\` HTML, CSS, links, and font assets).
+          \`\`\`
+          EOF

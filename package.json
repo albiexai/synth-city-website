@@ -11,7 +11,8 @@
     "build": "astro build && node scripts/copy-docs.mjs",
     "preview": "astro preview",
     "check": "astro build && node scripts/copy-docs.mjs && python3 scripts/check-pages.py dist",
-    "test": "python3 scripts/test-check-pages.py"
+    "audit:docs": "python3 scripts/audit-docs.py dist",
+    "test": "python3 scripts/test-check-pages.py && python3 scripts/test-audit-docs.py && python3 scripts/test-docs-changed.py"
   },
   "dependencies": {
     "astro": "^7.4.8"
