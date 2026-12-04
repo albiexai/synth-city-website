@@ -38,14 +38,14 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install website dependencies (locked)
-        run: npm ci
-
       - name: Validate ref, build Synth City docs, and sync docs/
         id: sync
         env:
           SYNC_REF: ${{ inputs.ref }}
         run: bash scripts/sync-docs.sh
+
+      - name: Install website dependencies (locked)
+        run: npm ci
 
       - name: Run website checks and /docs/ audit
         id: verify
@@ -121,6 +121,10 @@ jobs:
               rm -rf _built_docs
               echo "changed=false" >> "$GITHUB_OUTPUT"
               printf 'docs/ is already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+            elif [[ "$status" -eq 3 ]]; then
+              rm -rf _built_docs
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              printf 'only VitePress shell/search chunks differ; not published (`%s`, `%s`).\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
             else
               exit "$status"
             fi
