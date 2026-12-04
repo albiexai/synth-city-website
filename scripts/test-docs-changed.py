@@ -50,13 +50,13 @@ def main():
         if code != 1:
             failures.append(f"identical trees must return 1, got {code}: {out}")
 
-        # 2. Only VitePress volatile search/shell hashes differ -> exit 1 (unchanged)
+        # 2. Only VitePress volatile search/shell hashes differ -> exit 3
         a, b = base / "hash-a", base / "hash-b"
         make_docs(a, app_hash="11111111", search_hash="22222222")
         make_docs(b, app_hash="99999999", search_hash="88888888")
         code, out = run_checker(a, b)
-        if code != 1:
-            failures.append(f"search-chunk hash-only diff must return 1, got {code}: {out}")
+        if code != 3 or "only VitePress shell/search chunks differ; not published" not in out:
+            failures.append(f"search-chunk hash-only diff must return 3 with summary text, got {code}: {out}")
 
         # 3. HTML content change -> exit 0 (changed)
         a, b = base / "html-a", base / "html-b"

@@ -10,8 +10,9 @@ even when no page content, CSS, font, image, or hashmap entry changed.
 
 Exit codes:
   0  real changes detected (sync should replace docs/ and publish a branch)
-  1  no real changes detected (identical, or only VitePress search-chunk order)
+  1  byte-for-byte identical (no changes at all)
   2  usage / missing directory error
+  3  only the four VitePress shell/search chunks (and HTML refs to them) differ
 """
 
 import pathlib
@@ -96,8 +97,15 @@ def main():
                 print(f"docs-changed: changed ({rel})")
                 return 0
 
-    print("docs-changed: unchanged (no content, stylesheet, font, image, or page changes)")
-    return 1
+    raw_identical = set(old_files) == set(new_files) and all(
+        old_files[rel].read_bytes() == new_files[rel].read_bytes() for rel in old_files
+    )
+    if raw_identical:
+        print("docs-changed: unchanged (identical)")
+        return 1
+
+    print("docs-changed: only VitePress shell/search chunks differ; not published")
+    return 3
 
 
 if __name__ == "__main__":
