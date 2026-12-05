@@ -1,0 +1,81 @@
+---
+// Roadmap page for Albiex Synth City.
+// All roadmap sections and items are rendered directly from src/data/ROADMAP.md,
+// which is synced from albiexai/synth-city (never edited by hand).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadRoadmap } from '../lib/roadmap';
+import '../styles/home.css';
+import '../styles/pages.css';
+
+const roadmap = loadRoadmap();
+---
+
+<BaseLayout
+  title="Roadmap — Albiex Synth City"
+  description="Where Albiex Synth City is heading, release by release. Plans change; each release's GitHub milestone is the source of truth."
+  current="roadmap"
+  canonicalPath="/roadmap/"
+  headerTheme="dark"
+  bodyClass="sub-page"
+>
+  <section class="sub-hero" aria-label="Roadmap introduction">
+    <div class="wrap">
+      <div class="sub-hero-head">
+        <div class="sub-hero-copy">
+          <span class="sub-kicker"><i></i><span>Roadmap &middot; Release by release</span></span>
+          <h1>{roadmap.title}</h1>
+          <p class="sub-lede">Plans change; each release's GitHub milestone is the source of truth</p>
+        </div>
+      </div>
+
+      <div class="sub-hero-meta">
+        <ul class="sub-jump" aria-label="Roadmap stages">
+          {roadmap.sections.map((sec) => (
+            <li>
+              <a href={`#${sec.id}`}>
+                <span class="jn">{sec.num}</span>
+                {sec.shortLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="sub-hero-facts" aria-label="Roadmap links">
+          <li><a href="https://github.com/albiexai/synth-city/milestones" rel="noopener">GitHub milestones &rarr;</a></li>
+          <li><a href="/docs/changelog">Changelog &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub-band is-first" aria-label="Planned releases">
+    <div class="wrap">
+      <div class="sub-sheet rm-sheet">
+        {roadmap.introHtml && (
+          <div class="rm-preamble" set:html={roadmap.introHtml} />
+        )}
+        {roadmap.sections.map((sec) => (
+          <article id={sec.id} class:list={['rm-stage', `is-${sec.tone}`]} aria-labelledby={`rm-h-${sec.id}`}>
+            <div class="rm-rail">
+              <div class="rm-rail-sticky">
+                <span class="rm-num">{sec.num}</span>
+                <span class="rm-badge"><i></i><span>{sec.shortLabel}</span></span>
+              </div>
+            </div>
+            <div class="rm-body">
+              <h2 id={`rm-h-${sec.id}`}>{sec.heading}</h2>
+              <div class="rm-prose" set:html={sec.html} />
+            </div>
+          </article>
+        ))}
+
+        <div class="rm-foot">
+          <p>Synced from <code>ROADMAP.md</code> in <a href="https://github.com/albiexai/synth-city/blob/master/ROADMAP.md" rel="noopener">albiexai/synth-city</a>.</p>
+          <div class="rm-foot-links">
+            <a class="quiet" href="https://github.com/albiexai/synth-city/milestones" rel="noopener">GitHub milestones &rarr;</a>
+            <a class="quiet" href="/docs/changelog">Read the changelog &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

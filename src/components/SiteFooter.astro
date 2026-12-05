@@ -2,7 +2,7 @@
 // Shared site footer, ported from the approved v7d mockup.
 // Divider skyline and legal line are the mockup's own footer elements.
 interface Props {
-  current?: 'how' | 'technical' | 'faq';
+  current?: 'how' | 'technical' | 'faq' | 'roadmap';
 }
 
 const { current } = Astro.props;
@@ -19,6 +19,7 @@ const { current } = Astro.props;
         <a href="/how-it-works/" aria-current={current === 'how' ? 'page' : undefined}>How it works</a>
         <a href="/technical-information/" aria-current={current === 'technical' ? 'page' : undefined}>Technical information</a>
         <a href="/faq/" aria-current={current === 'faq' ? 'page' : undefined}>FAQ</a>
+        <a href="/roadmap/" aria-current={current === 'roadmap' ? 'page' : undefined}>Roadmap</a>
         <a href="/docs/">Documentation</a>
         <a href="https://github.com/albiexai/synth-city">Open source on GitHub</a>
       </nav>

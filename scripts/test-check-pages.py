@@ -28,6 +28,30 @@ HTML = """<!doctype html>
 
 CSS = "@font-face { font-family: 'Fixture'; src: url('/fonts/fixture.woff2') format('woff2'); }\n"
 
+ROADMAP_MD = """# Roadmap
+
+Intro line.
+
+## Now: 4.4.2 (released 2026-12-03)
+
+Shipped.
+
+## Next: 4.5, shared factory
+
+Planned (#1961).
+"""
+
+ROADMAP_HTML = """<!doctype html>
+<html><head>
+<link rel="canonical" href="https://albiex.org/roadmap/">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<h1>Roadmap</h1>
+<h2>Now: 4.4.2 (released 2026-12-03)</h2>
+<h2>Next: 4.5, shared factory</h2>
+</body></html>
+"""
+
 
 def run_checker(dist):
     result = subprocess.run(
@@ -54,6 +78,10 @@ def build_fixture(base):
     (dist / "docs" / "guide" / "installation.html").write_text(
         "<html>guide</html>\n", encoding="utf-8"
     )
+    (base / "src" / "data").mkdir(parents=True)
+    (base / "src" / "data" / "ROADMAP.md").write_text(ROADMAP_MD, encoding="utf-8")
+    (dist / "roadmap").mkdir(parents=True)
+    (dist / "roadmap" / "index.html").write_text(ROADMAP_HTML, encoding="utf-8")
     return dist
 
 
@@ -118,11 +146,52 @@ def main():
         if code == 0:
             failures.append("external stylesheet link must fail, got success")
 
+        dist = build_fixture(base / "missing-roadmap-source")
+        (base / "missing-roadmap-source" / "src" / "data" / "ROADMAP.md").unlink()
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("missing synced ROADMAP.md must fail, got success")
+
+        dist = build_fixture(base / "empty-roadmap-source")
+        (base / "empty-roadmap-source" / "src" / "data" / "ROADMAP.md").write_text(
+            "   \n\t\n", encoding="utf-8"
+        )
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("empty synced ROADMAP.md must fail, got success")
+
+        dist = build_fixture(base / "missing-roadmap-page")
+        (dist / "roadmap" / "index.html").unlink()
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("missing built /roadmap page must fail, got success")
+
+        dist = build_fixture(base / "roadmap-two-h1")
+        (dist / "roadmap" / "index.html").write_text(
+            ROADMAP_HTML.replace("<h1>Roadmap</h1>", "<h1>Roadmap</h1><h1>Extra</h1>"),
+            encoding="utf-8",
+        )
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("/roadmap with two <h1> headings must fail, got success")
+
+        dist = build_fixture(base / "roadmap-missing-heading")
+        (dist / "roadmap" / "index.html").write_text(
+            ROADMAP_HTML.replace("<h2>Next: 4.5, shared factory</h2>", ""),
+            encoding="utf-8",
+        )
+        code, out = run_checker(dist)
+        if code == 0:
+            failures.append("/roadmap missing a ## heading from ROADMAP.md must fail, got success")
+
     for failure in failures:
         print("FAIL", failure)
     if failures:
         return 1
-    print("test-check-pages: OK (pass, missing-font, missing-licence, noindex, external-url failures)")
+    print(
+        "test-check-pages: OK (pass, missing-font, missing-licence, noindex, external-url, "
+        "missing/empty ROADMAP.md, missing/bad /roadmap headings)"
+    )
     return 0
 
 

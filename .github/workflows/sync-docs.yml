@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Synth City release tag (e.g. v4.5.0) or full 40-char commit SHA on master"
+        description: "Synth City ref: 'master' (default), a release tag (e.g. v4.5.0), or a full 40-char commit SHA on master"
         required: true
+        default: "master"
         type: string
 
 permissions: {}
@@ -38,7 +39,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Validate ref, build Synth City docs, and sync docs/
+      - name: Validate ref, build Synth City docs, and copy ROADMAP.md
         id: sync
         env:
           SYNC_REF: ${{ inputs.ref }}
@@ -73,11 +74,19 @@ jobs:
             printf 'audit_line=%s\n' "$audit_line"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Upload built docs/ artifact
+      - name: Stage synced docs/ and ROADMAP.md artifact
+        run: |
+          set -euo pipefail
+          rm -rf _sync_out
+          mkdir -p _sync_out
+          cp -r docs _sync_out/docs
+          cp src/data/ROADMAP.md _sync_out/ROADMAP.md
+
+      - name: Upload synced docs/ and ROADMAP.md artifact
         uses: actions/upload-artifact@v4
         with:
-          name: built-docs
-          path: docs/
+          name: built-sync
+          path: _sync_out/
           retention-days: 1
           if-no-files-found: error
           include-hidden-files: false
@@ -93,50 +102,77 @@ jobs:
         with:
           ref: master
 
-      - name: Download built docs/ artifact
+      - name: Download synced docs/ and ROADMAP.md artifact
         uses: actions/download-artifact@v4
         with:
-          name: built-docs
-          path: _built_docs
+          name: built-sync
+          path: _built_sync
 
-      - name: Check whether docs/ changed
+      - name: Check whether docs/ or ROADMAP.md changed
         id: diff
         env:
           SYNC_REF: ${{ needs.build.outputs.ref }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
         run: |
           set -euo pipefail
-          if python3 scripts/docs-changed.py docs _built_docs; then
+          docs_changed=false
+          docs_shell_only=false
+          roadmap_changed=false
+
+          if python3 scripts/docs-changed.py docs _built_sync/docs; then
             rm -rf docs
-            mv _built_docs docs
-            if [[ -z "$(git status --porcelain -- docs/)" ]]; then
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              printf 'docs/ is already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo "changed=true" >> "$GITHUB_OUTPUT"
+            mv _built_sync/docs docs
+            if [[ -n "$(git status --porcelain -- docs/)" ]]; then
+              docs_changed=true
             fi
           else
             status=$?
             if [[ "$status" -eq 1 ]]; then
-              rm -rf _built_docs
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              printf 'docs/ is already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+              rm -rf _built_sync/docs
             elif [[ "$status" -eq 3 ]]; then
-              rm -rf _built_docs
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-              printf 'only VitePress shell/search chunks differ; not published (`%s`, `%s`).\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+              rm -rf _built_sync/docs
+              docs_shell_only=true
             else
               exit "$status"
             fi
           fi
 
-      - name: Commit synced docs, push branch, and write PR summary
+          mkdir -p src/data
+          if [[ ! -f src/data/ROADMAP.md ]] || ! cmp -s src/data/ROADMAP.md _built_sync/ROADMAP.md; then
+            cp _built_sync/ROADMAP.md src/data/ROADMAP.md
+            if [[ -n "$(git status --porcelain -- src/data/ROADMAP.md)" ]]; then
+              roadmap_changed=true
+            fi
+          fi
+          rm -rf _built_sync
+
+          {
+            printf 'docs_changed=%s\n' "$docs_changed"
+            printf 'docs_shell_only=%s\n' "$docs_shell_only"
+            printf 'roadmap_changed=%s\n' "$roadmap_changed"
+          } >> "$GITHUB_OUTPUT"
+
+          if [[ "$docs_changed" == "true" || "$roadmap_changed" == "true" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            if [[ "$docs_shell_only" == "true" ]]; then
+              printf 'only VitePress shell/search chunks differ; not published (`%s`, `%s`).\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+            else
+              printf 'docs/ and ROADMAP.md are already up to date with `%s` (`%s`); no branch pushed.\n' "$SYNC_REF" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+
+      - name: Commit synced files, push branch, and write PR summary
         if: steps.diff.outputs.changed == 'true'
         env:
           SYNC_REF: ${{ needs.build.outputs.ref }}
           REF_KIND: ${{ needs.build.outputs.ref_kind }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           SHORT_SHA: ${{ needs.build.outputs.short_sha }}
+          DOCS_CHANGED: ${{ steps.diff.outputs.docs_changed }}
+          DOCS_SHELL_ONLY: ${{ steps.diff.outputs.docs_shell_only }}
+          ROADMAP_CHANGED: ${{ steps.diff.outputs.roadmap_changed }}
           CHECK_LINE: ${{ needs.build.outputs.check_line }}
           TEST_PAGES_LINE: ${{ needs.build.outputs.test_pages_line }}
           TEST_DOCS_LINE: ${{ needs.build.outputs.test_docs_line }}
@@ -145,12 +181,27 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          if [[ "$REF_KIND" == "master-commit" ]]; then
+          if [[ "$REF_KIND" == "master" || "$REF_KIND" == "master-commit" ]]; then
             slug="$SHORT_SHA"
           else
             slug="$(printf '%s' "$SYNC_REF" | tr -c 'A-Za-z0-9._-' '-' | sed 's/^-*//;s/-*$//')"
           fi
-          branch="docs/sync-${slug}"
+
+          if [[ "$DOCS_CHANGED" == "true" && "$ROADMAP_CHANGED" == "true" ]]; then
+            prefix="docs"
+            scope_desc="docs/ and src/data/ROADMAP.md"
+            pr_title="docs: sync from synth-city ${SYNC_REF}"
+          elif [[ "$ROADMAP_CHANGED" == "true" ]]; then
+            prefix="roadmap"
+            scope_desc="src/data/ROADMAP.md"
+            pr_title="roadmap: sync from synth-city ${SYNC_REF}"
+          else
+            prefix="docs"
+            scope_desc="docs/"
+            pr_title="docs: sync from synth-city ${SYNC_REF}"
+          fi
+
+          branch="${prefix}/sync-${slug}"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             branch="${branch}-${RUN_ID}"
           fi
@@ -159,18 +210,28 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git checkout -b "$branch"
-          git add docs/
-          git commit -m "docs: sync from synth-city ${SYNC_REF}" \
-            -m "Built from albiexai/synth-city ${REF_KIND} ${SYNC_REF} (${SOURCE_SHA}) with locked dependencies."
+          if [[ "$DOCS_CHANGED" == "true" ]]; then
+            git add docs/
+          fi
+          if [[ "$ROADMAP_CHANGED" == "true" ]]; then
+            git add src/data/ROADMAP.md
+          fi
+
+          git commit -m "$pr_title" \
+            -m "Synced ${scope_desc} from albiexai/synth-city ${REF_KIND} ${SYNC_REF} (${SOURCE_SHA}) with locked dependencies."
           git push origin "$branch"
 
           compare_url="https://github.com/albiexai/synth-city-website/compare/master...${branch}?expand=1"
-          pr_title="docs: sync from synth-city ${SYNC_REF}"
+          docs_note=""
+          if [[ "$DOCS_SHELL_ONLY" == "true" ]]; then
+            docs_note=$'\n- **Docs note:** only VitePress shell/search chunks differed, so `docs/` was left unchanged.'
+          fi
 
           cat <<EOF >> "$GITHUB_STEP_SUMMARY"
-          ## Docs sync branch ready
+          ## Sync branch ready
 
           - **Branch pushed:** \`${branch}\`
+          - **Changed:** ${scope_desc}
           - **Open pull request:** [Compare and open PR](${compare_url})
           - **Compare URL:** ${compare_url}
           - **Proposed title:** \`${pr_title}\`
@@ -182,11 +243,11 @@ jobs:
           \`\`\`markdown
           ## Summary
 
-          Documentation sync from \`albiexai/synth-city\`:
+          Sync of ${scope_desc} from \`albiexai/synth-city\`:
 
           - **Requested ref:** \`${SYNC_REF}\` (${REF_KIND})
           - **Source commit:** \`${SOURCE_SHA}\`
-          - **Build method:** \`scripts/sync-docs.sh\` (\`npm ci\`, \`npm run check:changelog\` when present, \`npm run build\` in \`docs/\`)
+          - **Build method:** \`scripts/sync-docs.sh\` (\`npm ci\`, \`npm run check:changelog\` when present, \`npm run build\` in \`docs/\`, copy \`ROADMAP.md\`)${docs_note}
 
           This workflow never pushes to \`master\` and never deploys. Production deployment happens via the existing production deploy workflow only after review and Director merge.
 
@@ -199,6 +260,6 @@ jobs:
           ## What was not verified
 
           - Live production deployment (not deployed until merged to \`master\`).
-          - Interactive browser rendering (verified statically across all built \`/docs/\` HTML, CSS, links, and font assets).
+          - Interactive browser rendering (verified statically across built pages, \`/roadmap/\`, and \`/docs/\` assets).
           \`\`\`
           EOF
