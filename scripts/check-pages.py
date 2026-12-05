@@ -27,19 +27,38 @@ class Page(html.parser.HTMLParser):
         self.refs = []
         self.style_text = []
         self.robots_noindex = False
+        self.h1s = []
+        self.h2s = []
         self._in_style = False
+        self._heading_tag = None
+        self._heading_buf = []
 
     def handle_endtag(self, tag):
+        tag = tag.lower()
         if tag == "style":
             self._in_style = False
+        if tag == self._heading_tag:
+            text = " ".join("".join(self._heading_buf).split())
+            if tag == "h1":
+                self.h1s.append(text)
+            elif tag == "h2":
+                self.h2s.append(text)
+            self._heading_tag = None
+            self._heading_buf = []
 
     def handle_data(self, data):
         if self._in_style:
             self.style_text.append(data)
+        if self._heading_tag is not None:
+            self._heading_buf.append(data)
 
     def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
         if tag == "style":
             self._in_style = True
+        if tag in ("h1", "h2"):
+            self._heading_tag = tag
+            self._heading_buf = []
         attributes = dict(attrs)
         rel = (attributes.get("rel") or "").lower().split()
         for name in ("href", "src", "poster"):
@@ -53,6 +72,47 @@ class Page(html.parser.HTMLParser):
             content = attributes.get("content", "")
             if "noindex" in content:
                 self.robots_noindex = True
+
+
+def check_roadmap(dist, errors):
+    """Verify synced ROADMAP.md and built /roadmap/ page headings."""
+    roadmap_src = dist.parent / "src" / "data" / "ROADMAP.md"
+    if not roadmap_src.is_file():
+        errors.append("src/data/ROADMAP.md: missing synced roadmap source file")
+        return
+
+    raw = roadmap_src.read_text(encoding="utf-8")
+    if not raw.strip():
+        errors.append("src/data/ROADMAP.md: synced roadmap source file is empty")
+        return
+
+    expected_h2s = [
+        " ".join(line[3:].strip().split())
+        for line in raw.splitlines()
+        if line.startswith("## ") and line[3:].strip()
+    ]
+    if not expected_h2s:
+        errors.append("src/data/ROADMAP.md: no ## headings found in synced roadmap source")
+        return
+
+    roadmap_page = dist / "roadmap" / "index.html"
+    if not roadmap_page.is_file():
+        errors.append("roadmap/index.html: missing built /roadmap page")
+        return
+
+    parser = Page()
+    parser.feed(roadmap_page.read_text(encoding="utf-8"))
+
+    non_empty_h1s = [h for h in parser.h1s if h]
+    if len(non_empty_h1s) != 1:
+        errors.append(
+            f"roadmap/index.html: expected exactly 1 non-empty <h1>, found {len(non_empty_h1s)}"
+        )
+
+    rendered_h2s = set(parser.h2s)
+    for heading in expected_h2s:
+        if heading not in rendered_h2s:
+            errors.append(f"roadmap/index.html: missing ## heading from ROADMAP.md: {heading}")
 
 
 def check_css_urls(text, base_dir, dist, label, errors):
@@ -152,6 +212,9 @@ def main():
             encoding="utf-8", errors="ignore"
         ):
             errors.append("fonts/LICENSE-OFL.txt: missing font licence file in built output")
+
+    # /roadmap must exist, have exactly one <h1>, and contain every ## heading from ROADMAP.md.
+    check_roadmap(dist, errors)
 
     for message in sorted(set(errors)):
         print("ERROR", message)

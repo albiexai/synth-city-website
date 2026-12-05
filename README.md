@@ -30,29 +30,38 @@ The build output is `dist/`. The generated VitePress documentation under `docs/`
 - **Preview locally:** run `npm run build` and serve `dist/` (for example `python3 -m http.server -d dist`) to verify both `/` and `/docs/` together.
 - **Rollback:** revert the merge commit on `master` (`git revert -m 1 <merge-sha>`) after release-owner approval so the deploy workflow publishes the restored state.
 
-## Documentation source
+## Documentation and roadmap source
 
-The pages under `docs/` are generated. Do not edit them by hand.
+The pages under `docs/` and `src/data/ROADMAP.md` are generated/synced from [albiexai/synth-city](https://github.com/albiexai/synth-city). Do not edit them by hand.
 
-- **Source repository:** [albiexai/synth-city](https://github.com/albiexai/synth-city), directory `docs/` (Markdown and VitePress configuration)
-- **Last synced commit:** see the latest `docs: sync from synth-city` commit on `master`
+- **Source repository:** [albiexai/synth-city](https://github.com/albiexai/synth-city), directories `docs/` (Markdown and VitePress configuration) and `ROADMAP.md` (rendered at `/roadmap/`)
+- **Last synced commit:** see the latest `docs: sync from synth-city` or `roadmap: sync from synth-city` commit on `master`
 - **Self-hosted docs fonts:** `Newsreader`, `Hanken Grotesk`, and `JetBrains Mono` (SIL OFL 1.1) are bundled with `LICENSE-OFL.txt` under `docs/fonts/`.
 - **Excluded from the public build:** `docs/plans/`, `docs/superpowers/`, and `docs/deploy/`.
 
-### Syncing `/docs/` after a release
+### Syncing `/docs/` and `/roadmap/`
 
-Run the **Sync docs from Synth City** workflow (`.github/workflows/sync-docs.yml`) after each `synth-city` release:
+`/docs/` and `/roadmap/` use separate refs so a roadmap refresh from `master` never rebuilds or publishes unreleased documentation.
 
-1. In GitHub, open **Actions → Sync docs from Synth City → Run workflow** (or run `gh workflow run sync-docs.yml -f ref=v4.5.0`).
-2. Supply one `ref` input: either a **release tag** (for example `v4.5.0`) or a **full 40-character commit SHA** that is on `albiexai/synth-city`'s `master` branch. Any other ref (branch names, short SHAs, missing tags, or off-`master` commits) is refused.
-3. The **`build` job** (`permissions: contents: read`, `persist-credentials: false`) checks out `albiexai/synth-city` read-only at that ref, installs locked dependencies (`npm ci`), runs `npm run check:changelog` (when present) and `npm run build`, verifies the result with `npm run check`, `npm test`, and `python3 scripts/audit-docs.py dist` (zero external requests on `/docs/`, every internal link and asset resolves, and custom fonts load from `/docs/fonts/` with `LICENSE-OFL.txt`), and uploads `docs/` as an artifact.
-4. The **`publish` job** (`needs: build`, `permissions: contents: write`, running no `npm` or build scripts) downloads the artifact and checks whether `docs/` changed (`scripts/docs-changed.py`). If `docs/` changed, it pushes a new `docs/sync-*` branch and writes the compare link, proposed title (`docs: sync from synth-city <ref>`), and PR description to the job summary. If `docs/` is already up to date, it finishes without pushing a branch.
+Run the **Sync docs and roadmap from Synth City** workflow (`.github/workflows/sync-docs.yml`) after each `synth-city` release or whenever `ROADMAP.md` updates on `master`:
+
+1. In GitHub, open **Actions → Sync docs and roadmap from Synth City → Run workflow**, or run via `gh`:
+   - **Roadmap only** (default — skips VitePress and leaves `docs/` untouched): `gh workflow run sync-docs.yml` (or `-f roadmap_ref=master`)
+   - **Docs only** from a release tag or full 40-character `master` SHA: `gh workflow run sync-docs.yml -f docs_ref=v4.5.0 -f roadmap_ref=`
+   - **Both** (docs from a release tag + roadmap from `master`): `gh workflow run sync-docs.yml -f docs_ref=v4.5.0 -f roadmap_ref=master`
+2. Ref validation rules (enforced before any `npm` step runs):
+   - **`docs_ref`** (optional, no default): must be an existing release tag (for example `v4.5.0`) or a full 40-character commit SHA on `albiexai/synth-city`'s `master` branch. `master` is refused for docs so unreleased documentation cannot be published by accident.
+   - **`roadmap_ref`** (optional, default `master`): accepts `master`, an existing release tag, or a full 40-character commit SHA on `master`.
+   - At least one of `docs_ref` or `roadmap_ref` must be set; any other ref (branch names, short SHAs, missing tags, or off-`master` commits) is refused with exit code `2`.
+3. The **`build` job** (`permissions: contents: read`, `persist-credentials: false`) runs `scripts/sync-docs.sh` (only when `docs_ref` is set) and/or `scripts/sync-roadmap.sh` (only when `roadmap_ref` is set — no VitePress build and no synth-city `npm` step), verifies the result with `npm run check` (including `/roadmap/` heading checks), `npm test`, and `python3 scripts/audit-docs.py dist`, and uploads only the requested output (`docs/` and/or `ROADMAP.md`) as an artifact.
+4. The **`publish` job** (`needs: build`, `permissions: contents: write`, running no `npm` or build scripts) downloads the artifact and checks only the requested file(s): `docs/` via `scripts/docs-changed.py` (when `docs_ref` was set) and `src/data/ROADMAP.md` via `cmp -s` (when `roadmap_ref` was set). If anything changed, it pushes a new `docs/sync-*` branch (when `docs/` changed, alone or together with `ROADMAP.md`) or `roadmap/sync-*` branch (when only `ROADMAP.md` changed) and writes the compare link, proposed title, and PR description to the job summary. If nothing changed (or only the four VitePress shell/search chunks differed), it finishes without pushing a branch.
 5. Open the pull request from the compare link in the job summary so `check-pages.yml` runs on it. The workflow never opens PRs, never pushes to `master`, and never deploys; production deployment happens through the existing deploy workflow only after review and Director merge.
 
 To run the same sync and checks locally without pushing a branch:
 
 ```bash
-scripts/sync-docs.sh <tag-or-full-master-sha>
+scripts/sync-roadmap.sh [master|tag|full-master-sha]   # roadmap only (no VitePress / npm; leaves docs/ untouched)
+scripts/sync-docs.sh <tag|full-master-sha>             # docs only ('master' is refused)
 npm run check
 npm test
 npm run audit:docs

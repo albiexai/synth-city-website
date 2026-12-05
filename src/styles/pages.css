@@ -1114,6 +1114,311 @@ pre.term-body {
 }
 
 /* ==========================================================================
+   ROADMAP: RELEASE-BY-RELEASE ARCHITECTURAL SHEET (synced from ROADMAP.md)
+   ========================================================================== */
+.rm-preamble {
+  padding: clamp(18px, 2.2vw, 24px) clamp(20px, 3.2vw, 44px);
+  background: #f9f7f2;
+  border-bottom: 1px solid #e6e1d6;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.rm-preamble p {
+  margin: 0 0 8px;
+  max-width: 76ch;
+  text-wrap: pretty;
+}
+
+.rm-preamble p:last-child {
+  margin-bottom: 0;
+}
+
+.rm-preamble a {
+  color: var(--graphite);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 87, 46, 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.rm-preamble a:hover {
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+
+.sub-hero-facts a {
+  color: #d7e3ef;
+  transition: color 0.15s;
+}
+
+.sub-hero-facts a:hover {
+  color: #ffffff;
+}
+
+.rm-stage {
+  display: grid;
+  grid-template-columns: minmax(195px, 240px) minmax(0, 1fr);
+  border-bottom: 1px solid #e6e1d6;
+  scroll-margin-top: 88px;
+}
+
+.rm-rail {
+  background: #fcfbf9;
+  border-right: 1px solid #e6e1d6;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 2.4vw, 30px);
+}
+
+.rm-rail-sticky {
+  position: sticky;
+  top: calc(var(--head) + 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rm-num {
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.rm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #dfd9cc;
+  background: #f6f3ec;
+  font: 500 12.5px/1.1 var(--sans);
+  color: var(--graphite);
+}
+
+.rm-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #47627e;
+  flex-shrink: 0;
+}
+
+.rm-stage.is-now .rm-badge {
+  border-color: rgba(15, 140, 124, 0.32);
+  background: rgba(15, 140, 124, 0.08);
+  color: #0b6358;
+}
+
+.rm-stage.is-now .rm-badge i {
+  background: #0f8c7c;
+}
+
+.rm-stage.is-next .rm-badge {
+  border-color: rgba(228, 87, 46, 0.34);
+  background: rgba(228, 87, 46, 0.08);
+  color: #a93b1a;
+}
+
+.rm-stage.is-next .rm-badge i {
+  background: var(--signal);
+}
+
+.rm-stage.is-meta .rm-badge {
+  border-color: #e2ddd2;
+  background: #f8f6f1;
+  color: var(--muted);
+  border-radius: 10px;
+  line-height: 1.32;
+  align-items: flex-start;
+}
+
+.rm-stage.is-meta .rm-badge i {
+  background: #8a94a0;
+  margin-top: 5px;
+}
+
+.rm-body {
+  padding: clamp(24px, 3vw, 38px) clamp(24px, 3.2vw, 44px);
+  min-width: 0;
+}
+
+.rm-body h2 {
+  font: 400 clamp(23px, 2.1vw, 31px)/1.18 var(--serif);
+  color: var(--graphite);
+  margin: 0 0 14px;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.rm-prose {
+  max-width: 70ch;
+}
+
+.rm-prose p {
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.rm-prose p:last-child,
+.rm-prose ul:last-child,
+.rm-prose ol:last-child {
+  margin-bottom: 0;
+}
+
+.rm-prose h3 {
+  font: 500 18px/1.3 var(--sans);
+  color: var(--graphite);
+  margin: 20px 0 10px;
+}
+
+.rm-prose strong {
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+.rm-prose code {
+  font: 500 13.5px/1.3 var(--mono);
+  background: #f4f1ea;
+  border: 1px solid #e4dfd4;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+.rm-prose a {
+  color: #0e4f73;
+  text-decoration: underline;
+  text-decoration-color: rgba(14, 79, 115, 0.35);
+  text-underline-offset: 3px;
+}
+
+.rm-prose a:hover {
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+
+.rm-prose a.rm-issue {
+  display: inline;
+  white-space: nowrap;
+  font: 500 12.5px/1.35 var(--mono);
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid #dcd6c9;
+  background: #f7f4ed;
+  color: #26384d;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.rm-prose a.rm-issue:hover {
+  border-color: var(--signal);
+  background: rgba(228, 87, 46, 0.08);
+  color: #a93b1a;
+}
+
+.rm-list,
+.rm-olist {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-list li {
+  position: relative;
+  padding: 10px 0 10px 20px;
+  border-top: 1px solid #f0ece3;
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.rm-list li:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.rm-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 20px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: #5b7896;
+}
+
+.rm-list li:first-child::before {
+  top: 14px;
+}
+
+.rm-stage.is-now .rm-list li::before {
+  background: #0f8c7c;
+}
+
+.rm-stage.is-next .rm-list li::before {
+  background: var(--signal);
+}
+
+.rm-olist {
+  list-style: decimal;
+  padding-left: 22px;
+}
+
+.rm-olist li {
+  padding: 6px 0;
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--body);
+}
+
+.rm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px clamp(20px, 3vw, 36px);
+  background: #f9f7f2;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rm-foot p {
+  margin: 0;
+}
+
+.rm-foot code {
+  font: 500 12.5px/1.2 var(--mono);
+  color: var(--graphite);
+}
+
+.rm-foot a {
+  color: var(--graphite);
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 87, 46, 0.45);
+  text-underline-offset: 3px;
+}
+
+.rm-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.rm-foot-links a.quiet {
+  text-decoration: none;
+}
+
+/* ==========================================================================
    SHARED CLOSING HANDOFF SHEET (How it works, Technical info, FAQ)
    ========================================================================== */
 .handoff-grid {
@@ -1242,6 +1547,27 @@ pre.term-body {
   .faq-head h2,
   .faq-head p {
     max-width: none;
+  }
+
+  .rm-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .rm-rail {
+    border-right: 0;
+    border-bottom: 1px solid #e6e1d6;
+    padding: 14px 20px;
+  }
+
+  .rm-rail-sticky {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rm-body {
+    padding: 22px 20px 26px;
   }
 
   .handoff-grid {

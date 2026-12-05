@@ -30,6 +30,10 @@ if [[ "$SYNC_REF" == -* ]]; then
   refuse "input ref must not start with '-'"
 fi
 
+if [[ "$SYNC_REF" == "master" ]]; then
+  refuse "'master' is not accepted for docs; pass a synth-city release tag (e.g. v4.5.0) or a full 40-char commit SHA on master"
+fi
+
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/synth-city-docs-sync.XXXXXX")"
 cleanup() {
   rm -rf "$TMP_DIR"

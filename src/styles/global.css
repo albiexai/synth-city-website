@@ -244,7 +244,7 @@ header.site-header .wrap {
 nav.site-nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: 30px;
+  gap: 24px;
   font-size: 15px;
   margin-left: auto;
   white-space: nowrap;
@@ -378,7 +378,7 @@ footer.site-footer .legal {
 
 /* The header keeps one line until the full link set no longer fits;
    below that width the menu takes over (website-and-docs.md 4.2). */
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   header.site-header .wrap {
     gap: 16px;
   }
