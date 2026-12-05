@@ -1,22 +1,14 @@
 #!/usr/bin/env bash
-# Build VitePress documentation and copy ROADMAP.md from a validated
-# albiexai/synth-city ref ('master', an existing release tag, or a full
-# 40-character commit SHA on master), read-only with no credentials, then
-# replace this repository's docs/ directory and src/data/ROADMAP.md.
+# Build VitePress documentation from a validated albiexai/synth-city tag or
+# full 40-character master commit SHA (read-only, no credentials) and replace
+# this repository's docs/ directory with the built output.
 #
 # Usage:
-#   scripts/sync-docs.sh [master|tag|full-master-sha]
-#   SYNC_REF=<master|tag|full-master-sha> scripts/sync-docs.sh
+#   scripts/sync-docs.sh <tag-or-full-master-sha>
+#   SYNC_REF=<tag-or-full-master-sha> scripts/sync-docs.sh
 set -euo pipefail
 
-if [[ $# -gt 0 ]]; then
-  SYNC_REF="$1"
-elif [[ "${SYNC_REF+x}" == "x" ]]; then
-  SYNC_REF="$SYNC_REF"
-else
-  SYNC_REF="master"
-fi
-
+SYNC_REF="${1:-${SYNC_REF:-}}"
 SYNTH_CITY_REPO="${SYNTH_CITY_REPO:-https://github.com/albiexai/synth-city.git}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WEBSITE_ROOT="${WEBSITE_ROOT:-$(dirname "$SCRIPT_DIR")}"
@@ -27,7 +19,7 @@ refuse() {
 }
 
 if [[ -z "$SYNC_REF" ]]; then
-  refuse "input ref is empty; pass 'master', a synth-city release tag (e.g. v4.5.0), or a full 40-char commit SHA on master"
+  refuse "input ref is empty; pass a synth-city release tag (e.g. v4.5.0) or a full 40-char commit SHA on master"
 fi
 
 if [[ "$SYNC_REF" =~ [[:space:][:cntrl:]] ]]; then
@@ -36,6 +28,10 @@ fi
 
 if [[ "$SYNC_REF" == -* ]]; then
   refuse "input ref must not start with '-'"
+fi
+
+if [[ "$SYNC_REF" == "master" ]]; then
+  refuse "'master' is not accepted for docs; pass a synth-city release tag (e.g. v4.5.0) or a full 40-char commit SHA on master"
 fi
 
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/synth-city-docs-sync.XXXXXX")"
@@ -59,10 +55,7 @@ GIT_TERMINAL_PROMPT=0 git -C "$SRC" -c credential.helper= fetch --quiet origin \
 REF_KIND=""
 SOURCE_SHA=""
 
-if [[ "$SYNC_REF" == "master" ]]; then
-  REF_KIND="master"
-  SOURCE_SHA="$(git -C "$SRC" rev-parse refs/remotes/origin/master)"
-elif git -C "$SRC" show-ref --verify --quiet "refs/tags/$SYNC_REF"; then
+if git -C "$SRC" show-ref --verify --quiet "refs/tags/$SYNC_REF"; then
   REF_KIND="tag"
   SOURCE_SHA="$(git -C "$SRC" rev-list -n 1 "refs/tags/$SYNC_REF")"
 elif [[ "$SYNC_REF" =~ ^[0-9a-fA-F]{40}$ ]]; then
@@ -79,17 +72,13 @@ elif [[ "$SYNC_REF" =~ ^[0-9a-fA-F]{40}$ ]]; then
   REF_KIND="master-commit"
   SOURCE_SHA="$sha_lower"
 else
-  refuse "'$SYNC_REF' is not 'master', an existing synth-city tag, or a full 40-character commit SHA on synth-city's master"
+  refuse "'$SYNC_REF' is neither an existing synth-city tag nor a full 40-character commit SHA on synth-city's master"
 fi
 
 SHORT_SHA="${SOURCE_SHA:0:10}"
 echo "Validated $REF_KIND '$SYNC_REF' -> $SOURCE_SHA"
 
 git -C "$SRC" checkout --quiet --detach "$SOURCE_SHA"
-
-if [[ ! -s "$SRC/ROADMAP.md" ]]; then
-  refuse "ROADMAP.md is missing or empty at $SOURCE_SHA"
-fi
 
 if [[ ! -f "$SRC/docs/package-lock.json" ]]; then
   refuse "docs/package-lock.json is missing at $SOURCE_SHA; locked dependency install is required"
@@ -110,10 +99,6 @@ if [[ ! -f "$BUILT_DIST/index.html" ]]; then
   refuse "VitePress build did not produce $BUILT_DIST/index.html"
 fi
 
-echo "Copying ROADMAP.md to $WEBSITE_ROOT/src/data/ROADMAP.md..."
-mkdir -p "$WEBSITE_ROOT/src/data"
-cp "$SRC/ROADMAP.md" "$WEBSITE_ROOT/src/data/ROADMAP.md"
-
 echo "Replacing $WEBSITE_ROOT/docs with built output..."
 rm -rf "$WEBSITE_ROOT/docs"
 cp -r "$BUILT_DIST" "$WEBSITE_ROOT/docs"
@@ -127,4 +112,4 @@ if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
   } >> "$GITHUB_OUTPUT"
 fi
 
-echo "sync-docs: replaced docs/ and src/data/ROADMAP.md from $REF_KIND $SYNC_REF ($SOURCE_SHA)"
+echo "sync-docs: replaced docs/ from $REF_KIND $SYNC_REF ($SOURCE_SHA)"
