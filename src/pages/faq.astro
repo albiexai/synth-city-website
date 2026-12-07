@@ -35,7 +35,7 @@ import '../styles/pages.css';
           <li><a href="#upgrading"><span class="jn">04</span>Upgrading &amp; getting started</a></li>
         </ul>
         <ul class="sub-hero-facts" aria-label="FAQ summary">
-          <li>14 answers</li>
+          <li>15 answers</li>
           <li>MIT open source</li>
           <li>Local trust boundary</li>
         </ul>
@@ -95,9 +95,9 @@ import '../styles/pages.css';
         <div class="faq-list">
           <article class="faq-item" id="harnesses-and-models">
             <h3><a href="#harnesses-and-models">Which AI coding tools and models are supported?</a></h3>
-            <p>Synth City works with Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview), with more on the way. Each tool runs signed in with your own subscriptions.</p>
-            <p>Every seat on a team chooses its own harness and model independently, so a single team can mix providers and model families &mdash; for instance, building a feature with one model and reviewing it with another.</p>
-            <p class="links"><a class="quiet" href="/docs/features/harnesses">Read the harness guide</a></p>
+            <p>Synth City works with six <strong>Active</strong> harnesses &mdash; Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi and Muse Code &mdash; plus Antigravity CLI in <strong>Preview</strong>, with more on the way. Each tool runs signed in with your own subscriptions.</p>
+            <p>New harnesses start in Preview (or isolated trials) and only unlock unattended team launches once Agent Mail, session resume and safety boundaries are proven. Every active seat chooses its own harness and model independently, so a team can build with one model family and review with another.</p>
+            <p class="links"><a class="quiet" href="/docs/features/harnesses">Read the harness guide</a><a class="quiet" href="/technical-information/#harnesses">Harnesses overview</a></p>
           </article>
 
           <article class="faq-item" id="stay-in-charge">
@@ -118,6 +118,14 @@ import '../styles/pages.css';
             <h3><a href="#supervisor">Can an external agent supervise my teams for me?</a></h3>
             <p>Yes, optionally. You can bind an external Supervisor agent to watch a team, check in on stalled items and handle routine coordination within the boundaries you set. Decisions reserved for the Director &mdash; rosters, budgets, merge policy and safety stops &mdash; remain yours.</p>
             <p class="links"><a class="quiet" href="/docs/guide/supervisor-guide">Read the Supervisor guide</a><a class="quiet" href="/docs/features/external-agent-orchestration">External orchestration guide</a></p>
+          </article>
+
+          <article class="faq-item" id="tui-and-mobile">
+            <h3><a href="#tui-and-mobile">Can I watch Synth City from the terminal or my phone?</a></h3>
+            <p>Yes, through two preview clients that talk directly to your local controller API alongside the shipped Web Control Centre &mdash; with zero Albiex cloud relay.</p>
+            <p><strong><code>synth</code> (Go TUI &amp; CLI, preview)</strong> gives you a live terminal workboard, scriptable JSON subcommands, a Needs-you inbox, campaign progress, a Supervisor view, a GitHub issue reader, and a way to watch an agent's terminal, read-only over SSH or loopback (interactive terminals are admin-only from v4.5).</p>
+            <p><strong>Android companion (Flutter, preview)</strong> offers read-only Overview, Work, Teams, Campaigns and a member's read-only live terminal. It is strictly for <strong>disposable controllers only</strong>; mobile sign-in work starts only after v4.5 (GitHub sign-in in the browser and TUI) is released.</p>
+            <p class="links"><a class="quiet" href="/docs/features/clients">Client previews guide</a><a class="quiet" href="/technical-information/#clients">Clients overview</a><a class="quiet" href="/roadmap/">Roadmap</a></p>
           </article>
         </div>
       </div>

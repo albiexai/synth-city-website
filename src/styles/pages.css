@@ -957,6 +957,74 @@ pre.term-body {
   color: var(--muted);
 }
 
+/* Clients & Previews band (#clients) */
+.ti-clients-summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #e6e1d6;
+  border-bottom: 1px solid #e6e1d6;
+}
+
+.ti-clients-summary li {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+}
+
+.ti-clients-summary .h-top {
+  flex-wrap: wrap;
+}
+
+.ti-clients-meta {
+  margin-top: auto;
+  padding-top: 6px;
+  font: 500 11.5px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.ti-clients-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 2.5vw, 30px);
+  padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 40px);
+  background: #fbfaf7;
+  align-items: stretch;
+}
+
+.ti-client-figure {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ti-client-figure figcaption {
+  font: 500 12px/1.45 var(--mono);
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.sub-sheet-foot .sp-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  gap: 8px 22px;
+}
+
+.ti-client-figure.is-phone figcaption {
+  text-align: center;
+}
+
 /* Built-in safety posture card inside #teams stage */
 .ti-guarantees {
   background: #fff;
@@ -1512,6 +1580,10 @@ pre.term-body {
     border-left: 0;
     border-top: 1px solid #e6e1d6;
   }
+
+  .ti-clients-stage {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1578,6 +1650,10 @@ pre.term-body {
     border-left: 0;
     border-top: 1px solid #e6e1d6;
   }
+
+  .ti-clients-summary {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1636,5 +1712,9 @@ pre.term-body {
   pre.term-body {
     font-size: 12px;
     padding: 16px;
+  }
+
+  .ti-clients-stage {
+    padding: 18px 14px;
   }
 }
