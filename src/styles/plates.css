@@ -338,6 +338,10 @@
   fill: #101a26;
 }
 
+.plate-dark .app-bar i {
+  flex: none;
+}
+
 @media (max-width: 720px) {
   .plate-dark .app-bar span {
     margin-left: 6px;
@@ -859,7 +863,7 @@
   }
 
   .tui-row {
-    grid-template-columns: minmax(0, 1fr) 78px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     padding: 6px 7px;
   }
