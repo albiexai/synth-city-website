@@ -7,6 +7,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
 import InstallTerminalPlate from '../components/InstallTerminalPlate.astro';
+import TuiPlate from '../components/TuiPlate.astro';
+import AndroidPlate from '../components/AndroidPlate.astro';
 import '../styles/plates.css';
 import '../styles/home.css';
 import '../styles/pages.css';
@@ -37,7 +39,7 @@ const visibilityViews = [
 
 <BaseLayout
   title="Technical information — Albiex Synth City"
-  description="Architecture, privacy boundary, requirements, four-step local installation, supported harnesses, and built-in safety defaults for Albiex Synth City."
+  description="Architecture, privacy boundary, requirements, four-step local installation, supported harnesses, Director clients (Web UI, Go TUI/CLI, Android preview), and built-in safety defaults for Albiex Synth City."
   current="technical"
   canonicalPath="/technical-information/"
   headerTheme="dark"
@@ -82,7 +84,8 @@ const visibilityViews = [
           <li><a href="#install"><span class="jn">02</span>Install in 4 steps</a></li>
           <li><a href="#harnesses"><span class="jn">03</span>Harnesses &amp; models</a></li>
           <li><a href="#see"><span class="jn">04</span>Live visibility</a></li>
-          <li><a href="#teams"><span class="jn">05</span>Turning on teams</a></li>
+          <li><a href="#clients"><span class="jn">05</span>Clients &amp; previews</a></li>
+          <li><a href="#teams"><span class="jn">06</span>Turning on teams</a></li>
         </ul>
       </div>
     </div>
@@ -186,7 +189,7 @@ const visibilityViews = [
           <div>
             <span class="kicker">AI harnesses &amp; models</span>
             <h2 id="harnesses-heading">Mix the AI harnesses and models you already pay for</h2>
-            <p>Install the agent CLIs you want on the same host, signed in with your existing subscriptions, then assign each role its own harness and model family.</p>
+            <p>Install the agent CLIs you want on the same host, signed in with your existing subscriptions, then assign each role its own harness and model family. Harnesses start in <strong>Preview</strong> and move to <strong>Active</strong> team seats only after Agent Mail, session resume, and safety boundaries are proven.</p>
           </div>
           <div class="ti-call">
             <strong>No single-vendor lock-in:</strong> Build a feature with one harness and model family, and run the independent review on another &mdash; without paying for a separate hosted platform.
@@ -277,7 +280,7 @@ const visibilityViews = [
 
         <div class="sub-sheet-foot">
           <a class="quiet" href="/docs/features/harnesses">Read the harness guide &rarr;</a>
-          <span class="meta">6 active harnesses &middot; 1 preview &middot; your own subscriptions</span>
+          <span class="meta">6 active &middot; 1 preview &middot; 1 in isolated trial &middot; extensible provider registry</span>
         </div>
       </div>
     </div>
@@ -366,6 +369,69 @@ const visibilityViews = [
             </div>
             <span class="sp-note" data-sp-note-out>{visibilityViews[0].note}</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="sub-band" aria-labelledby="clients-heading">
+    <div class="wrap">
+      <div class="sub-sheet">
+        <div class="sub-sheet-head">
+          <div>
+            <span class="kicker">Director clients</span>
+            <h2 id="clients-heading">One local API, three ways to watch</h2>
+            <p>The shipped Web Control Centre, the Go terminal client, and the Android companion app all connect directly to your local controller API &mdash; with zero Albiex cloud relay.</p>
+          </div>
+          <div class="ti-call">
+            <strong>Built for the v4.5 path:</strong> GitHub sign-in lands for the browser and the TUI in v4.5. The Android preview doesn't sign in yet, so it stays read-only on disposable controllers.
+          </div>
+        </div>
+
+        <ul class="ti-clients-summary" aria-label="Synth City client surfaces">
+          <li>
+            <div class="h-top">
+              <span class="h-name">Web Control Centre</span>
+              <span class="h-tag">Shipped</span>
+            </div>
+            <p class="h-desc">Primary browser interface for Overview, Work, Repositories, Teams, Agent Mail, Live sessions, Harnesses, and Insights.</p>
+            <span class="ti-clients-meta">Included with every local install</span>
+          </li>
+          <li>
+            <div class="h-top">
+              <span class="h-name"><code>synth</code> Go TUI &amp; CLI</span>
+              <span class="h-tag preview">Preview</span>
+            </div>
+            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) with a live workboard, scriptable JSON subcommands, Needs-you inbox, campaign progress, Supervisor view, and GitHub issue reader &mdash; and lets you watch an agent's terminal, read-only.</p>
+            <span class="ti-clients-meta">Read-only terminal watch</span>
+          </li>
+          <li>
+            <div class="h-top">
+              <span class="h-name">Android companion</span>
+              <span class="h-tag preview">Preview</span>
+            </div>
+            <p class="h-desc">Android-first Flutter prototype (<code>clients/mobile</code>) for Overview, Work, Teams, Campaigns, and a member's read-only live terminal.</p>
+            <span class="ti-clients-meta">Read-only &middot; disposable controllers only</span>
+          </li>
+        </ul>
+
+        <div class="ti-clients-stage">
+          <figure class="ti-client-figure">
+            <TuiPlate />
+            <figcaption>Example data (example/sample-app) &mdash; <code>synth watch</code> workboard and read-only agent terminal watch.</figcaption>
+          </figure>
+          <figure class="ti-client-figure is-phone">
+            <AndroidPlate />
+            <figcaption>Example data &mdash; read-only Android preview on a disposable controller.</figcaption>
+          </figure>
+        </div>
+
+        <div class="sub-sheet-foot">
+          <div class="sp-foot-links">
+            <a class="quiet" href="/docs/features/clients">Read the Client previews guide &rarr;</a>
+            <a class="quiet" href="/roadmap/">See v4.5 sign-in on the Roadmap &rarr;</a>
+          </div>
+          <span class="meta">Web UI shipped &middot; Go TUI &amp; Android in preview &middot; zero cloud relay</span>
         </div>
       </div>
     </div>

@@ -1,0 +1,89 @@
+---
+// Self-hosted HTML/CSS plate for the Go TUI & CLI preview (clients/synth)
+// shown on Technical information (#clients). Uses synthetic example/sample-app
+// and Release crew records matching neighbouring plates; read-only terminal
+// observation only (interactive terminals are admin-only from v4.5).
+---
+
+<div
+  class="app plate-ui plate-dark plate-tui"
+  role="img"
+  aria-label="Example preview of the synth Go terminal UI connected to This machine for Release crew on example/sample-app: four workboard items (#142 Needs review with PR #214, #143 and #144 In progress, #145 Queued), a read-only agent terminal watch strip for B1 Backend, and keyboard shortcuts for Needs you, Campaign progress, Supervisor, GitHub issue reader, and read-only terminal watch."
+>
+  <div class="app-bar" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <span>Terminal &middot; synth watch --team 1</span>
+    <em class="plate-pill plate-pill-amber">Preview &middot; Go</em>
+  </div>
+
+  <div class="tui-body" aria-hidden="true">
+    <div class="tui-topbar">
+      <div class="tui-brand">
+        <span class="tui-dot"></span>
+        <span class="tui-title">SYNTH CITY</span>
+        <span class="tui-sep">&middot;</span>
+        <span class="tui-inst">This machine</span>
+      </div>
+      <div class="tui-meta">
+        <span>Release crew</span>
+        <span class="tui-sep">&middot;</span>
+        <span>4/10 merged</span>
+        <span class="tui-sep">&middot;</span>
+        <span>5s poll</span>
+      </div>
+    </div>
+
+    <div class="tui-table">
+      <div class="tui-row tui-head">
+        <span>Issue</span>
+        <span>State</span>
+        <span>Owner</span>
+        <span>PR</span>
+      </div>
+      <div class="tui-row is-selected">
+        <span class="tui-issue"><strong>#142</strong> Webhook retry idempotency</span>
+        <span class="tui-state is-review">Needs review</span>
+        <span class="tui-owner">B1 Backend</span>
+        <span class="tui-pr">#214</span>
+      </div>
+      <div class="tui-row">
+        <span class="tui-issue"><strong>#143</strong> Audit log pagination cursor</span>
+        <span class="tui-state is-active">In progress</span>
+        <span class="tui-owner">B2 Backend</span>
+        <span class="tui-pr">#215</span>
+      </div>
+      <div class="tui-row">
+        <span class="tui-issue"><strong>#144</strong> CSV export status banner</span>
+        <span class="tui-state is-active">In progress</span>
+        <span class="tui-owner">F1 Frontend</span>
+        <span class="tui-pr">&mdash;</span>
+      </div>
+      <div class="tui-row">
+        <span class="tui-issue"><strong>#145</strong> Live lane keyboard shortcuts</span>
+        <span class="tui-state is-queued">Queued</span>
+        <span class="tui-owner">Unassigned</span>
+        <span class="tui-pr">&mdash;</span>
+      </div>
+    </div>
+
+    <div class="tui-watch">
+      <div class="tui-watch-head">
+        <span class="tui-watch-label">B1 Backend &middot; Codex &middot; feat/142-webhook</span>
+        <span class="tui-ro">Read-only</span>
+      </div>
+      <div class="tui-watch-lines">
+        <div><span class="tui-dim">$</span> pytest tests/test_webhooks.py -q &nbsp;<span class="tui-ok">14 passed in 1.82s</span></div>
+        <div><span class="tui-dim">&bull;</span> Handover logged for R1 Reviewer on head <span class="tui-amber">a8f31c9</span></div>
+      </div>
+    </div>
+
+    <div class="tui-keys">
+      <span><kbd>n</kbd> Needs you</span>
+      <span><kbd>p</kbd> Campaign</span>
+      <span><kbd>S</kbd> Supervisor</span>
+      <span><kbd>i</kbd> Issue</span>
+      <span><kbd>m</kbd> Watch terminal (read-only)</span>
+      <span><kbd>?</kbd> Help</span>
+    </div>
+  </div>
+</div>
