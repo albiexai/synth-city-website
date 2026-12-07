@@ -56,7 +56,7 @@ import '../styles/pages.css';
         <div class="faq-list">
           <article class="faq-item" id="why-synth-city">
             <h3><a href="#why-synth-city">Why is it called Synth City?</a></h3>
-            <p>Synth City started life as <em>Claude Deck</em>, a configuration UI for Claude Code. As the project grew into a multi-provider software factory &mdash; orchestrating Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI side by side &mdash; the old name no longer fit, and rightly belonged to Anthropic's ecosystem rather than a multi-agent platform.</p>
+            <p>Synth City started life as <em>Claude Deck</em>, a configuration UI for Claude Code. As the project grew into a multi-provider software factory &mdash; orchestrating Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview) side by side &mdash; the old name no longer fit, and rightly belonged to Anthropic's ecosystem rather than a multi-agent platform.</p>
             <p>The new name is a nod to classic science fiction, from Philip K. Dick's <em>Do Androids Dream of Electric Sheep?</em> and <em>Blade Runner</em> to the broader idea of &ldquo;synths&rdquo; &mdash; synthetic workers. Except instead of a chaotic dystopia, Synth City is built as the opposite: a calm, well-governed city for coding agents. Every synth gets its own workspace, a mailbox, a clear role and visible rules &mdash; while you remain the Director in charge.</p>
           </article>
 
@@ -110,7 +110,7 @@ import '../styles/pages.css';
           <article class="faq-item" id="mail-and-bridge">
             <h3><a href="#mail-and-bridge">What are Agent Mail and Agent Bridge?</a></h3>
             <p>Agent Mail gives every team member an inbox for plan approvals, questions, context and handovers. Every message is kept, so you can read exactly how a team reached each decision &mdash; and agents can escalate to you through the same channel when a call is yours.</p>
-            <p>Agent Bridge shows each agent's live terminal session side by side with a live preview, so you can look over any agent's shoulder or step in whenever you choose.</p>
+            <p>Agent Bridge (shown as <strong>Live sessions</strong> in the sidebar) shows each agent's live terminal session side by side with a live preview, so you can look over any agent's shoulder or step in whenever you choose.</p>
             <p class="links"><a class="quiet" href="/docs/features/agent-mail">Agent Mail guide</a><a class="quiet" href="/docs/features/agent-bridge">Agent Bridge guide</a></p>
           </article>
 
@@ -150,7 +150,7 @@ import '../styles/pages.css';
 
           <article class="faq-item" id="settings-safety">
             <h3><a href="#settings-safety">Will Synth City overwrite my Claude Code or Codex settings?</a></h3>
-            <p>Synth City only edits your real agent configuration files (such as MCP servers, hooks, permissions and skills) when you explicitly make a change through its configuration pages. It includes built-in Backup &amp; Restore so you can snapshot your setup before making edits.</p>
+            <p>Synth City only edits your real agent configuration files (such as MCP servers, hooks, permissions and skills) when you explicitly make a change through its configuration pages or run Agent Mail setup. It includes built-in Backup &amp; Restore in the UI to snapshot and restore Claude Code settings before making edits (Codex supports redacted API-only exports without automatic restore).</p>
             <p class="links"><a class="quiet" href="/docs/features/backup">Backup &amp; Restore guide</a><a class="quiet" href="/docs/features/config">Config guide</a></p>
           </article>
         </div>

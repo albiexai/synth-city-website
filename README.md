@@ -71,15 +71,15 @@ npm run audit:docs
 
 ## Product screenshots
 
-All product screenshots show Albiex Synth City in the Blue-Hour Control Room theme at `1440×900` (`16:10`), captured from a disposable seeded `scripts/e2e-instance.sh` instance built from `albiexai/synth-city` `master` (`de42cf4885136aa92fccfd1126fcf5755fe9b11d`) with `SYNTH_CITY_INSTANCE_NAME="This machine"` and synthetic `Release crew` / `example/sample-app` data (never from the production factory, and containing no real host names, IP addresses, provider credentials, or live team data).
+All product screenshots show Albiex Synth City v4.4.4 in the Blue-Hour Control Room theme at `1440×900` (`16:10`), captured from a disposable seeded `scripts/e2e-instance.sh` instance built from `albiexai/synth-city` `master` (`62bccc24a9bc9cd19f502a8710a6f8cd333ab689`) with `SYNTH_CITY_INSTANCE_NAME="This machine"` and synthetic `Release crew` / `example/sample-app` data (never from the production factory, and containing no real host names, IP addresses, provider credentials, or live team data).
 
 | File | SHA-256 |
 |---|---|
-| `public/assets/tour/overview.png` | `0f82498849a36b09fe1c7ce64373c80454f4569098b48857c850e18a884e1530` |
-| `public/assets/work-active.png` | `f83006ee4463af9377041ed23fe0ce7aaa0e462ebb40a07a4a7fe57da66eec85` |
-| `public/assets/tour/teams.png` | `542003461234d06b68b3ee16ad9bdde17fa678ce7f64d6fb7f6e947319a9369d` |
-| `public/assets/tour/agent-mail.png` | `cb11ca7b28a5d07db41e7489ccd4325c567c4ab9b20714af9ce3aa0a14c21540` |
-| `public/assets/tour/agent-bridge.png` | `029d5afd43f6dab3ce049df1cc6037819b78dc4b1d13c6c092f7dee4bf56651d` |
+| `public/assets/tour/overview.png` | `e786b6afbd3331a805a32775e40bb08ec31a6bc648921cc1031451aaed0997c3` |
+| `public/assets/work-active.png` | `033a9a15442f964de01a95ed4ef2cda455e97a72b3a860355ff824095944ac84` |
+| `public/assets/tour/teams.png` | `6e8a3b3fab0ec013a6cb1114f6a11fb3b1bf8c602cc81955ab9f7992714eedb6` |
+| `public/assets/tour/agent-mail.png` | `b8a5a1746eb199837b0c53db1afb117755cac0afc4065c8da09e71c7e423b76f` |
+| `public/assets/tour/agent-bridge.png` | `1ea0a654b64cd59bd6abbc88e94eeddc2fe8abec8f9b58bb91b6ec3746d7b945` |
 
 ## Tech stack
 
