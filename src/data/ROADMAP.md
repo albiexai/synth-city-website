@@ -11,8 +11,8 @@ A short release that ran while 4.5 was planned. Campaign retrospectives get corr
 Today a factory serves one person: one shared key, no users. 4.5 starts making it a factory that a small group of developers can share, each running their own agent teams.
 
 - **Users and roles.** Admins and members; each team gets a set of Directors. Existing factories keep working: the current key becomes the first admin, a Director of every existing team.
-- **Sign in with GitHub,** in the browser and in the TUI (device flow). The admin decides who may sign in, and once sign-in is on, reading the factory requires it. One emergency admin key remains for when GitHub is unavailable.
-- **Team Directors in the UI and TUI:** see every team, act on yours, and add another Director when you are away.
+- **Sign in with GitHub,** in the browser. The server supports the device-code flow, but the TUI doesn't use it yet and still reads with the operator credential. The admin decides who may sign in, and once sign-in is on, reading the factory requires it. One emergency admin key remains for when GitHub is unavailable.
+- **Team Directors in the UI:** see every team, act on yours, and add another Director when you are away.
 - **Installation health** (#978): one place that says whether a factory is set up correctly.
 
 ## After that: 4.6, teams of humans
