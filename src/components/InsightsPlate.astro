@@ -1,0 +1,82 @@
+---
+// Crisp HTML/CSS Insights plate for Home. Synthetic example/sample-app and
+// Release crew data only. Shows shipped v4.4/v4.4.4 behaviour: per-campaign
+// retrospective tabs, CI share with coverage, and the replay-safe Audit log.
+// Styled to match DeliveryPolicyPlate inside the shared .app frame.
+---
+
+<div
+  class="app plate-ui plate-policy plate-insights"
+  role="img"
+  aria-label="Example Synth City Insights for the Release crew on example/sample-app: a campaign retrospective with Overview, Analysis, Quality and Lessons tabs showing merged against scope, CI share of item time with its measurement coverage, and an unknown value shown as unknown rather than zero, next to an Audit log listing applied, rejected and uncertain events."
+>
+  <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Insights</span></div>
+  <div class="sc-body" aria-hidden="true">
+    <div class="sc-head">
+      <div>
+        <div class="sc-title">Release crew &middot; Campaign retrospective</div>
+        <div class="sc-sub">Example data &middot; example/sample-app &middot; Finished &middot; frozen snapshot</div>
+      </div>
+      <span class="chip-green">Finished</span>
+    </div>
+    <div class="ins-tabs">
+      <span class="is-on">Overview</span><span>Analysis</span><span>Quality</span><span>Lessons</span>
+    </div>
+    <div class="sc-grid">
+      <div class="sc-card">
+        <div class="sc-k">Merged / in scope</div>
+        <div class="sc-v ins-big">9 <small>of 10</small></div>
+        <div class="sc-note">Closed-without-delivery issues are reported separately.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-k">CI share of item time</div>
+        <div class="sc-v ins-big">31% <small>partial</small></div>
+        <div class="sc-note">Shown with its coverage: 6 of 9 items measured.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-k">Cost so far (API-equivalent)</div>
+        <div class="sc-v"><span class="chip-dark">Readable sessions only</span></div>
+        <div class="sc-note">Unreadable logs show as unknown, never zero.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-k">Audit log</div>
+        <div class="sc-v">
+          <span class="chip-green">applied</span>
+          <span class="chip-red">rejected</span>
+          <span class="chip-amber">uncertain</span>
+        </div>
+        <div class="sc-note">Observations only. Nothing replays an action.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .plate-insights .ins-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 14px;
+    font: 600 12px var(--sans);
+  }
+  .plate-insights .ins-tabs span {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #9aa7b6;
+    border: 1px solid #222b38;
+  }
+  .plate-insights .ins-tabs span.is-on {
+    color: #f1f5f9;
+    background: #1a2331;
+    border-color: #34435a;
+  }
+  .plate-insights .ins-big {
+    font: 600 24px var(--sans);
+    color: #f1f5f9;
+  }
+  .plate-insights .ins-big small {
+    font: 500 12px var(--mono);
+    color: #9aa7b6;
+    margin-left: 4px;
+  }
+</style>
