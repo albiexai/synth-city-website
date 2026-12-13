@@ -629,7 +629,7 @@ nav a[aria-current='page'] {
 .hl-num {
   display: block;
   font: 500 11.5px/1 var(--mono);
-  color: var(--signal);
+  color: var(--signal-text);
   margin-bottom: 10px;
 }
 
@@ -1113,7 +1113,7 @@ pre.term-body {
   font: 500 11.5px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--signal-text);
   margin-bottom: 10px;
 }
 
@@ -1213,7 +1213,7 @@ pre.term-body {
 }
 
 .rm-preamble a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
   text-decoration-color: var(--signal);
 }
 
@@ -1368,7 +1368,7 @@ pre.term-body {
 }
 
 .rm-prose a:hover {
-  color: var(--signal);
+  color: var(--signal-text);
   text-decoration-color: var(--signal);
 }
 
