@@ -10,6 +10,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StreetScene from '../components/StreetScene.astro';
 import BacklogPlate from '../components/BacklogPlate.astro';
 import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
+import InsightsPlate from '../components/InsightsPlate.astro';
+import TuiPlate from '../components/TuiPlate.astro';
+import AndroidPlate from '../components/AndroidPlate.astro';
 import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
 import '../styles/plates.css';
 import '../styles/home.css';
@@ -349,6 +352,75 @@ const capabilities = [
             </div>
             <span class="sp-note" data-sp-note-out>{capabilities[0].note}</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="eco-band" aria-labelledby="insights-heading">
+    <div class="wrap">
+      <div class="eco-sheet eco-split">
+        <div class="eco-copy">
+          <span class="kicker">Insights</span>
+          <h2 id="insights-heading">See how every campaign actually went</h2>
+          <p class="eco-lede">Delivery measurement and an audit trail are built in. Open Insights in the sidebar for a retrospective of each campaign, and for the factory's audit log.</p>
+          <ul class="eco-list">
+            <li><strong>Campaign retrospectives</strong> with Overview, Analysis, Quality and Lessons tabs, plus a dedicated CI breakdown.</li>
+            <li><strong>Cost so far, API-equivalent,</strong> across readable Claude Code and Codex CLI sessions. A value that can't be measured shows as unknown, never zero.</li>
+            <li><strong>Recorded lessons</strong> from the agents' views, and applied changes.</li>
+            <li><strong>An audit log</strong> that records what the factory did as applied, rejected or uncertain. It observes. It never replays an action.</li>
+          </ul>
+          <p class="home-links">
+            <a class="quiet" href="/docs/features/insights">Read about Insights &rarr;</a>
+            <a class="quiet" href="/docs/guide/factory-audit-and-metrics">Audit and delivery metrics &rarr;</a>
+          </p>
+        </div>
+        <figure class="eco-figure">
+          <InsightsPlate />
+          <figcaption>Example data (example/sample-app, Release crew).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="eco-band" aria-labelledby="clients-heading">
+    <div class="wrap">
+      <div class="eco-sheet">
+        <div class="eco-head">
+          <span class="kicker">Director clients</span>
+          <h2 id="clients-heading">Watch from your browser, terminal, or phone</h2>
+          <p class="eco-lede">Every client connects straight to your own local controller, with zero Albiex cloud relay.</p>
+        </div>
+        <ul class="eco-cards" aria-label="Synth City client surfaces">
+          <li>
+            <div class="h-top"><span class="h-name">Browser</span><span class="h-tag">Shipped</span></div>
+            <p>The Web Control Centre. In v4.5 you sign in with GitHub. Admins admit accounts, and each team has Directors.</p>
+          </li>
+          <li>
+            <div class="h-top"><span class="h-name">Terminal</span><span class="h-tag preview">Preview</span></div>
+            <p>The <code>synth</code> Go TUI shows your teams, work and Supervisor status, and lets you watch an agent's terminal, read-only.</p>
+          </li>
+          <li>
+            <div class="h-top"><span class="h-name">Phone</span><span class="h-tag preview">Preview</span></div>
+            <p>The Android app shows Overview, Work, Teams and campaign progress. The Android preview doesn't sign in yet, so it stays read-only on disposable controllers.</p>
+          </li>
+        </ul>
+        <div class="eco-stage">
+          <figure class="eco-figure">
+            <TuiPlate />
+            <figcaption>Example data (example/sample-app): <code>synth</code> workboard and read-only agent terminal watch.</figcaption>
+          </figure>
+          <figure class="eco-figure is-phone">
+            <AndroidPlate />
+            <figcaption>Example data: read-only Android preview.</figcaption>
+          </figure>
+        </div>
+        <div class="eco-foot">
+          <p class="home-links">
+            <a class="quiet" href="/docs/features/clients">Read the Client previews guide &rarr;</a>
+            <a class="quiet" href="/technical-information/#clients">Technical information &rarr;</a>
+          </p>
+          <span class="eco-meta">Web UI shipped &middot; Go TUI and Android in preview &middot; zero cloud relay</span>
         </div>
       </div>
     </div>

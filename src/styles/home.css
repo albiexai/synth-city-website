@@ -1850,3 +1850,162 @@ body.home-page main > section.director-band {
     filter: none !important;
   }
 }
+
+/* ---------------- INSIGHTS + CLIENT ECOSYSTEM BANDS (v4.5 Home) ---------------- */
+body.home-page main > section.eco-band {
+  background: #efece4;
+  border-top: 0;
+  padding: 0 0 44px;
+}
+
+.eco-sheet {
+  background: #fff;
+  border: 1px solid #dcd6ca;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -36px rgba(16, 26, 38, 0.16);
+}
+
+.eco-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+}
+
+.eco-copy,
+.eco-head {
+  padding: clamp(28px, 3.4vw, 52px);
+}
+
+.eco-split .eco-figure {
+  padding: clamp(20px, 2.6vw, 40px);
+  background: #fbfaf7;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.eco-copy h2,
+.eco-head h2 {
+  font: 400 clamp(26px, 2.6vw, 38px)/1.1 var(--serif);
+  letter-spacing: -0.018em;
+  color: var(--graphite);
+  margin: 0 0 14px;
+  max-width: 22ch;
+}
+
+.eco-lede {
+  margin: 0 0 16px;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.eco-list {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--graphite);
+}
+
+.eco-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #e6e1d6;
+  border-top: 1px solid #e6e1d6;
+  border-bottom: 1px solid #e6e1d6;
+}
+
+.eco-cards li {
+  background: #fff;
+  padding: 22px 24px;
+}
+
+.eco-cards .h-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.eco-cards .h-name {
+  font: 600 16px var(--sans);
+  color: var(--graphite);
+}
+
+.eco-cards .h-tag {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e3f3ee;
+  color: #1c6b58;
+}
+
+.eco-cards .h-tag.preview {
+  background: #f6ecd6;
+  color: #7a5a14;
+}
+
+.eco-cards p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eco-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  gap: clamp(20px, 2.5vw, 30px);
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 40px);
+  background: #fbfaf7;
+}
+
+.eco-figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eco-figure figcaption {
+  font: 500 12px/1.45 var(--mono);
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.eco-figure.is-phone figcaption {
+  text-align: center;
+}
+
+.eco-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+  padding: 16px clamp(24px, 3vw, 40px);
+  border-top: 1px solid #e6e1d6;
+}
+
+.eco-foot .home-links {
+  margin: 0;
+}
+
+.eco-meta {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .eco-split,
+  .eco-stage,
+  .eco-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
