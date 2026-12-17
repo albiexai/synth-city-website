@@ -466,6 +466,14 @@ nav a[aria-current='page'] {
   display: none;
 }
 
+.hiw-inner-body .bh-work-panel picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .hiw-inner-body .bh-work-panel img {
   width: auto;
   height: 100%;

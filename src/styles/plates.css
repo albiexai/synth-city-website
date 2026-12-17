@@ -384,11 +384,13 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
 }
 
 .tui-win {
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   border-radius: 10px;
@@ -439,48 +441,41 @@
   height: auto;
 }
 
+/* 1 + 2 equal-width phone grid on desktop so all three 1080x2172 phones
+   render at the exact same width and balance the two TUI windows beside them. */
 .mob-shots {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+  --mob-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mob-gap);
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
   min-width: 0;
-  max-width: 100%;
 }
 
 .mob-card-frame {
   width: 100%;
   min-width: 0;
-  padding: 6px;
-  border-radius: 22px;
+  padding: 5px;
+  border-radius: 18px;
   background: #f5f3ee;
   border: 1px solid #d5cfc2;
   box-shadow: 0 14px 32px rgba(16, 26, 38, 0.12);
 }
 
 .mob-card-lead {
-  max-width: 224px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--mob-gap)) / 2);
 }
 
 .mob-card-frame .mob-shot-media img {
-  border-radius: 16px;
+  border-radius: 13px;
 }
 
 .mob-secondary {
-  width: 100%;
-  max-width: 368px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.mob-secondary .mob-card-frame {
-  padding: 5px;
-  border-radius: 18px;
-}
-
-.mob-secondary .mob-shot-media img {
-  border-radius: 13px;
+  display: contents;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -517,7 +512,21 @@
     display: none;
   }
 
+  .mob-shots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
   .mob-card-lead {
+    width: 100%;
     max-width: 270px;
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .mob-card-lead .mob-shot-media img {
+    border-radius: 16px;
   }
 }
