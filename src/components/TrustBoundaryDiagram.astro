@@ -8,7 +8,7 @@
   <svg
     viewBox="0 0 640 430"
     role="img"
-    aria-label="Architecture and trust boundary diagram: Albiex Synth City (Web UI, Go TUI, and Android preview over the local API), local Git workspaces, and local Agent CLIs all stay inside your machine, communicating outbound only with your GitHub repositories and your own AI model providers. Nothing is sent to Albiex."
+    aria-label="Self-hosted architecture diagram: Albiex Synth City (Web UI, Go TUI, and Android app over your controller API), Git workspaces, and Agent CLIs all stay on infrastructure you control — your machine or a server on your private network — communicating outbound only with your GitHub repositories and your own AI model providers. Nothing is sent to Albiex."
   >
     <defs>
       <marker id="tb-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -19,10 +19,10 @@
       </marker>
     </defs>
 
-    <!-- Local machine perimeter -->
+    <!-- Infrastructure perimeter -->
     <rect x="14" y="16" width="384" height="356" rx="12" fill="#F7F5F0" stroke="#3D5A80" stroke-width="2" stroke-dasharray="7 5" />
-    <text x="32" y="42" class="tb-zone">YOUR MACHINE</text>
-    <text x="380" y="42" text-anchor="end" class="tb-tag">Local host · no Docker</text>
+    <text x="32" y="42" class="tb-zone">YOUR INFRASTRUCTURE</text>
+    <text x="380" y="42" text-anchor="end" class="tb-tag">Your host · no Docker</text>
 
     <!-- Connectors inside perimeter -->
     <line x1="112" y1="156" x2="112" y2="195" stroke="#101A26" stroke-width="2" marker-start="url(#tb-arr)" marker-end="url(#tb-arr)" />
