@@ -1,105 +1,43 @@
 ---
-// Self-hosted HTML/CSS plate for the Go TUI & CLI preview (clients/synth)
-// shown on Home and Technical information (#clients). Shows the v4.6 panes
-// layout: the list on top with Details and Issue panes below, and the footer
-// key hints. Uses synthetic example/sample-app and Release crew records
-// matching neighbouring plates. Example data only.
+// Real v4.6.0 screenshots of the synth Go TUI (clients/synth), captured on a
+// demo factory with example data. Uses <picture> with prefers-color-scheme so
+// browsers load only the matching light or dark capture lazily.
 ---
 
-<div
-  class="app plate-ui plate-dark plate-tui"
-  role="img"
-  aria-label="Example preview of the synth Go terminal UI, signed in as an example Director, for Release crew on example/sample-app: a list of four workboard items (#142 Needs review with PR #214, #143 and #144 In progress, #145 Queued), with a Details pane and a GitHub Issue pane for #142 below the list, and footer key hints for Details, Issue, Diff, Agent output, Supervisor, read-only terminal watch and Help."
->
-  <div class="app-bar" aria-hidden="true">
-    <i></i><i></i><i></i>
-    <span>Terminal &middot; synth watch --team 1</span>
-    <em class="plate-pill plate-pill-amber">Preview &middot; Go</em>
+<div class="tui-shots">
+  <div class="tui-win">
+    <div class="tui-win-bar" aria-hidden="true">
+      <span class="tui-win-dots"><i></i><i></i><i></i></span>
+      <span class="tui-win-title">synth</span>
+    </div>
+    <picture class="tui-win-media">
+      <source srcset="/assets/clients/tui-board-panes-dark-160x45.webp" media="(prefers-color-scheme: dark)" />
+      <img
+        src="/assets/clients/tui-board-panes-light-160x45.webp"
+        alt="Synth City terminal client (synth) showing the workboard for a demo factory, with Details and GitHub Issue panes open below for item #142, Add rate limiting to the export API."
+        width="2778"
+        height="1520"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
   </div>
 
-  <div class="tui-body" aria-hidden="true">
-    <div class="tui-topbar">
-      <div class="tui-brand">
-        <span class="tui-dot"></span>
-        <span class="tui-title">SYNTH CITY</span>
-        <span class="tui-sep">&middot;</span>
-        <span class="tui-inst">This machine</span>
-      </div>
-      <div class="tui-meta">
-        <span>example-director</span>
-        <span class="tui-sep">&middot;</span>
-        <span>Release crew</span>
-        <span class="tui-sep">&middot;</span>
-        <span>4/10 merged</span>
-        <span class="tui-sep">&middot;</span>
-        <span>5s poll</span>
-      </div>
+  <div class="tui-win tui-win-secondary">
+    <div class="tui-win-bar" aria-hidden="true">
+      <span class="tui-win-dots"><i></i><i></i><i></i></span>
+      <span class="tui-win-title">synth</span>
     </div>
-
-    <div class="tui-table">
-      <div class="tui-row tui-head">
-        <span>Issue</span>
-        <span>State</span>
-        <span>Owner</span>
-        <span>PR</span>
-      </div>
-      <div class="tui-row is-selected">
-        <span class="tui-issue"><strong>#142</strong> Webhook retry idempotency</span>
-        <span class="tui-state is-review">Needs review</span>
-        <span class="tui-owner">B1 Backend</span>
-        <span class="tui-pr">#214</span>
-      </div>
-      <div class="tui-row">
-        <span class="tui-issue"><strong>#143</strong> Audit log pagination cursor</span>
-        <span class="tui-state is-active">In progress</span>
-        <span class="tui-owner">B2 Backend</span>
-        <span class="tui-pr">#215</span>
-      </div>
-      <div class="tui-row">
-        <span class="tui-issue"><strong>#144</strong> CSV export status banner</span>
-        <span class="tui-state is-active">In progress</span>
-        <span class="tui-owner">F1 Frontend</span>
-        <span class="tui-pr">&mdash;</span>
-      </div>
-      <div class="tui-row">
-        <span class="tui-issue"><strong>#145</strong> Live lane keyboard shortcuts</span>
-        <span class="tui-state is-queued">Queued</span>
-        <span class="tui-owner">Unassigned</span>
-        <span class="tui-pr">&mdash;</span>
-      </div>
-    </div>
-
-    <div class="tui-panes">
-      <div class="tui-watch">
-        <div class="tui-watch-head">
-          <span class="tui-watch-label">Details &middot; #142</span>
-        </div>
-        <div class="tui-watch-lines">
-          <div><span class="tui-dim">&bull;</span> Waits for R1 Reviewer</div>
-          <div><span class="tui-dim">&bull;</span> Review of head <span class="tui-amber">a8f31c9</span></div>
-          <div><span class="tui-dim">&bull;</span> PR #214 &middot; seen 12s ago</div>
-        </div>
-      </div>
-      <div class="tui-watch tui-pane-issue">
-        <div class="tui-watch-head">
-          <span class="tui-watch-label">Issue &middot; example/sample-app #142</span>
-        </div>
-        <div class="tui-watch-lines">
-          <div>Webhook retry idempotency</div>
-          <div><span class="tui-dim">&bull;</span> Retries must not double-process</div>
-          <div><span class="tui-dim">&bull;</span> 2 comments</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="tui-keys">
-      <span><kbd>d</kbd> Details</span>
-      <span><kbd>i</kbd> Issue</span>
-      <span><kbd>D</kbd> Diff</span>
-      <span><kbd>L</kbd> Agent</span>
-      <span><kbd>S</kbd> Supervisor</span>
-      <span><kbd>m</kbd> Watch terminal (read-only)</span>
-      <span><kbd>?</kbd> Help</span>
-    </div>
+    <picture class="tui-win-media">
+      <source srcset="/assets/clients/tui-agent-pane-dark-160x45.webp" media="(prefers-color-scheme: dark)" />
+      <img
+        src="/assets/clients/tui-agent-pane-light-160x45.webp"
+        alt="Synth City terminal client (synth) showing the workboard above the Agent pane watching B1 Backend run tests on item #143."
+        width="2778"
+        height="1520"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
   </div>
 </div>
