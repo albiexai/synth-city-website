@@ -338,34 +338,48 @@ const visibilityViews = [
             <div id="vis-panel-mail" class="sp-slide is-on" role="tabpanel" aria-labelledby="vis-tab-mail">
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
-                <picture>
-                  <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/agent-mail-light.webp"
-                    alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Agent Mail"
+                  data-lightbox-caption="Synth City Agent Mail — Conversations for Release crew showing Campaign v1.2 check-in, PR #214 handover, and plan approval for #142."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/agent-mail-light.webp"
+                      alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 
             <div id="vis-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="vis-tab-bridge" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
-                <picture>
-                  <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/agent-bridge-light.webp"
-                    alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader and B2 Frontend on Claude Code and B1 Backend and V1 Verifier on Codex, showing live activity states and read-only connections by default."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Team lanes (Agent Bridge)"
+                  data-lightbox-caption="Synth City Live sessions Team lanes — four side-by-side live agent terminals connected read-only by default."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/agent-bridge-light.webp"
+                      alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader and B2 Frontend on Claude Code and B1 Backend and V1 Verifier on Codex, showing live activity states and read-only connections by default."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
           </div>

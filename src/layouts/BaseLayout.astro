@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Lightbox from '../components/Lightbox.astro';
 
 interface Props {
   title: string;
@@ -64,5 +65,6 @@ const themeColor = headerTheme === 'dark' ? '#0c1521' : '#f7f5f0';
       <slot />
     </main>
     <SiteFooter current={current} />
+    <Lightbox />
   </body>
 </html>

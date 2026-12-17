@@ -162,17 +162,24 @@ const capabilities = [
               <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
             </div>
             <div id="panel-work" class="bh-work-panel" role="tabpanel" aria-labelledby="tab-work" hidden>
-              <picture>
-                <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
-                <img
-                  src="/assets/tour/work-light.webp"
-                  alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <button
+                type="button"
+                class="shot-zoom"
+                aria-label="Enlarge: Synth City Work view"
+                data-lightbox-caption="Synth City Work view — active issues for Release crew (example/sample-app) with state, waiting actor, owner and PR."
+              >
+                <picture>
+                  <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/work-light.webp"
+                    alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </button>
             </div>
           </div>
 
@@ -273,85 +280,120 @@ const capabilities = [
             <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
-                <picture>
-                  <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/overview-light.webp"
-                    alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, milestone:v1.2 campaign progress at 5 of 9 done and 4 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Overview"
+                  data-lightbox-caption="Synth City Overview — Factory running across 1 team and 1 repository, with milestone:v1.2 campaign progress."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/overview-light.webp"
+                      alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, milestone:v1.2 campaign progress at 5 of 9 done and 4 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 
             <div id="sp-panel-work" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-work" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
-                <picture>
-                  <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/work-light.webp"
-                    alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Work view"
+                  data-lightbox-caption="Synth City Work view — active issues for Release crew (example/sample-app) with state, waiting actor, owner and PR."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/work-light.webp"
+                      alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 
             <div id="sp-panel-teams" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-teams" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
-                <picture>
-                  <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/teams-light.webp"
-                    alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Teams"
+                  data-lightbox-caption="Synth City Teams — Release crew (example/sample-app) showing Running status, Healthy Supervisor check-in, and four online wakeable members."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/teams-light.webp"
+                      alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 
             <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
-                <picture>
-                  <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/agent-mail-light.webp"
-                    alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Agent Mail"
+                  data-lightbox-caption="Synth City Agent Mail — Conversations for Release crew showing Campaign v1.2 check-in, PR #214 handover, and plan approval for #142."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/agent-mail-light.webp"
+                      alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 
             <div id="sp-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-bridge" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
-                <picture>
-                  <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
-                  <img
-                    src="/assets/tour/agent-bridge-light.webp"
-                    alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader and B2 Frontend on Claude Code and B1 Backend and V1 Verifier on Codex, showing live activity states and read-only connections by default."
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Team lanes (Agent Bridge)"
+                  data-lightbox-caption="Synth City Live sessions Team lanes — four side-by-side live agent terminals connected read-only by default."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/agent-bridge-light.webp"
+                      alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader and B2 Frontend on Claude Code and B1 Backend and V1 Verifier on Codex, showing live activity states and read-only connections by default."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
               </div>
             </div>
 

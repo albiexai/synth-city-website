@@ -1,0 +1,339 @@
+---
+// Shared native <dialog> lightbox for real product screenshots (zero external
+// libraries). Triggers are <button type="button" class="shot-zoom"> elements
+// wrapping a <picture><img>. Opens with img.currentSrc so only the active
+// colour-scheme asset is loaded.
+---
+
+<dialog
+  id="shot-lightbox"
+  class="lb-dialog"
+  aria-label="Enlarged screenshot"
+  aria-describedby="lb-caption"
+>
+  <div class="lb-panel">
+    <div class="lb-bar">
+      <button
+        type="button"
+        class="lb-zoom-toggle"
+        id="lb-zoom-toggle"
+        hidden
+      >
+        Full size
+      </button>
+      <button
+        type="button"
+        class="lb-close"
+        id="lb-close"
+        aria-label="Close enlarged screenshot"
+      >
+        <span>Close</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+        </svg>
+      </button>
+    </div>
+    <div class="lb-stage" id="lb-stage" tabindex="0" aria-label="Scrollable image viewport">
+      <img id="lb-img" alt="" decoding="async" />
+    </div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+</dialog>
+
+<style is:global>
+  html.lb-open {
+    overflow: hidden;
+  }
+
+  /* Trigger button around each real screenshot */
+  .shot-zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: zoom-in;
+    border-radius: inherit;
+  }
+
+  .shot-zoom:focus-visible {
+    outline: 2.5px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  :where(.shot-zoom picture, .shot-zoom img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bh-work-panel > .shot-zoom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sp-slide .sp-img-app > .shot-zoom {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    width: 100%;
+  }
+
+  /* Subtle hover/focus affordance only — never a permanent overlay */
+  .shot-zoom::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background-color: rgba(16, 26, 38, 0.78);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='9' r='5.5'/%3E%3Cpath d='M13.5 13.5L17 17M9 6.5v5M6.5 9h5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 15px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(10, 16, 26, 0.25);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .shot-zoom:hover::after,
+  .shot-zoom:focus-visible::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shot-zoom::after {
+      transition: opacity 140ms ease;
+    }
+  }
+
+  /* Native <dialog> lightbox */
+  .lb-dialog {
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background: transparent;
+    color: #f3f6fa;
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .lb-dialog[open] {
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 2.5vw, 28px);
+  }
+
+  .lb-dialog::backdrop {
+    background: rgba(10, 16, 26, 0.86);
+  }
+
+  .lb-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: min(1440px, 100%);
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .lb-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .lb-close,
+  .lb-zoom-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(16, 26, 38, 0.92);
+    color: #f3f6fa;
+    font: 500 12.5px/1 var(--mono);
+    cursor: pointer;
+  }
+
+  .lb-zoom-toggle[hidden] {
+    display: none;
+  }
+
+  .lb-close:hover,
+  .lb-zoom-toggle:hover {
+    background: rgba(28, 42, 60, 0.96);
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+
+  .lb-close:focus-visible,
+  .lb-zoom-toggle:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  .lb-stage {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 160px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pinch-zoom pan-x pan-y;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb-stage:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  .lb-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 160px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  .lb-stage.is-actual {
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .lb-stage.is-actual img {
+    max-width: none;
+    max-height: none;
+    width: auto;
+    height: auto;
+  }
+
+  .lb-caption {
+    margin: 0;
+    max-width: 72ch;
+    text-align: center;
+    font: 500 13px/1.45 var(--sans);
+    color: #dbe4ef;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot-zoom::after,
+    .lb-dialog,
+    .lb-dialog::backdrop,
+    .lb-stage img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const dialog = document.getElementById('shot-lightbox') as HTMLDialogElement | null;
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+    const lbCaption = document.getElementById('lb-caption');
+    const lbStage = document.getElementById('lb-stage');
+    const closeBtn = document.getElementById('lb-close') as HTMLButtonElement | null;
+    const zoomToggle = document.getElementById('lb-zoom-toggle') as HTMLButtonElement | null;
+    if (!lbImg || !lbCaption || !lbStage || !closeBtn || !zoomToggle) return;
+
+    let lastTrigger: HTMLElement | null = null;
+
+    const setActualSize = (actual: boolean) => {
+      lbStage.classList.toggle('is-actual', actual);
+      zoomToggle.textContent = actual ? 'Fit to screen' : 'Full size';
+      zoomToggle.setAttribute('aria-pressed', String(actual));
+    };
+
+    const openFor = (trigger: HTMLElement) => {
+      const sourceImg = trigger.querySelector('img') as HTMLImageElement | null;
+      if (!sourceImg) return;
+      const src = sourceImg.currentSrc || sourceImg.src;
+      if (!src) return;
+
+      lastTrigger = trigger;
+      lbImg.src = src;
+      lbImg.alt = sourceImg.alt || '';
+      const label = trigger.getAttribute('aria-label') || 'Enlarged screenshot';
+      dialog.setAttribute('aria-label', label);
+      const caption = trigger.getAttribute('data-lightbox-caption') || sourceImg.alt || '';
+      lbCaption.textContent = caption;
+
+      setActualSize(false);
+      // Offer a full-size scrollable view when the image is wider than the viewport
+      // (especially helpful for wide 160x45 TUI screenshots on phones).
+      const isWide = (sourceImg.naturalWidth || Number(sourceImg.getAttribute('width')) || 0) > window.innerWidth;
+      zoomToggle.hidden = !isWide;
+
+      document.documentElement.classList.add('lb-open');
+      dialog.showModal();
+      closeBtn.focus();
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const trigger = target?.closest<HTMLElement>('button.shot-zoom');
+      if (trigger) {
+        event.preventDefault();
+        openFor(trigger);
+      }
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    zoomToggle.addEventListener('click', () => {
+      const next = !lbStage.classList.contains('is-actual');
+      setActualSize(next);
+      if (next) {
+        lbStage.scrollLeft = 0;
+        lbStage.scrollTop = 0;
+      }
+    });
+
+    // Click on the dialog backdrop closes it; clicks inside .lb-panel stay open.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('lb-open');
+      lbImg.removeAttribute('src');
+      setActualSize(false);
+      if (lastTrigger && document.contains(lastTrigger)) {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    });
+  })();
+</script>
