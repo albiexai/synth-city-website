@@ -156,13 +156,17 @@ const glossary = [
             <div id="outer-panel-roster" class="sp-slide" role="tabpanel" aria-labelledby="step-roster" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
-                <img
-                  src="/assets/tour/teams.png"
-                  alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code, Codex CLI, and GitHub Copilot CLI seats, each online and wakeable."
-                  width="1440"
-                  height="900"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/teams-light.webp"
+                    alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
@@ -173,13 +177,17 @@ const glossary = [
             <div id="outer-panel-autonomy" class="sp-slide" role="tabpanel" aria-labelledby="step-autonomy" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
-                <img
-                  src="/assets/tour/overview.png"
-                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
-                  width="1440"
-                  height="900"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/overview-light.webp"
+                    alt="The Synth City Overview page (example/sample-app): Needs you showing human review needed on #142 for Release crew, milestone:v1.2 campaign progress at 4 of 10 done and 3 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -258,13 +266,17 @@ const glossary = [
             </div>
 
             <div id="hiw-panel-work" class="bh-work-panel" role="tabpanel" aria-labelledby="hiw-tab-work" hidden>
-              <img
-                src="/assets/work-active.png"
-                alt="The Synth City Work view with example data for example/sample-app: four features, each with its team, state, owner and pull request."
-                width="1440"
-                height="900"
-                decoding="async"
-              />
+              <picture>
+                <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="/assets/tour/work-light.webp"
+                  alt="The Synth City Work view (example/sample-app): six active, review, attention and queued issues for Release crew, each with its state, owner and pull request."
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
 

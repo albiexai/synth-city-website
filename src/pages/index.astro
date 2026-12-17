@@ -32,7 +32,7 @@ const capabilities = [
     num: '02',
     short: 'Production overview',
     desc: 'One overview tracks factory status across repositories, surfaces items needing review first, and pauses any repo in one click.',
-    note: 'Example data · 2 repositories',
+    note: 'Example data · example/sample-app',
   },
   {
     id: 'work',
@@ -162,13 +162,17 @@ const capabilities = [
               <ol class="steps" aria-hidden="true"><li>Plan</li><li>Build</li><li>Review</li><li>Verify</li><li>Merged</li></ol>
             </div>
             <div id="panel-work" class="bh-work-panel" role="tabpanel" aria-labelledby="tab-work" hidden>
-              <img
-                src="/assets/work-active.png"
-                alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
-                width="1440"
-                height="900"
-                decoding="async"
-              />
+              <picture>
+                <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="/assets/tour/work-light.webp"
+                  alt="The Synth City Work view (example/sample-app): #143 in progress under B1 Backend, #142 needing human review with PR #214, #144 in progress with PR #216 under B2 Frontend, #141 needing attention, and #145 and #147 queued."
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
 
@@ -269,70 +273,85 @@ const capabilities = [
             <div id="sp-panel-overview" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-overview" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Overview</span></div>
-                <img
-                  src="/assets/tour/overview.png"
-                  alt="The Overview with example data: factory running across two repositories, one item awaiting Director review (#142), and release campaign progress (4 of 10 done)."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/overview-light.webp"
+                    alt="The Synth City Overview page (example/sample-app): Needs you showing human review needed on #142 for Release crew, milestone:v1.2 campaign progress at 4 of 10 done and 3 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
             <div id="sp-panel-work" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-work" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Work</span></div>
-                <img
-                  src="/assets/work-active.png"
-                  alt="The Synth City Work view with example data for example/sample-app: #142 waiting for Director review with PR #214, #143 and #144 in progress under B2 Backend and F1 Frontend, and #145 queued next."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/work-light.webp"
+                    alt="The Synth City Work view (example/sample-app): #143 in progress under B1 Backend, #142 needing human review with PR #214, #144 in progress with PR #216 under B2 Frontend, #141 needing attention, and #145 and #147 queued."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
             <div id="sp-panel-teams" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-teams" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Teams</span></div>
-                <img
-                  src="/assets/tour/teams.png"
-                  alt="The Teams view with example data for Release crew: healthy running team mixing Claude Code, Codex CLI, and GitHub Copilot CLI seats, each online and wakeable."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/teams-light.webp"
+                    alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
             <div id="sp-panel-mail" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-mail" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
-                <img
-                  src="/assets/tour/agent-mail.png"
-                  alt="The Synth City Agent Mail Conversations view with example data for Release crew: five connected participants and seven recorded messages covering plan approvals, review handovers, exact-head sign-off on #142, and campaign scope checks."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/agent-mail-light.webp"
+                    alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
             <div id="sp-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="sp-tab-bridge" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
-                <img
-                  src="/assets/tour/agent-bridge.png"
-                  alt="The Synth City Agent Bridge Team lanes view with example data for Release crew: three live side-by-side agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, and R1 Reviewer on OpenCode, each locked read-only by default."
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/agent-bridge-light.webp"
+                    alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, B2 Frontend on GitHub Copilot CLI and V1 Verifier on OpenCode CLI, each connected in read-only mode by default."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 

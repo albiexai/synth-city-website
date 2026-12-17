@@ -338,26 +338,34 @@ const visibilityViews = [
             <div id="vis-panel-mail" class="sp-slide is-on" role="tabpanel" aria-labelledby="vis-tab-mail">
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Agent Mail</span></div>
-                <img
-                  src="/assets/tour/agent-mail.png"
-                  alt="The Synth City Agent Mail Conversations view with example data for Release crew: five connected participants and seven recorded messages covering plan approvals, review handovers, exact-head sign-off on #142, and campaign scope checks."
-                  width="1440"
-                  height="900"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/agent-mail-light.webp"
+                    alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
             <div id="vis-panel-bridge" class="sp-slide" role="tabpanel" aria-labelledby="vis-tab-bridge" hidden>
               <div class="app sp-img-app">
                 <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Team lanes</span></div>
-                <img
-                  src="/assets/tour/agent-bridge.png"
-                  alt="The Synth City Agent Bridge Team lanes view with example data for Release crew: three live side-by-side agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, and R1 Reviewer on OpenCode, each locked read-only by default."
-                  width="1440"
-                  height="900"
-                  decoding="async"
-                />
+                <picture>
+                  <source srcset="/assets/tour/agent-bridge-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="/assets/tour/agent-bridge-light.webp"
+                    alt="The Synth City Live sessions Team lanes view for Release crew (example/sample-app): four side-by-side live agent terminal panes for L1 Leader on Claude Code, B1 Backend on Codex, B2 Frontend on GitHub Copilot CLI and V1 Verifier on OpenCode CLI, each connected in read-only mode by default."
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>
