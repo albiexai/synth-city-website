@@ -49,17 +49,17 @@ const visibilityViews = [
     <div class="wrap">
       <div class="sub-hero-head">
         <div class="sub-hero-copy">
-          <span class="sub-kicker"><i></i><span>Technical information &middot; Local architecture</span></span>
+          <span class="sub-kicker"><i></i><span>Technical information &middot; Self-hosted architecture</span></span>
           <h1>Technical information</h1>
-          <p class="sub-lede">Albiex Synth City runs on your own machine, with the AI coding tools you already pay for &mdash; clear enough to evaluate in two minutes, light enough to install in five.</p>
+          <p class="sub-lede">Albiex Synth City runs on your machine or your own server, with the AI coding tools you already pay for &mdash; clear enough to evaluate in two minutes, light enough to install in five.</p>
         </div>
       </div>
 
       <ul class="sub-specs" aria-label="Key technical specifications">
         <li>
           <span class="k">Deployment</span>
-          <span class="v">Local machine only</span>
-          <span class="d">Runs natively alongside your CLIs. No cloud control plane or Docker.</span>
+          <span class="v">Self-hosted</span>
+          <span class="d">Runs natively on your machine or your own server. No cloud control plane or Docker.</span>
         </li>
         <li>
           <span class="k">Data &amp; privacy</span>
@@ -95,8 +95,8 @@ const visibilityViews = [
     <div class="wrap">
       <div class="sub-sheet sub-split-sheet">
         <div class="sub-split-copy">
-          <span class="kicker">Local trust boundary</span>
-          <h2 id="need-heading">Runs on your machine &mdash; nothing goes to Albiex</h2>
+          <span class="kicker">Self-hosted on infrastructure you control</span>
+          <h2 id="need-heading">Runs on your machine or your own server &mdash; nothing goes to Albiex</h2>
           <p>Synth City sits directly alongside the coding-agent CLIs and sign-ins your team already trusts. There is no hosted Synth City account, no external database to operate, and no credentials sent to Albiex.</p>
           <p>Because it coordinates local CLIs, tmux sessions and repository copies directly, Synth City runs natively on the host rather than inside Docker. For stricter separation, the controller and the AI agents can run under different Linux users.</p>
 
@@ -123,7 +123,7 @@ const visibilityViews = [
             </div>
           </dl>
 
-          <p class="links"><a class="quiet" href="/docs/guide/installation">Check tool-specific notes in the installation guide &rarr;</a></p>
+          <p class="links"><a class="quiet" href="/docs/guide/installation">Check tool-specific notes in the installation guide &rarr;</a><a class="quiet" href="/docs/guide/remote-access">Run on a server over your private network &rarr;</a></p>
         </div>
 
         <div class="sub-split-stage">
