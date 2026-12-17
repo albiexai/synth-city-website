@@ -1,14 +1,15 @@
 ---
 // Self-hosted HTML/CSS plate for the Go TUI & CLI preview (clients/synth)
-// shown on Technical information (#clients). Uses synthetic example/sample-app
-// and Release crew records matching neighbouring plates; read-only terminal
-// observation only (interactive terminals are admin-only from v4.5).
+// shown on Home and Technical information (#clients). Shows the v4.6 panes
+// layout: the list on top with Details and Issue panes below, and the footer
+// key hints. Uses synthetic example/sample-app and Release crew records
+// matching neighbouring plates. Example data only.
 ---
 
 <div
   class="app plate-ui plate-dark plate-tui"
   role="img"
-  aria-label="Example preview of the synth Go terminal UI connected to This machine for Release crew on example/sample-app: four workboard items (#142 Needs review with PR #214, #143 and #144 In progress, #145 Queued), a read-only agent terminal watch strip for B1 Backend, and keyboard shortcuts for Needs you, Campaign progress, Supervisor, GitHub issue reader, and read-only terminal watch."
+  aria-label="Example preview of the synth Go terminal UI, signed in as an example Director, for Release crew on example/sample-app: a list of four workboard items (#142 Needs review with PR #214, #143 and #144 In progress, #145 Queued), with a Details pane and a GitHub Issue pane for #142 below the list, and footer key hints for Details, Issue, Diff, Agent output, Supervisor, read-only terminal watch and Help."
 >
   <div class="app-bar" aria-hidden="true">
     <i></i><i></i><i></i>
@@ -25,6 +26,8 @@
         <span class="tui-inst">This machine</span>
       </div>
       <div class="tui-meta">
+        <span>example-director</span>
+        <span class="tui-sep">&middot;</span>
         <span>Release crew</span>
         <span class="tui-sep">&middot;</span>
         <span>4/10 merged</span>
@@ -66,22 +69,35 @@
       </div>
     </div>
 
-    <div class="tui-watch">
-      <div class="tui-watch-head">
-        <span class="tui-watch-label">B1 Backend &middot; Codex &middot; feat/142-webhook</span>
-        <span class="tui-ro">Read-only</span>
+    <div class="tui-panes">
+      <div class="tui-watch">
+        <div class="tui-watch-head">
+          <span class="tui-watch-label">Details &middot; #142</span>
+        </div>
+        <div class="tui-watch-lines">
+          <div><span class="tui-dim">&bull;</span> Waits for R1 Reviewer</div>
+          <div><span class="tui-dim">&bull;</span> Review of head <span class="tui-amber">a8f31c9</span></div>
+          <div><span class="tui-dim">&bull;</span> PR #214 &middot; seen 12s ago</div>
+        </div>
       </div>
-      <div class="tui-watch-lines">
-        <div><span class="tui-dim">$</span> pytest tests/test_webhooks.py -q &nbsp;<span class="tui-ok">14 passed in 1.82s</span></div>
-        <div><span class="tui-dim">&bull;</span> Handover logged for R1 Reviewer on head <span class="tui-amber">a8f31c9</span></div>
+      <div class="tui-watch tui-pane-issue">
+        <div class="tui-watch-head">
+          <span class="tui-watch-label">Issue &middot; example/sample-app #142</span>
+        </div>
+        <div class="tui-watch-lines">
+          <div>Webhook retry idempotency</div>
+          <div><span class="tui-dim">&bull;</span> Retries must not double-process</div>
+          <div><span class="tui-dim">&bull;</span> 2 comments</div>
+        </div>
       </div>
     </div>
 
     <div class="tui-keys">
-      <span><kbd>n</kbd> Needs you</span>
-      <span><kbd>p</kbd> Campaign</span>
-      <span><kbd>S</kbd> Supervisor</span>
+      <span><kbd>d</kbd> Details</span>
       <span><kbd>i</kbd> Issue</span>
+      <span><kbd>D</kbd> Diff</span>
+      <span><kbd>L</kbd> Agent</span>
+      <span><kbd>S</kbd> Supervisor</span>
       <span><kbd>m</kbd> Watch terminal (read-only)</span>
       <span><kbd>?</kbd> Help</span>
     </div>

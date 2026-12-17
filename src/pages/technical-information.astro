@@ -39,7 +39,7 @@ const visibilityViews = [
 
 <BaseLayout
   title="Technical information — Albiex Synth City"
-  description="Architecture, privacy boundary, requirements, four-step local installation, supported harnesses, Director clients (Web UI, Go TUI/CLI, Android preview), and built-in safety defaults for Albiex Synth City."
+  description="Architecture, privacy boundary, requirements, four-step local installation, supported harnesses, Director clients (Web UI, Go TUI/CLI, Android app), and built-in safety defaults for Albiex Synth City."
   current="technical"
   canonicalPath="/technical-information/"
   headerTheme="dark"
@@ -384,7 +384,7 @@ const visibilityViews = [
             <p>The shipped Web Control Centre, the Go terminal client, and the Android companion app all connect directly to your local controller API &mdash; with zero Albiex cloud relay.</p>
           </div>
           <div class="ti-call">
-            <strong>Sign-in from v4.5:</strong> GitHub sign-in is available in the browser from v4.5. The server supports the device-code flow, but the TUI doesn't use it yet and still reads with the operator credential. The Android preview doesn't sign in yet, so it stays read-only on disposable controllers.
+            <strong>Sign-in in v4.6:</strong> GitHub sign-in works in the browser, in the <code>synth</code> terminal client and in the Android app. It is still optional: with sign-in off, a factory works as in 4.5, but the phone app needs sign-in on. The roadmap makes sign-in required in 4.7.
           </div>
         </div>
 
@@ -402,27 +402,27 @@ const visibilityViews = [
               <span class="h-name"><code>synth</code> Go TUI &amp; CLI</span>
               <span class="h-tag preview">Preview</span>
             </div>
-            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) with a live workboard, scriptable JSON subcommands, Needs-you inbox, campaign progress, Supervisor view, and GitHub issue reader &mdash; and lets you watch an agent's terminal, read-only.</p>
-            <span class="ti-clients-meta">Read-only terminal watch</span>
+            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) that signs in with the GitHub device flow and remembers several factories. It has a live workboard, scriptable JSON subcommands, Needs-you inbox, Teams, Campaigns and Overview screens, and a Supervisor screen where you watch and type into your own Supervisor. Panes follow the selected item: Details, the GitHub issue, the pull request's files and diff, and the agent's newest output (read-only). You can also watch an agent's terminal, read-only. Releases attach binaries for Linux and macOS (amd64 and arm64) with checksums.</p>
+            <span class="ti-clients-meta">Signs in with GitHub &middot; read-only terminal watch</span>
           </li>
           <li>
             <div class="h-top">
               <span class="h-name">Android companion</span>
               <span class="h-tag preview">Preview</span>
             </div>
-            <p class="h-desc">Android-first Flutter prototype (<code>clients/mobile</code>) for Overview, Work, Teams, Campaigns, and a member's read-only live terminal.</p>
-            <span class="ti-clients-meta">Read-only &middot; disposable controllers only</span>
+            <p class="h-desc">Android-first Flutter app (<code>clients/mobile</code>) for Overview, Work, Teams, Campaigns, and a member's read-only live terminal. It signs in with the GitHub device flow and keeps one read-only session for each factory. Add a factory by scanning the QR code under Installation &rarr; Settings in force, or by typing its address and confirming it. Each release attaches a signed APK with its SHA-256 and the signing certificate's fingerprint. If you installed an earlier preview build, uninstall it once: it was signed with a different key.</p>
+            <span class="ti-clients-meta">Read-only &middot; needs a 4.6 factory with sign-in on, over HTTPS</span>
           </li>
         </ul>
 
         <div class="ti-clients-stage">
           <figure class="ti-client-figure">
             <TuiPlate />
-            <figcaption>Example data (example/sample-app) &mdash; <code>synth watch</code> workboard and read-only agent terminal watch.</figcaption>
+            <figcaption>Example data (example/sample-app) &mdash; <code>synth</code> workboard with the Details and Issue panes under the list.</figcaption>
           </figure>
           <figure class="ti-client-figure is-phone">
             <AndroidPlate />
-            <figcaption>Example data &mdash; read-only Android preview on a disposable controller.</figcaption>
+            <figcaption>Example data &mdash; the read-only Android app, signed in to a factory.</figcaption>
           </figure>
         </div>
 
@@ -431,7 +431,7 @@ const visibilityViews = [
             <a class="quiet" href="/docs/features/clients">Read the Client previews guide &rarr;</a>
             <a class="quiet" href="/roadmap/">See what's next for the clients on the Roadmap &rarr;</a>
           </div>
-          <span class="meta">Web UI shipped &middot; Go TUI &amp; Android in preview &middot; zero cloud relay</span>
+          <span class="meta">Web UI shipped &middot; Go TUI &amp; Android previews both sign in &middot; zero cloud relay</span>
         </div>
       </div>
     </div>
