@@ -117,14 +117,15 @@ import '../styles/pages.css';
           <article class="faq-item" id="supervisor">
             <h3><a href="#supervisor">Can an external agent supervise my teams for me?</a></h3>
             <p>Yes, optionally. You can bind an external Supervisor agent to watch a team, check in on stalled items and handle routine coordination within the boundaries you set. Decisions reserved for the Director &mdash; rosters, budgets, merge policy and safety stops &mdash; remain yours.</p>
+            <p>With sign-in on, a Director can launch their own managed Supervisor from the Supervisor page in the web app, or from the terminal client, then watch it, type into it, stop it and restart it. It acts only on the teams it is bound to and that its owner directs. An admin-owned factory Supervisor covers teams with no Supervisor of their own.</p>
             <p class="links"><a class="quiet" href="/docs/guide/supervisor-guide">Read the Supervisor guide</a><a class="quiet" href="/docs/features/external-agent-orchestration">External orchestration guide</a></p>
           </article>
 
           <article class="faq-item" id="tui-and-mobile">
             <h3><a href="#tui-and-mobile">Can I watch Synth City from the terminal or my phone?</a></h3>
-            <p>Yes, through two preview clients that talk directly to your local controller API alongside the shipped Web Control Centre &mdash; with zero Albiex cloud relay.</p>
-            <p><strong><code>synth</code> (Go TUI &amp; CLI, preview)</strong> gives you a live terminal workboard, scriptable JSON subcommands, a Needs-you inbox, campaign progress, a Supervisor view, a GitHub issue reader, and a way to watch an agent's terminal, read-only.</p>
-            <p><strong>Android companion (Flutter, preview)</strong> offers read-only Overview, Work, Teams, Campaigns and a member's read-only live terminal. The Android preview doesn't sign in yet, so it stays read-only on disposable controllers.</p>
+            <p>Yes, through two clients that talk directly to your local controller API alongside the shipped Web Control Centre &mdash; with zero Albiex cloud relay.</p>
+            <p><strong><code>synth</code> (Go TUI &amp; CLI, preview)</strong> signs in with GitHub and gives you a live terminal workboard, scriptable JSON subcommands, a Needs-you inbox, Teams, Campaigns and Overview screens, a Supervisor screen where you can watch and type into your own Supervisor, panes for the item's details, GitHub issue, pull request diff and the agent's newest output, and a way to watch an agent's terminal, or, as an admin, type into it.</p>
+            <p><strong>Android app (Flutter, preview)</strong> offers read-only Overview, Work, Teams, Campaigns and a member's read-only live terminal. It signs in with the GitHub device flow and keeps one read-only session for each factory. It needs a 4.6 factory with sign-in on, over HTTPS.</p>
             <p class="links"><a class="quiet" href="/docs/features/clients">Client previews guide</a><a class="quiet" href="/technical-information/#clients">Clients overview</a><a class="quiet" href="/roadmap/">Roadmap</a></p>
           </article>
         </div>

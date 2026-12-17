@@ -394,25 +394,25 @@ const capabilities = [
         <ul class="eco-cards" aria-label="Synth City client surfaces">
           <li>
             <div class="h-top"><span class="h-name">Browser</span><span class="h-tag">Shipped</span></div>
-            <p>The Web Control Centre. In v4.5 you sign in with GitHub. Admins admit accounts, and each team has Directors.</p>
+            <p>The Web Control Centre. With sign-in on, you sign in with GitHub, admins admit accounts, and each team has Directors. A Director can launch their own Supervisor from the Supervisor page, then watch it and type into it.</p>
           </li>
           <li>
             <div class="h-top"><span class="h-name">Terminal</span><span class="h-tag preview">Preview</span></div>
-            <p>The <code>synth</code> Go TUI shows your teams, work and Supervisor status, and lets you watch an agent's terminal, read-only.</p>
+            <p>The <code>synth</code> Go TUI signs in with GitHub and remembers several factories. It shows your teams, campaigns and work, lets you watch and type into your own Supervisor, and lets you watch an agent's terminal, or, as an admin, type into it.</p>
           </li>
           <li>
             <div class="h-top"><span class="h-name">Phone</span><span class="h-tag preview">Preview</span></div>
-            <p>The Android app shows Overview, Work, Teams and campaign progress. The Android preview doesn't sign in yet, so it stays read-only on disposable controllers.</p>
+            <p>The Android app shows Overview, Work, Teams and campaign progress. It signs in with the GitHub device flow and keeps one read-only session for each factory. It needs a 4.6 factory with sign-in on, over HTTPS.</p>
           </li>
         </ul>
         <div class="eco-stage">
           <figure class="eco-figure">
             <TuiPlate />
-            <figcaption>Example data (example/sample-app): <code>synth</code> workboard and read-only agent terminal watch.</figcaption>
+            <figcaption>Example data (example/sample-app): <code>synth</code> workboard with the Details and Issue panes under the list.</figcaption>
           </figure>
           <figure class="eco-figure is-phone">
             <AndroidPlate />
-            <figcaption>Example data: read-only Android preview.</figcaption>
+            <figcaption>Example data: the read-only Android app, signed in to a factory.</figcaption>
           </figure>
         </div>
         <div class="eco-foot">
@@ -420,7 +420,7 @@ const capabilities = [
             <a class="quiet" href="/docs/features/clients">Read the Client previews guide &rarr;</a>
             <a class="quiet" href="/technical-information/#clients">Technical information &rarr;</a>
           </p>
-          <span class="eco-meta">Web UI shipped &middot; Go TUI and Android in preview &middot; zero cloud relay</span>
+          <span class="eco-meta">Web UI shipped &middot; Go TUI and Android previews both sign in &middot; zero cloud relay</span>
         </div>
       </div>
     </div>

@@ -525,6 +525,18 @@
   text-align: right;
 }
 
+.tui-panes {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tui-panes .tui-watch {
+  margin-top: 0;
+  min-width: 0;
+}
+
 .tui-watch {
   margin-top: auto;
   background: #141c27;
@@ -875,6 +887,15 @@
 
   .tui-watch-lines {
     font-size: 11px;
+  }
+
+  /* One pane at a time on a narrow terminal, as in the client. */
+  .tui-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tui-pane-issue {
+    display: none;
   }
 
   .tui-keys {
