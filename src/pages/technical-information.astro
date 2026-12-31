@@ -64,7 +64,7 @@ const visibilityViews = [
         <li>
           <span class="k">Data &amp; privacy</span>
           <span class="v">Zero telemetry</span>
-          <span class="d">Logins and SQLite history stay on your host. Code goes only to GitHub and your AI providers.</span>
+          <span class="d">Logins and SQLite history stay on your host. Code goes only to GitHub and your AI providers; optional Slack chat messages go through Slack.</span>
         </li>
         <li>
           <span class="k">AI harnesses</span>
@@ -111,7 +111,7 @@ const visibilityViews = [
             </div>
             <div class="ti-req-row">
               <dt>Host tools</dt>
-              <dd>tmux, git, and GitHub CLI (gh)<span>tmux runs team sessions; git manages isolated workspaces; gh is required for autonomous GitHub workflows.</span></dd>
+              <dd>tmux, git, and GitHub CLI (gh)<span>tmux runs team sessions (tmux 3.7 or newer is required for Slack chat); git manages isolated workspaces; gh is required for autonomous GitHub workflows.</span></dd>
             </div>
             <div class="ti-req-row">
               <dt>Agent CLI</dt>
@@ -119,7 +119,7 @@ const visibilityViews = [
             </div>
             <div class="ti-req-row">
               <dt>Operating system</dt>
-              <dd>Linux recommended<span>Required for live tmux pane binding and Agent Mail capability-token enforcement.</span></dd>
+              <dd>Linux or WSL required for teams<span>Required for live tmux pane binding and Agent Mail capability-token enforcement. Native Windows is not supported, and native macOS does not support teams or Agent Mail.</span></dd>
             </div>
           </dl>
 
@@ -160,7 +160,7 @@ const visibilityViews = [
               <span class="n">03</span>
               <div>
                 <strong>Start and open in your browser</strong>
-                <p>Launches the local API and dashboard so you can inspect harnesses right away.</p>
+                <p>Launches the local API and dashboard and prints a one-time sign-in link in the terminal for your first admin sign-in (no GitHub account needed on the factory's own computer).</p>
               </div>
             </li>
             <li>
@@ -416,7 +416,7 @@ const visibilityViews = [
               <span class="h-name">Web Control Centre</span>
               <span class="h-tag">Shipped</span>
             </div>
-            <p class="h-desc">Primary browser interface for Overview, Work, Repositories, Teams, Agent Mail, Live sessions, Harnesses, and Insights.</p>
+            <p class="h-desc">Primary browser interface for Overview, Work, Repositories, Teams, Live sessions, Supervisor, Harnesses, Agent Mail, Insights, and admin Installation and Users pages.</p>
             <span class="ti-clients-meta">Included with every local install</span>
           </li>
           <li>
@@ -444,7 +444,7 @@ const visibilityViews = [
           </figure>
           <figure class="ti-client-figure is-phone">
             <AndroidPlate />
-            <figcaption>Example data (example/sample-app) &mdash; read-only Android app: work item<span class="shot-cap-extra">, work list and team Supervisor health</span>.</figcaption>
+            <figcaption>Example data (example/sample-app) &mdash; Android app: work item<span class="shot-cap-extra"> and work list</span> (Supervisor control is available when allowed at sign-in).</figcaption>
           </figure>
         </div>
 

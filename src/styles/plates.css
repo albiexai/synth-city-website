@@ -441,15 +441,15 @@
   height: auto;
 }
 
-/* 1 + 2 equal-width phone grid on desktop so all three 1080x2172 phones
-   render at the exact same width and balance the two TUI windows beside them. */
+/* Equal-width side-by-side phone pair on desktop so both 1080x2172 phones
+   render at identical width beside the terminal windows. */
 .mob-shots {
   --mob-gap: 14px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mob-gap);
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
   margin-inline: auto;
   min-width: 0;
 }
@@ -462,12 +462,6 @@
   background: #f5f3ee;
   border: 1px solid #d5cfc2;
   box-shadow: 0 14px 32px rgba(16, 26, 38, 0.12);
-}
-
-.mob-card-lead {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc((100% - var(--mob-gap)) / 2);
 }
 
 .mob-card-frame .mob-shot-media img {

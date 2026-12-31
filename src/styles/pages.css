@@ -1029,6 +1029,10 @@ pre.term-body {
   gap: 8px 22px;
 }
 
+.ti-client-figure.is-phone {
+  align-self: center;
+}
+
 .ti-client-figure.is-phone figcaption {
   text-align: center;
 }

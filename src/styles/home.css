@@ -2006,6 +2006,10 @@ body.home-page main > section.eco-band {
   overflow-wrap: break-word;
 }
 
+.eco-figure.is-phone {
+  align-self: center;
+}
+
 .eco-figure.is-phone figcaption {
   text-align: center;
 }
