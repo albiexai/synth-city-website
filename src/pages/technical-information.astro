@@ -406,7 +406,7 @@ const visibilityViews = [
             <p>The shipped Web Control Centre, the Go terminal client, and the Android companion app all connect directly to your own controller API &mdash; with zero Albiex cloud relay.</p>
           </div>
           <div class="ti-call">
-            <strong>Sign-in in v4.6:</strong> GitHub sign-in works in the browser, in the <code>synth</code> terminal client and in the Android app. It is still optional: with sign-in off, a factory works as in 4.5, but the phone app needs sign-in on. The roadmap makes sign-in required in 4.7.
+            <strong>Sign-in:</strong> since 4.7 everyone signs in. The first sign-in needs no GitHub account: the factory's own computer shows a one-time link. Other people, other computers and the Android app use GitHub sign-in. An outside tool gets its own token.
           </div>
         </div>
 
@@ -424,7 +424,7 @@ const visibilityViews = [
               <span class="h-name"><code>synth</code> Go TUI &amp; CLI</span>
               <span class="h-tag preview">Preview</span>
             </div>
-            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) that signs in with the GitHub device flow and remembers several factories. It has a live workboard, scriptable JSON subcommands, Needs-you inbox, Teams, Campaigns and Overview screens, and a Supervisor screen where you watch and type into your own Supervisor. Panes follow the selected item: Details, the GitHub issue, the pull request's files and diff, and the agent's newest output (read-only). You can also watch an agent's terminal, or, as an admin, type into it. Releases attach binaries for Linux and macOS (amd64 and arm64) with checksums.</p>
+            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) that signs in with GitHub, or with a one-time code on the factory's own computer, and remembers several factories. It has a live workboard, scriptable JSON subcommands, Needs-you inbox, Teams, Campaigns and Overview screens, and a Supervisor screen where you watch and type into your own Supervisor. Panes follow the selected item: Details, the GitHub issue, the pull request's files and diff, and the agent's newest output (read-only). You can also watch an agent's terminal, or, as an admin, type into it. Releases attach binaries for Linux and macOS (amd64 and arm64) with checksums.</p>
             <span class="ti-clients-meta">Signs in with GitHub &middot; terminal watch, admin typing</span>
           </li>
           <li>
@@ -432,8 +432,8 @@ const visibilityViews = [
               <span class="h-name">Android companion</span>
               <span class="h-tag preview">Preview</span>
             </div>
-            <p class="h-desc">Android-first Flutter app (<code>clients/mobile</code>) for Overview, Work, Teams, Campaigns, and a member's read-only live terminal. It signs in with the GitHub device flow and keeps one read-only session for each factory. Add a factory by scanning the QR code under Installation &rarr; Settings in force, or by typing its address and confirming it. Each release attaches a signed APK with its SHA-256 and the signing certificate's fingerprint. If you installed an earlier preview build, uninstall it once: it was signed with a different key.</p>
-            <span class="ti-clients-meta">Read-only &middot; needs a 4.6 factory with sign-in on, over HTTPS</span>
+            <p class="h-desc">Android-first Flutter app (<code>clients/mobile</code>) for Overview, Work, Teams, Campaigns, and a member's read-only live terminal. You can also watch, type into, launch, stop and restart your own Supervisor, if you allow that when you sign in with GitHub. Add a factory by scanning the QR code under Installation &rarr; Settings in force, or by typing its address and confirming it. Each release attaches a signed APK with its SHA-256 and the signing certificate's fingerprint. If you installed an earlier preview build, uninstall it once: it was signed with a different key.</p>
+            <span class="ti-clients-meta">Read-only except for your own Supervisor &middot; needs HTTPS</span>
           </li>
         </ul>
 
