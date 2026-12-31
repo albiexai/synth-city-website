@@ -11,8 +11,7 @@ import StreetScene from '../components/StreetScene.astro';
 import BacklogPlate from '../components/BacklogPlate.astro';
 import DeliveryPolicyPlate from '../components/DeliveryPolicyPlate.astro';
 import InsightsPlate from '../components/InsightsPlate.astro';
-import TuiPlate from '../components/TuiPlate.astro';
-import AndroidPlate from '../components/AndroidPlate.astro';
+import SlackChatPlate from '../components/SlackChatPlate.astro';
 import TrustBoundaryDiagram from '../components/TrustBoundaryDiagram.astro';
 import '../styles/plates.css';
 import '../styles/home.css';
@@ -24,8 +23,8 @@ const capabilities = [
     id: 'backlog',
     num: '01',
     short: 'GitHub backlog',
-    desc: 'Write features as normal GitHub issues, put them in order, and add the ready label when you want a team to pick them up. Drafts wait untouched.',
-    note: 'GitHub queue · label dispatch',
+    desc: 'Write features as normal GitHub issues, link blockers with GitHub\'s "blocked by", and label the batch at once. Drafts wait untouched.',
+    note: 'GitHub queue · label & dependency dispatch',
   },
   {
     id: 'overview',
@@ -38,14 +37,14 @@ const capabilities = [
     id: 'work',
     num: '03',
     short: 'Work dashboard',
-    desc: 'Track which feature each team is planning, building or verifying, what pull request is open, and where Director input is waiting.',
+    desc: 'Track active work, open pull requests, and why waiting issues are held — or switch from Table to Chain to see what waits for what.',
     note: 'Example data · sample-app',
   },
   {
     id: 'teams',
     num: '04',
     short: 'Multi-harness teams',
-    desc: 'Give the builder, Leader and reviewer their own harness and model family — so a different model challenges every diff.',
+    desc: 'Give the builder, Leader and separate reviewer their own harness and model — so a separate reviewer, which can run on a different model, challenges every diff.',
     note: 'Example data · Release crew',
   },
   {
@@ -166,13 +165,13 @@ const capabilities = [
                 type="button"
                 class="shot-zoom"
                 aria-label="Enlarge: Synth City Work view"
-                data-lightbox-caption="Synth City Work view — active issues for Release crew (example/sample-app) with state, waiting actor, owner and PR."
+                data-lightbox-caption="Synth City Work view — Table and Chain toggle, active issues (#143, #142 PR #214, #144 PR #216, #141), and waiting issues (#147 waiting for #142, #148 waiting for #147)."
               >
                 <picture>
                   <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
                   <img
                     src="/assets/tour/work-light.webp"
-                    alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
+                    alt="The Synth City Work view (example/sample-app): Table and Chain switcher, four active issues for Release crew (#143, #142 with PR #214, #144 with PR #216, #141), and three not-started issues including #147 Waiting for #142 and #148 Waiting for #147."
                     width="1440"
                     height="900"
                     loading="lazy"
@@ -284,13 +283,13 @@ const capabilities = [
                   type="button"
                   class="shot-zoom"
                   aria-label="Enlarge: Synth City Overview"
-                  data-lightbox-caption="Synth City Overview — Factory running across 1 team and 1 repository, with milestone:v1.2 campaign progress."
+                  data-lightbox-caption="Synth City Overview — Factory running across 1 team and 1 repository, #142 needing review, and milestone:v1.2 at 5 of 12 done."
                 >
                   <picture>
                     <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/overview-light.webp"
-                      alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, milestone:v1.2 campaign progress at 5 of 9 done and 4 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
+                      alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, Needs you showing #142 waiting for human review, and Release crew milestone:v1.2 at 5 of 12 done and 4 under way."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -308,13 +307,13 @@ const capabilities = [
                   type="button"
                   class="shot-zoom"
                   aria-label="Enlarge: Synth City Work view"
-                  data-lightbox-caption="Synth City Work view — active issues for Release crew (example/sample-app) with state, waiting actor, owner and PR."
+                  data-lightbox-caption="Synth City Work view — Table and Chain toggle, active issues (#143, #142 PR #214, #144 PR #216, #141), and waiting issues (#147 waiting for #142, #148 waiting for #147)."
                 >
                   <picture>
                     <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/work-light.webp"
-                      alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
+                      alt="The Synth City Work view (example/sample-app): Table and Chain switcher, four active issues for Release crew (#143, #142 with PR #214, #144 with PR #216, #141), and three not-started issues including #147 Waiting for #142 and #148 Waiting for #147."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -332,13 +331,13 @@ const capabilities = [
                   type="button"
                   class="shot-zoom"
                   aria-label="Enlarge: Synth City Teams"
-                  data-lightbox-caption="Synth City Teams — Release crew (example/sample-app) showing Running status, Healthy Supervisor check-in, and four online wakeable members."
+                  data-lightbox-caption="Synth City Teams — Release crew (example/sample-app) showing Running status, Healthy Supervisor check-in, and online wakeable members."
                 >
                   <picture>
                     <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/teams-light.webp"
-                      alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
+                      alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and online wakeable members mixing Claude Code and Codex CLI seats."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -362,7 +361,7 @@ const capabilities = [
                     <source srcset="/assets/tour/agent-mail-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/agent-mail-light.webp"
-                      alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in broadcast, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
+                      alt="The Synth City Agent Mail Conversations view for Release crew (example/sample-app): three threads covering a Campaign v1.2 check-in, an answered handover for #142 / PR #214 on head a8f31c9, and an answered plan approval for #142."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -418,18 +417,90 @@ const capabilities = [
     </div>
   </section>
 
+  <section id="dependencies" class="eco-band" aria-labelledby="dependencies-heading">
+    <div class="wrap">
+      <div class="eco-sheet eco-split">
+        <div class="eco-copy">
+          <span class="kicker">Dependencies &amp; Chain view</span>
+          <h2 id="dependencies-heading">Set the order once. The factory follows it.</h2>
+          <p class="eco-lede">Use GitHub's own &ldquo;blocked by&rdquo; links to say which issue must wait for which. Label the batch once, and Synth City starts each issue when its blockers are done.</p>
+          <ul class="eco-list">
+            <li><strong>No extra setting:</strong> an issue waits while a blocker is unfinished on any team. When the factory delivered a blocker by pull request, its merge must be in the waiting issue's base branch.</li>
+            <li><strong>Clear waiting reasons:</strong> Work and Overview explain why an issue waits, link to its blockers, and say when a person must act.</li>
+            <li><strong>Chain view (<code>/work?view=chain</code>):</strong> switch Work from <strong>Table</strong> to <strong>Chain</strong> to see one campaign in one repository as a graph &mdash; Delivered, Under way, Ready, Blocked, Label missing and Needs attention &mdash; with the <strong>longest remaining chain</strong> counted in issues, not time.</li>
+          </ul>
+          <p class="home-links">
+            <a class="quiet" href="/docs/guide/dependencies">Read the dependencies guide &rarr;</a>
+            <a class="quiet" href="/docs/features/work">Work dashboard guide &rarr;</a>
+          </p>
+        </div>
+        <figure class="eco-figure">
+          <div class="app sp-img-app">
+            <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Chain view</span></div>
+            <button
+              type="button"
+              class="shot-zoom"
+              aria-label="Enlarge: Synth City Chain view"
+              data-lightbox-caption="Synth City Chain view — milestone:v1.2 on example/sample-app showing Delivered, Under way and Blocked issues, with the longest remaining chain (#142 → #147 → #148)."
+            >
+              <picture>
+                <source srcset="/assets/tour/chain-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="/assets/tour/chain-light.webp"
+                  alt="The Synth City Work Chain view for Release crew milestone:v1.2 (example/sample-app): Longest remaining chain of 3 issues (#142 to #147 to #148), showing Delivered issues (#136, #138, #139, #140), Under way issues (#141, #142), and Blocked issues (#147, #148)."
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </button>
+          </div>
+          <figcaption>Example data (example/sample-app, Release crew): Chain view showing who waits for whom and the longest remaining chain.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="supervisor-chat" class="eco-band" aria-labelledby="slack-heading">
+    <div class="wrap">
+      <div class="eco-sheet eco-split eco-split-rev">
+        <figure class="eco-figure">
+          <SlackChatPlate />
+          <figcaption>Example conversation (illustrative, not a real chat). Text and files go both ways; reserved actions ask for a typed &ldquo;yes&rdquo;.</figcaption>
+        </figure>
+        <div class="eco-copy">
+          <span class="kicker">Supervisor chat &middot; Slack</span>
+          <h2 id="slack-heading">Leave your desk. Talk to your Supervisor in Slack.</h2>
+          <p class="eco-lede">Ask your factory-started Supervisor how the work goes, send a screenshot or a plan, and get its questions where you already are.</p>
+          <ul class="eco-list">
+            <li><strong>Text and files both ways:</strong> send text, images, PDFs and plain text files in a private Slack chat, and get replies or files back. Your Supervisor can write first when it needs a decision, and &#128064; confirms your message arrived.</li>
+            <li><strong>A typed &ldquo;yes&rdquo; for reserved actions:</strong> before a reserved action, your Supervisor is told to ask you first with the exact action and wait for you to type <code>yes</code>. A file is never a &ldquo;yes&rdquo;.</li>
+            <li><strong>Outbound only, your own Slack app:</strong> each factory uses its own Slack app and connects out to Slack, so no inbound port has to be opened.</li>
+          </ul>
+          <p class="eco-note">Off until an admin sets it up. Messages go through Slack.</p>
+          <p class="home-links">
+            <a class="quiet" href="/docs/features/supervisor-chat">Chat with your Supervisor &rarr;</a>
+            <a class="quiet" href="/faq/#slack-chat">Setup &amp; limits in FAQ &rarr;</a>
+            <a class="quiet" href="/roadmap/">Roadmap &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="insights" class="eco-band" aria-labelledby="insights-heading">
     <div class="wrap">
       <div class="eco-sheet eco-split">
         <div class="eco-copy">
           <span class="kicker">Insights</span>
           <h2 id="insights-heading">See how every campaign actually went</h2>
-          <p class="eco-lede">Delivery measurement and an audit trail are built in. Open Insights in the sidebar for a retrospective of each campaign, and for the factory's audit log.</p>
+          <p class="eco-lede">Retrospectives and an audit log are built in so each team improves from campaign to campaign.</p>
           <ul class="eco-list">
-            <li><strong>Campaign retrospectives</strong> with Overview, Analysis, Quality and Lessons tabs, plus a dedicated CI breakdown.</li>
-            <li><strong>Cost so far, API-equivalent,</strong> across readable Claude Code and Codex CLI sessions. A value that can't be measured shows as unknown, never zero.</li>
-            <li><strong>Recorded lessons</strong> from the agents' views, and applied changes.</li>
-            <li><strong>An audit log</strong> that records what the factory did as applied, rejected or uncertain. It observes. It never replays an action.</li>
+            <li><strong>Review and time breakdown:</strong> see first-pass review acceptance, review rounds, and where item time went across building, reviewing, CI and waiting on decisions.</li>
+            <li><strong>CI and friction:</strong> spot the slowest and flakiest CI checks, hand merges, and rate-limit or decision waits.</li>
+            <li><strong>Recorded lessons:</strong> ask the Leader, Supervisor and verifier for their views at finish and record immutable lessons for the next campaign.</li>
+            <li><strong>Visible cost &amp; audit trail:</strong> API-equivalent cost across readable Claude Code and Codex CLI sessions (unknown shown as unknown, never zero), beside an observation-only audit log.</li>
           </ul>
           <p class="home-links">
             <a class="quiet" href="/docs/features/insights">Read about Insights &rarr;</a>
@@ -450,38 +521,28 @@ const capabilities = [
         <div class="eco-head">
           <span class="kicker">Director clients</span>
           <h2 id="clients-heading">Watch from your browser, terminal, or phone</h2>
-          <p class="eco-lede">Every client connects straight to your own controller, with zero Albiex cloud relay.</p>
+          <p class="eco-lede">All three clients talk straight to your own controller API, with zero Albiex cloud relay.</p>
         </div>
         <ul class="eco-cards" aria-label="Synth City client surfaces">
           <li>
             <div class="h-top"><span class="h-name">Browser</span><span class="h-tag">Shipped</span></div>
-            <p>The Web Control Centre. Everyone signs in: with a one-time link on the factory's own computer, or with GitHub from anywhere else. Admins admit accounts, and each team has Directors. A Director can launch their own Supervisor from the Supervisor page, then watch it, type into it, and chat with it in Slack.</p>
+            <p>The Web Control Centre. Everyone signs in &mdash; with a one-time link on the factory's own computer, or with GitHub from anywhere else. Launch, watch and type into your own Supervisor from the Supervisor page.</p>
           </li>
           <li>
             <div class="h-top"><span class="h-name">Terminal</span><span class="h-tag preview">Preview</span></div>
-            <p>The <code>synth</code> Go TUI signs in with GitHub and remembers several factories. It shows your teams, campaigns and work, lets you watch and type into your own Supervisor, and lets you watch an agent's terminal, or, as an admin, type into it.</p>
+            <p>The <code>synth</code> Go TUI remembers several factories and includes the live workboard, the Campaign page with longest remaining chain, your own Supervisor, and live agent terminals.</p>
           </li>
           <li>
             <div class="h-top"><span class="h-name">Phone</span><span class="h-tag preview">Preview</span></div>
-            <p>The Android app shows Overview, Work, Teams and campaign progress. From your phone you can also watch, type into, launch, stop and restart your own Supervisor. It signs in with GitHub, and the factory must be reachable over HTTPS.</p>
+            <p>The Android app shows Overview, Work, Teams and Campaigns over HTTPS &mdash; and lets you watch, type into, launch, stop and restart your own Supervisor when allowed at sign-in.</p>
           </li>
         </ul>
-        <div class="eco-stage">
-          <figure class="eco-figure">
-            <TuiPlate />
-            <figcaption>Example data (example/sample-app): <code>synth</code> workboard with Details and Issue panes<span class="shot-cap-extra">, and the live Agent pane</span>.</figcaption>
-          </figure>
-          <figure class="eco-figure is-phone">
-            <AndroidPlate />
-            <figcaption>Example data (example/sample-app): Android app &mdash; work item<span class="shot-cap-extra"> and work list</span> (Supervisor control is available when allowed at sign-in).</figcaption>
-          </figure>
-        </div>
         <div class="eco-foot">
           <p class="home-links">
+            <a class="quiet" href="/technical-information/#clients">See client screenshots &amp; setup &rarr;</a>
             <a class="quiet" href="/docs/features/clients">Read the Client previews guide &rarr;</a>
-            <a class="quiet" href="/technical-information/#clients">Technical information &rarr;</a>
           </p>
-          <span class="eco-meta">Web UI shipped &middot; Go TUI and Android previews both sign in &middot; zero cloud relay</span>
+          <span class="eco-meta">Web UI shipped &middot; Go TUI and Android previews both sign in &middot; zero Albiex cloud relay</span>
         </div>
       </div>
     </div>

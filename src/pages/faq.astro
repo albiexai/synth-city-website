@@ -35,7 +35,7 @@ import '../styles/pages.css';
           <li><a href="#upgrading"><span class="jn">04</span>Upgrading &amp; getting started</a></li>
         </ul>
         <ul class="sub-hero-facts" aria-label="FAQ summary">
-          <li>15 answers</li>
+          <li>17 answers</li>
           <li>MIT open source</li>
           <li>Self-hosted on infrastructure you control</li>
         </ul>
@@ -61,9 +61,9 @@ import '../styles/pages.css';
           </article>
 
           <article class="faq-item" id="what-is-synth-city">
-            <h3><a href="#what-is-synth-city">How is Synth City different from an AI IDE or an agent framework?</a></h3>
-            <p>An AI IDE helps you edit code interactively one prompt at a time. An agent framework gives you libraries so you can wire up your own scripts and orchestration loops from scratch.</p>
-            <p>Synth City is a self-hosted software factory that sits above the coding-agent CLIs you already use. You label issues in GitHub, and your AI teams plan, build, review and verify them in isolated workspaces &mdash; while deterministic backend rules enforce plan approvals, exact-head reviews, required CI checks and finite budgets.</p>
+            <h3><a href="#what-is-synth-city">How is Synth City different from using Claude Code or Codex directly, an AI IDE, or an agent framework?</a></h3>
+            <p>Running Claude Code or Codex directly in a few terminal tabs works well for one task at a time, while you sit at the keyboard. An AI IDE helps you edit interactively, and an agent framework asks you to build your own orchestration scripts from scratch.</p>
+            <p>Synth City sits above the coding-agent CLIs you already use and turns a GitHub backlog into a repeatable team workflow: GitHub &ldquo;blocked by&rdquo; links hold waiting issues automatically, each active issue gets an isolated git workspace, the AI Leader approves a plan first, a separate reviewer (which can run on a different model) checks the exact commit, finite effort and retry caps stop stuck loops, Agent Mail keeps a local decision trail, and you can step away and check in from Slack or your phone.</p>
             <p class="links"><a class="quiet" href="/how-it-works/">See how it works</a><a class="quiet" href="/docs/guide/operating-model">Read the operating model</a></p>
           </article>
 
@@ -73,9 +73,10 @@ import '../styles/pages.css';
           </article>
 
           <article class="faq-item" id="open-source">
-            <h3><a href="#open-source">Is Synth City free and open source?</a></h3>
-            <p>Yes. Synth City is released under the MIT licence on GitHub. There is no Synth City account, no hosted cloud service and no telemetry. You bring your own machine or server, your own GitHub access and your own AI tool subscriptions.</p>
-            <p class="links"><a class="quiet" href="https://github.com/albiexai/synth-city">View source on GitHub</a></p>
+            <h3><a href="#open-source">Is Synth City free and open source? What does it cost to run?</a></h3>
+            <p>Synth City itself is free and open source under the MIT licence. There is no Synth City account, no hosted cloud service and no telemetry.</p>
+            <p>To run it, you bring a Linux or WSL machine (or your own server), GitHub access, and your own AI model or CLI accounts. What you pay depends on your usage and your agreements with each model provider. Built-in effort limits, daily merge caps and API-equivalent cost views in Insights help keep usage bounded and visible.</p>
+            <p class="links"><a class="quiet" href="https://github.com/albiexai/synth-city">View source on GitHub</a><a class="quiet" href="/docs/features/insights">Read about Insights</a></p>
           </article>
         </div>
       </div>
@@ -103,8 +104,15 @@ import '../styles/pages.css';
           <article class="faq-item" id="stay-in-charge">
             <h3><a href="#stay-in-charge">How do I stay in charge? Can agents merge code without review?</a></h3>
             <p>Autonomy stays off until you turn it on, team by team, and you can pause any team or watched repository at any time.</p>
-            <p>Nothing ships unreviewed. For every issue, the builder proposes a plan that the AI Leader must approve before work begins; an independent AI reviewer &mdash; a different agent from the builder &mdash; must accept the exact commit head; all required CI checks must be green; and, if the repository names a review-hold label, that label must be absent. You choose human merge or automatic merge per repository, and set finite effort limits and daily merge caps.</p>
+            <p>Nothing merges unreviewed. For every issue, the builder proposes a plan that the AI Leader approves before work begins; a separate reviewer &mdash; a different agent from the builder, which can run on a different model &mdash; must accept the exact commit head; all required CI checks must be green; and any configured review-hold label must be absent. Per repository, you choose whether a person merges each pull request or the factory merges automatically once every gate passes, and you set finite effort limits and daily merge caps.</p>
             <p class="links"><a class="quiet" href="/docs/autonomy">Read the autonomy guide</a><a class="quiet" href="/docs/guide/supervised-factory-playbook">Read the factory playbook</a></p>
+          </article>
+
+          <article class="faq-item" id="dependencies">
+            <h3><a href="#dependencies">Can issues wait for other issues?</a></h3>
+            <p>Yes. Synth City reads GitHub's own &ldquo;blocked by&rdquo; links with no extra setting. Label all prepared issues at once, and the factory holds any issue whose blocker is still unfinished on any team. When the factory delivered a blocker with a pull request, its merge must also be in the branch the waiting issue starts from.</p>
+            <p>Overview and Work explain why an issue waits, link to its blockers, and tell you when someone must act. Switch Work from <strong>Table</strong> to <strong>Chain</strong> (<code>/work?view=chain</code>) to view one campaign in one repository as a dependency graph across six states (Delivered, Under way, Ready, Blocked, Label missing, Needs attention) and see the <strong>longest remaining chain</strong> counted in issues, not time.</p>
+            <p class="links"><a class="quiet" href="/docs/guide/dependencies">Read the dependencies guide</a><a class="quiet" href="/docs/features/work">Work dashboard guide</a></p>
           </article>
 
           <article class="faq-item" id="mail-and-bridge">
@@ -115,18 +123,26 @@ import '../styles/pages.css';
           </article>
 
           <article class="faq-item" id="supervisor">
-            <h3><a href="#supervisor">Can an external agent supervise my teams for me?</a></h3>
-            <p>Yes, optionally. You can bind an external Supervisor agent to watch a team, check in on stalled items and handle routine coordination within the boundaries you set. Decisions reserved for the Director &mdash; rosters, budgets, merge policy and safety stops &mdash; remain yours.</p>
-            <p>A Director can also launch their own managed Supervisor from the web app, the terminal client or the Android app, then watch it, type into it, stop it and restart it. It acts only on the teams it is bound to and that its owner directs. A default Supervisor, owned by an admin, covers teams with no Supervisor of their own.</p>
-            <p>You can <a href="/docs/features/supervisor-chat">chat with your managed Supervisor in Slack</a>, with text, images, PDF and text files both ways. For a reserved action it asks you to type &ldquo;yes&rdquo;. Chat is off until an admin sets it up.</p>
+            <h3><a href="#supervisor">What is a Supervisor, and what may it do alone?</a></h3>
+            <p>A Director can launch their own <strong>managed Supervisor</strong> inside the factory from the Supervisor page, <code>synth</code>, or the Android app, then watch it, type into it, stop it and restart it. It acts only on the teams it is bound to and that its owner directs. A default Supervisor, owned by an admin, covers teams with no Supervisor of their own, and you can still bind an external Supervisor if you prefer.</p>
+            <p>Within its delegation, a Supervisor runs check-ins, handles admission, routing and splits, and runs recorded recoveries. Decisions reserved for the Director &mdash; releases, merging into the default branch, rosters, models, budgets, effort limits, merge policies and starting or finishing campaigns &mdash; stay with you. When launching a managed Supervisor you pick its permission mode: <em>Work without asking</em> (the default), <em>Ask in the terminal</em>, or <em>Full access</em> if an admin allows it.</p>
+            <p>For reserved actions, the Supervisor's charter instructs it to ask you first with the exact action and wait for a typed &ldquo;yes&rdquo;. Note that this confirmation is a rule in the Supervisor's instructions, not a technical barrier on GitHub, and factory routes reserved for a Director or admin still enforce server-side checks.</p>
             <p class="links"><a class="quiet" href="/docs/guide/supervisor-guide">Read the Supervisor guide</a><a class="quiet" href="/docs/features/external-agent-orchestration">External orchestration guide</a></p>
+          </article>
+
+          <article class="faq-item" id="slack-chat">
+            <h3><a href="#slack-chat">How does Slack chat with my Supervisor work, and what are its limits?</a></h3>
+            <p>Once an admin configures a dedicated Slack app for the factory, each person links their own private Slack direct message to their Supervisor with a one-time code from the Supervisor page. The factory connects outbound to Slack, so no inbound port has to be opened.</p>
+            <p>Text, images, PDFs and plain text files go both ways (up to 5 files per message, 10 MB each). Your Supervisor can write first when it needs a decision, &#128064; on your message confirms it arrived, and reserved actions ask for a typed <code>yes</code> within 10 minutes (a file is never a &ldquo;yes&rdquo;).</p>
+            <p><strong>Requirements &amp; limits in 4.7:</strong> chat is off until an admin sets it up, and needs a factory-started Supervisor (Claude Code or Codex CLI) plus <code>tmux</code> 3.7 or newer on the factory host. Messages and files sent in chat pass through Slack (never through Albiex). The web app has no conversation view in 4.7 &mdash; you read the conversation in Slack. A chat link does not expire when you sign out, so remove it on the Supervisor page if you lose a device. Confirmation buttons in Slack, phone notifications, voice and WhatsApp are not in 4.7; see the <a href="/roadmap/">Roadmap</a>.</p>
+            <p class="links"><a class="quiet" href="/docs/features/supervisor-chat">Chat with your Supervisor</a><a class="quiet" href="/docs/guide/connect-slack">Connect Slack guide</a></p>
           </article>
 
           <article class="faq-item" id="tui-and-mobile">
             <h3><a href="#tui-and-mobile">Can I watch Synth City from the terminal or my phone?</a></h3>
             <p>Yes, through two clients that talk directly to your own controller API alongside the shipped Web Control Centre &mdash; with zero Albiex cloud relay.</p>
-            <p><strong><code>synth</code> (Go TUI &amp; CLI, preview)</strong> signs in with GitHub, or with a one-time code on the factory's own computer, and gives you a live terminal workboard, scriptable JSON subcommands, a Needs-you inbox, Teams, Campaigns and Overview screens, a Supervisor screen where you can watch and type into your own Supervisor, panes for the item's details, GitHub issue, pull request diff and the agent's newest output, and a way to watch an agent's terminal, or, as an admin, type into it.</p>
-            <p><strong>Android app (Flutter, preview)</strong> offers read-only Overview, Work, Teams, Campaigns and a member's read-only live terminal. You can also watch, type into, launch, stop and restart your own Supervisor, if you allow that when you sign in with GitHub. The factory must be reachable over HTTPS.</p>
+            <p><strong><code>synth</code> (Go TUI &amp; CLI, preview)</strong> signs in with GitHub or a local one-time code and remembers several factories. It gives you a live workboard, scriptable JSON subcommands, a Needs-you inbox, the Campaign page (with Under way, Next, Just delivered, Longest chain left and finish day), a Supervisor screen for your own Supervisor, panes for Details, the GitHub issue, the pull request diff and the agent's newest output, and a way to watch live agent terminals or type into them as an admin.</p>
+            <p><strong>Android app (Flutter, preview)</strong> offers Overview, Work, Teams, Campaigns and a member's read-only live terminal. You can also watch, type into, launch, stop and restart your own Supervisor when you allow control at sign-in with GitHub. The factory must be reachable over HTTPS.</p>
             <p class="links"><a class="quiet" href="/docs/features/clients">Client previews guide</a><a class="quiet" href="/technical-information/#clients">Clients overview</a><a class="quiet" href="/roadmap/">Roadmap</a></p>
           </article>
         </div>

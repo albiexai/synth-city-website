@@ -7,19 +7,19 @@
 <div
   class="app plate-ui plate-gh"
   role="img"
-  aria-label="Example GitHub backlog for sample-app: three open issues labelled albiex-synth-city-ready in order (#142 queued next, #143, #144) and one draft issue (#146) waiting for its label."
+  aria-label="Example GitHub backlog for sample-app: four open issues labelled albiex-synth-city-ready (#142 queued next, #143, #144, and #147 marked Blocked by #142) plus one draft issue (#146) waiting for its label."
 >
   <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>GitHub &middot; Issues</span></div>
   <div class="gh-body" aria-hidden="true">
     <div class="gh-top">
       <span class="gh-repo">example/sample-app &middot; Issues</span>
-      <span class="gh-count">3 ready &middot; 1 draft</span>
+      <span class="gh-count">4 ready &middot; 1 blocked &middot; 1 draft</span>
     </div>
     <ul class="gh-list">
       <li class="gh-row next">
         <span class="gh-ico"></span>
         <div class="gh-main">
-          <div class="gh-title">Add idempotency keys to webhook retries</div>
+          <div class="gh-title">Add rate limiting to the export API</div>
           <div class="gh-meta">
             <span class="gh-num">#142</span>
             <span class="lbl lbl-ready">albiex-synth-city-ready</span>
@@ -32,23 +32,34 @@
       <li class="gh-row">
         <span class="gh-ico"></span>
         <div class="gh-main">
-          <div class="gh-title">Expose pagination cursor on audit log endpoint</div>
+          <div class="gh-title">Retry failed webhook deliveries with backoff</div>
           <div class="gh-meta">
             <span class="gh-num">#143</span>
             <span class="lbl lbl-ready">albiex-synth-city-ready</span>
-            <span class="lbl lbl-area">area:api</span>
-            <span class="lbl lbl-diff">difficulty:low</span>
+            <span class="lbl lbl-area">area:backend</span>
           </div>
         </div>
       </li>
       <li class="gh-row">
         <span class="gh-ico"></span>
         <div class="gh-main">
-          <div class="gh-title">Show CSV export status banner in workspace settings</div>
+          <div class="gh-title">Show upload progress on the settings page</div>
           <div class="gh-meta">
             <span class="gh-num">#144</span>
             <span class="lbl lbl-ready">albiex-synth-city-ready</span>
             <span class="lbl lbl-area">area:frontend</span>
+          </div>
+        </div>
+      </li>
+      <li class="gh-row">
+        <span class="gh-ico"></span>
+        <div class="gh-main">
+          <div class="gh-title">Export team members as CSV</div>
+          <div class="gh-meta">
+            <span class="gh-num">#147</span>
+            <span class="lbl lbl-ready">albiex-synth-city-ready</span>
+            <span class="lbl lbl-area">area:backend</span>
+            <span class="lbl lbl-blocked">Blocked by #142</span>
           </div>
         </div>
       </li>
