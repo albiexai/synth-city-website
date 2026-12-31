@@ -19,16 +19,16 @@ const outerSteps = [
     key: 'backlog',
     num: '01',
     title: 'Write the backlog in GitHub',
-    desc: 'Write the features you want in GitHub, each with a clear result, put them in order, and mark the ones that are ready to build. Your AI assistants can draft them with you.',
+    desc: 'Write features in GitHub, link blockers with GitHub\'s "blocked by", and label the batch ready at once. Synth City starts each issue when its blockers are done.',
     call: 'what gets built, and in what order.',
-    note: 'GitHub queue · label dispatch',
+    note: 'GitHub queue · label & dependency dispatch',
   },
   {
     id: 'step-roster',
     key: 'roster',
     num: '02',
     title: 'Put together the team rosters',
-    desc: 'Choose who is on each team and what each member does: an AI Leader, agent owners who plan and build, and AI reviewers. Every member runs its own harness and model family.',
+    desc: 'Choose who is on each team and what each member does: an AI Leader, agent owners who plan and build, and a separate reviewer, which can run on a different model.',
     call: 'who is on each team, and which tools and models they use.',
     note: 'Example data · Release crew',
   },
@@ -37,7 +37,7 @@ const outerSteps = [
     key: 'rules',
     num: '03',
     title: 'Set the rules of play',
-    desc: 'Give each member its instructions, and set the limits the team works within: how finished work may merge, and finite limits for automated work. Decisions you keep wait for your word.',
+    desc: 'Give each member its instructions, choose whether a person merges each pull request or the factory merges when checks pass, and set finite limits for automated work.',
     call: 'publication, budgets, AI models, and safety stops stay yours.',
     note: 'Backend rules · not prompts',
   },
@@ -160,13 +160,13 @@ const glossary = [
                   type="button"
                   class="shot-zoom"
                   aria-label="Enlarge: Synth City Teams"
-                  data-lightbox-caption="Synth City Teams — Release crew (example/sample-app) showing Running status, Healthy Supervisor check-in, and four online wakeable members."
+                  data-lightbox-caption="Synth City Teams — Release crew (example/sample-app) showing Running status, Healthy Supervisor check-in, and online wakeable members."
                 >
                   <picture>
                     <source srcset="/assets/tour/teams-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/teams-light.webp"
-                      alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and team members mixing Claude Code and Codex CLI seats."
+                      alt="The Synth City Teams page for Release crew (example/sample-app): Running status, Healthy Supervisor check-in, Directors panel, and online wakeable members mixing Claude Code and Codex CLI seats."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -188,13 +188,13 @@ const glossary = [
                   type="button"
                   class="shot-zoom"
                   aria-label="Enlarge: Synth City Overview"
-                  data-lightbox-caption="Synth City Overview — Factory running across 1 team and 1 repository, with milestone:v1.2 campaign progress."
+                  data-lightbox-caption="Synth City Overview — Factory running across 1 team and 1 repository, #142 needing review, and milestone:v1.2 at 5 of 12 done."
                 >
                   <picture>
                     <source srcset="/assets/tour/overview-dark.webp" media="(prefers-color-scheme: dark)" />
                     <img
                       src="/assets/tour/overview-light.webp"
-                      alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, milestone:v1.2 campaign progress at 5 of 9 done and 4 under way, and counts across Needs attention, In progress, Needs review, Queued, Finished and Deferred."
+                      alt="The Synth City Overview page (example/sample-app): Factory running across 1 team and 1 repository, Needs you showing #142 waiting for human review, and Release crew milestone:v1.2 at 5 of 12 done and 4 under way."
                       width="1440"
                       height="900"
                       loading="lazy"
@@ -284,13 +284,13 @@ const glossary = [
                 type="button"
                 class="shot-zoom"
                 aria-label="Enlarge: Synth City Work view"
-                data-lightbox-caption="Synth City Work view — active issues for Release crew (example/sample-app) with state, waiting actor, owner and PR."
+                data-lightbox-caption="Synth City Work view — Table and Chain toggle, active issues (#143, #142 PR #214, #144 PR #216, #141), and waiting issues (#147 waiting for #142, #148 waiting for #147)."
               >
                 <picture>
                   <source srcset="/assets/tour/work-dark.webp" media="(prefers-color-scheme: dark)" />
                   <img
                     src="/assets/tour/work-light.webp"
-                    alt="The Synth City Work view (example/sample-app): four active issues for Release crew (#143, #141, #144 with PR #216, and #145), each showing its state, waiting actor, owner and pull request."
+                    alt="The Synth City Work view (example/sample-app): Table and Chain switcher, four active issues for Release crew (#143, #142 with PR #214, #144 with PR #216, #141), and three not-started issues including #147 Waiting for #142 and #148 Waiting for #147."
                     width="1440"
                     height="900"
                     loading="lazy"
@@ -326,6 +326,22 @@ const glossary = [
           </div>
           <LoopDiagram />
         </div>
+
+        <div class="hiw-trace" aria-labelledby="trace-heading">
+          <div class="hiw-trace-head">
+            <span class="kicker">Example trace &middot; #142 &rarr; PR #214</span>
+            <h3 id="trace-heading">One issue from label to merge</h3>
+            <p>Follow <code>#142 Add rate limiting to the export API</code> in <code>example/sample-app</code> through Release crew.</p>
+          </div>
+          <ol class="hiw-trace-steps">
+            <li><span class="tn">01</span><div><strong>Labelled in GitHub</strong><p>You add <code>albiex-synth-city-ready</code> to <code>#142</code> (and mark <code>#147</code> as blocked by <code>#142</code>). Synth City routes <code>#142</code> to <strong>B1 Backend</strong> and leases an isolated git workspace.</p></div></li>
+            <li><span class="tn">02</span><div><strong>Plan approved first</strong><p><strong>B1 Backend</strong> proposes the files to change and tests to run via Agent Mail. <strong>L1 Leader</strong> reviews and approves the plan before code is written.</p></div></li>
+            <li><span class="tn">03</span><div><strong>Built in isolation</strong><p><strong>B1 Backend</strong> implements the rate limiter in its own workspace, runs the agreed tests, pushes commit <code>a8f31c9</code>, opens <strong>PR #214</strong> with a review-hold label, and hands it off in Agent Mail.</p></div></li>
+            <li><span class="tn">04</span><div><strong>Independent review</strong><p><strong>V1 Verifier</strong> &mdash; a separate reviewer, which can run on a different model &mdash; checks PR #214 against the approved plan and tests. If changes are needed, the item goes back to Build.</p></div></li>
+            <li><span class="tn">05</span><div><strong>Checks &amp; merge gate</strong><p>Once V1 Verifier accepts exact commit <code>a8f31c9</code>, required CI checks are green, and no review-hold label remains, PR #214 merges under the merge policy you chose (by a person or automatically).</p></div></li>
+            <li><span class="tn">06</span><div><strong>Blocked work unblocks</strong><p>With <code>#142</code> merged into the base branch, <code>#147 Export team members as CSV</code> leaves the waiting list and starts when a builder is free.</p></div></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -340,12 +356,12 @@ const glossary = [
           </div>
         </div>
         <ul class="hl">
-          <li><span class="hl-num">01</span><h3>Your tools, your subscriptions, your choice of models.</h3><p>Synth City works with the AI harnesses you already use, the agent tools your team members run: Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview) today, with more on the way. Each one runs signed in with your own subscriptions. Every role in a team gets its own harness and its own model, so a team can mix model families.</p></li>
-          <li><span class="hl-num">02</span><h3>Adversarial reviews.</h3><p>The AI reviewer is a different agent from the one who built the work &mdash; another agent whose job is to challenge it. And because each role carries its own model choice, you can give the reviewer role a different model family from the builder's, for a second perspective on the same work.</p></li>
-          <li><span class="hl-num">03</span><h3>Agent Mail: read how your team works together.</h3><p>Your AI team members talk to each other through Agent Mail as they work &mdash; asking questions, sharing context, and handing work over. Every message is kept, so you can read exactly how the team reached each decision. When a decision is yours, they can reach you the same way.</p></li>
-          <li><span class="hl-num">04</span><h3>Agent Bridge: watch every agent at work.</h3><p>Agent Bridge (<strong>Live sessions</strong> in the sidebar) shows each agent's live terminal side by side, with a live preview of what it is doing right now. Look over any agent's shoulder, at any time.</p></li>
-          <li><span class="hl-num">05</span><h3>The production dashboard.</h3><p>One overview keeps all of Synth City in view: what needs you first, and how every team's work is going.</p></li>
-          <li><span class="hl-num">06</span><h3>Deterministic merge gates and finite limits.</h3><p>Backend rules enforce plan approvals, independent exact-head reviews, required CI checks, revision budgets and daily merge caps &mdash; never relying on prompts alone to keep automated work safe.</p></li>
+          <li><span class="hl-num">01</span><h3>Your tools, your choice of models.</h3><p>Synth City works with the AI harnesses you already use: Claude Code, Codex, GitHub Copilot, OpenCode 2, Pi, Muse Code and Antigravity CLI (preview) today, with more on the way. Every seat picks its own harness and model independently.</p></li>
+          <li><span class="hl-num">02</span><h3>Separate, independent reviews.</h3><p>The reviewer is a different agent from the builder who wrote the code. Because each seat carries its own harness and model choice, you can run a separate reviewer on a different model to challenge every diff.</p></li>
+          <li><span class="hl-num">03</span><h3>Agent Mail: read how your team works together.</h3><p>Your AI team members talk to each other through Agent Mail as they work &mdash; asking questions, sharing context, and handing work over. Every message is kept locally so you can trace how each decision was reached.</p></li>
+          <li><span class="hl-num">04</span><h3>Agent Bridge &amp; managed Supervisors.</h3><p>Watch every live agent terminal side by side in <strong>Live sessions</strong>, or launch your own managed <a href="/faq/#supervisor">Supervisor</a> to run check-ins, handle routine routing and talk to you in Slack within the limits you set.</p></li>
+          <li><span class="hl-num">05</span><h3>Dependencies and the Chain view.</h3><p>GitHub's native &ldquo;blocked by&rdquo; links hold waiting work across teams, and the Chain view shows who waits for whom and the longest remaining chain.</p></li>
+          <li><span class="hl-num">06</span><h3>Deterministic merge gates and finite limits.</h3><p>Backend rules enforce plan approvals, independent exact-head reviews, required CI checks, revision budgets and daily merge caps. You choose human merge or gated automatic merge per repository.</p></li>
         </ul>
       </div>
     </div>

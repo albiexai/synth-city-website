@@ -34,6 +34,15 @@ const visibilityViews = [
     tag: 'Live visibility · Team lanes',
     note: 'Example data · live tmux lanes',
   },
+  {
+    id: 'vis-tab-supervisor',
+    panelId: 'vis-panel-supervisor',
+    num: '03',
+    title: 'Supervisor: your managed Supervisor and chat',
+    desc: 'Launch, watch, type into, stop and restart your own factory-started Supervisor, choose its permission mode, and link or remove a private Slack chat.',
+    tag: 'Live visibility · Supervisor',
+    note: 'Example data · managed Supervisor',
+  },
 ];
 ---
 
@@ -72,9 +81,9 @@ const visibilityViews = [
           <span class="d">Assign a different harness and model family to every seat on a team.</span>
         </li>
         <li>
-          <span class="k">Licence</span>
+          <span class="k">Licence &amp; cost</span>
           <span class="v">Open source (MIT)</span>
-          <span class="d">Free to inspect, self-host and adapt directly from GitHub.</span>
+          <span class="d">Free to self-host. You supply your Linux/WSL host, GitHub access and model usage under your provider agreements.</span>
         </li>
       </ul>
 
@@ -326,7 +335,7 @@ const visibilityViews = [
             <div class="sp-controls">
               <div class="sp-arrows">
                 <button class="sp-arr" type="button" data-sp-prev aria-label="Previous visibility view">&larr;</button>
-                <span class="sp-counter" aria-live="polite">01 / 02</span>
+                <span class="sp-counter" aria-live="polite">01 / 03</span>
                 <button class="sp-arr" type="button" data-sp-next aria-label="Next visibility view">&rarr;</button>
               </div>
             </div>
@@ -382,12 +391,37 @@ const visibilityViews = [
                 </button>
               </div>
             </div>
+
+            <div id="vis-panel-supervisor" class="sp-slide" role="tabpanel" aria-labelledby="vis-tab-supervisor" hidden>
+              <div class="app sp-img-app">
+                <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>Synth City &middot; Supervisor</span></div>
+                <button
+                  type="button"
+                  class="shot-zoom"
+                  aria-label="Enlarge: Synth City Supervisor page"
+                  data-lightbox-caption="Synth City Supervisor page — Director's running managed Supervisor for Release crew (Work without asking), Restart/Stop/Open your terminal controls, and the Chat section."
+                >
+                  <picture>
+                    <source srcset="/assets/tour/supervisor-dark.webp" media="(prefers-color-scheme: dark)" />
+                    <img
+                      src="/assets/tour/supervisor-light.webp"
+                      alt="The Synth City Supervisor page for Demo factory: running managed Supervisor for Release crew on Claude Code with Work without asking permission mode, Restart, Stop and Open your terminal buttons, and the Chat card."
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="sp-foot">
             <div class="sp-foot-links">
-              <a class="quiet" href="/docs/features/agent-mail">Read the Agent Mail guide &rarr;</a>
-              <a class="quiet" href="/docs/features/agent-bridge">Read the Agent Bridge guide &rarr;</a>
+              <a class="quiet" href="/docs/features/agent-mail">Agent Mail guide &rarr;</a>
+              <a class="quiet" href="/docs/features/agent-bridge">Agent Bridge guide &rarr;</a>
+              <a class="quiet" href="/docs/guide/supervisor-guide">Supervisor guide &rarr;</a>
             </div>
             <span class="sp-note" data-sp-note-out>{visibilityViews[0].note}</span>
           </div>
@@ -406,7 +440,7 @@ const visibilityViews = [
             <p>The shipped Web Control Centre, the Go terminal client, and the Android companion app all connect directly to your own controller API &mdash; with zero Albiex cloud relay.</p>
           </div>
           <div class="ti-call">
-            <strong>Sign-in:</strong> since 4.7 everyone signs in. The first sign-in needs no GitHub account: the factory's own computer shows a one-time link. Other people, other computers and the Android app use GitHub sign-in. An outside tool gets its own token.
+            <strong>Sign-in &amp; roles:</strong> since 4.7 everyone signs in. The first sign-in needs no GitHub account: the factory's own computer shows a one-time link. Other people, other computers and the Android app use GitHub sign-in. See <a href="/docs/guide/users-and-team-directors">Users and team Directors</a> for Admin, Team Director and Member roles.
           </div>
         </div>
 
@@ -424,7 +458,7 @@ const visibilityViews = [
               <span class="h-name"><code>synth</code> Go TUI &amp; CLI</span>
               <span class="h-tag preview">Preview</span>
             </div>
-            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) that signs in with GitHub, or with a one-time code on the factory's own computer, and remembers several factories. It has a live workboard, scriptable JSON subcommands, Needs-you inbox, Teams, Campaigns and Overview screens, and a Supervisor screen where you watch and type into your own Supervisor. Panes follow the selected item: Details, the GitHub issue, the pull request's files and diff, and the agent's newest output (read-only). You can also watch an agent's terminal, or, as an admin, type into it. Releases attach binaries for Linux and macOS (amd64 and arm64) with checksums.</p>
+            <p class="h-desc">Standalone Go binary (<code>clients/synth</code>) that signs in with GitHub or a local one-time code and remembers several factories. It includes the live workboard, scriptable JSON subcommands, a Needs-you inbox, the Campaign page (with Under way, Next, Just delivered, Longest chain left and finish day), a Supervisor screen for your own Supervisor, and panes for Details, the GitHub issue, the pull request diff and the agent's newest output. You can also watch live agent terminals, or type into them as an admin. Releases attach binaries for Linux and macOS (amd64 and arm64) with checksums.</p>
             <span class="ti-clients-meta">Signs in with GitHub &middot; terminal watch, admin typing</span>
           </li>
           <li>
@@ -440,7 +474,7 @@ const visibilityViews = [
         <div class="ti-clients-stage">
           <figure class="ti-client-figure">
             <TuiPlate />
-            <figcaption>Example data (example/sample-app) &mdash; <code>synth</code> workboard with Details and Issue panes<span class="shot-cap-extra">, and the live Agent pane</span>.</figcaption>
+            <figcaption>Example data (example/sample-app) &mdash; <code>synth</code> workboard with Details pane<span class="shot-cap-extra">, and the Campaign page with longest remaining chain</span>.</figcaption>
           </figure>
           <figure class="ti-client-figure is-phone">
             <AndroidPlate />

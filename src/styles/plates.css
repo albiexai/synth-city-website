@@ -162,6 +162,12 @@
   border-color: #d0d7de;
 }
 
+.lbl-blocked {
+  background: #f4eefb;
+  color: #5b21b6;
+  border-color: rgba(109, 40, 217, 0.28);
+}
+
 .gh-badge {
   font: 500 11px var(--mono);
   color: #b83c17;

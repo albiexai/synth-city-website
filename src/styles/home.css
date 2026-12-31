@@ -1899,6 +1899,16 @@ body.home-page main > section.eco-band {
   align-items: center;
 }
 
+.eco-split.eco-split-rev {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.eco-note {
+  margin: 0 0 18px;
+  font: 500 13.5px/1.45 var(--mono);
+  color: var(--muted);
+}
+
 .eco-copy,
 .eco-head {
   padding: clamp(28px, 3.4vw, 52px);
@@ -2035,8 +2045,13 @@ body.home-page main > section.eco-band {
 
 @media (max-width: 900px) {
   .eco-split,
+  .eco-split.eco-split-rev,
   .eco-stage,
   .eco-cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco-split.eco-split-rev .eco-copy {
+    order: -1;
   }
 }

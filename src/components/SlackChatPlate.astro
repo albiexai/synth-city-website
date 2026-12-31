@@ -1,0 +1,331 @@
+---
+// Illustrative Slack conversation plate for Home (#supervisor-chat).
+// Uses synthetic Demo factory / Release crew / example/sample-app data only,
+// and shows only shipped v4.7.0 capabilities: text + file attachments both
+// ways, an eyes reaction delivery receipt, Supervisor writing first / asking for confirmation
+// with the exact reserved action, and a typed "yes" reply (no buttons).
+---
+
+<div
+  class="app plate-ui plate-slack"
+  role="img"
+  aria-label="Illustrative Slack direct message with the Demo factory Supervisor app: the Director sends a question with an image attachment, the Supervisor replies with Release crew status and asks to confirm a reserved merge, and the Director confirms by typing yes."
+>
+  <div class="app-bar" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <span class="sl-bar-title">Slack<span class="sl-title-extra"> &middot; Demo factory app</span></span>
+    <em class="plate-pill plate-pill-amber">Example conversation</em>
+  </div>
+  <div class="sl-body" aria-hidden="true">
+    <div class="sl-head">
+      <div class="sl-app-id">
+        <span class="sl-avatar sl-bot">SC</span>
+        <div>
+          <div class="sl-name">Demo factory <span class="sl-badge">APP</span></div>
+          <div class="sl-sub">Direct message &middot; Release crew Supervisor</div>
+        </div>
+      </div>
+      <span class="sl-status">Outbound only</span>
+    </div>
+
+    <ol class="sl-feed">
+      <li class="sl-msg">
+        <span class="sl-avatar sl-you">D</span>
+        <div class="sl-col">
+          <div class="sl-meta"><strong>Director</strong><span>10:14</span></div>
+          <p>How is <code>milestone:v1.2</code> looking? Attaching the expected export header layout for #147.</p>
+          <div class="sl-file">
+            <span class="sl-file-tag">PNG</span>
+            <span class="sl-file-name">export-headers.png</span>
+            <span class="sl-file-size">184 KB</span>
+          </div>
+          <div class="sl-reacts">
+            <span class="sl-react">
+              <svg class="sl-eyes-ico" width="16" height="12" viewBox="0 0 20 14" aria-hidden="true">
+                <ellipse cx="5.6" cy="7" rx="4.4" ry="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="7.1" cy="7.2" r="2.1" fill="#0f172a" />
+                <circle cx="7.7" cy="6.4" r="0.65" fill="#ffffff" />
+                <ellipse cx="14.4" cy="7" rx="4.4" ry="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="15.9" cy="7.2" r="2.1" fill="#0f172a" />
+                <circle cx="16.5" cy="6.4" r="0.65" fill="#ffffff" />
+              </svg>
+              <span>1</span>
+            </span>
+          </div>
+        </div>
+      </li>
+
+      <li class="sl-msg">
+        <span class="sl-avatar sl-bot">SC</span>
+        <div class="sl-col">
+          <div class="sl-meta"><strong>Demo factory</strong><span class="sl-badge">APP</span><span>10:15</span></div>
+          <p>5 of 12 done. PR #214 for #142 passed checks and V1 Verifier accepted head <code>a8f31c9</code>; #147 and #148 are waiting on #142. Noted the layout for #147.</p>
+          <div class="sl-confirm">
+            <div class="sl-confirm-k">Confirmation request &middot; reserved action</div>
+            <p>Merge PR #214 into <code>main</code> on <code>example/sample-app</code>? Reply <strong>yes</strong> within 10 minutes.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="sl-msg">
+        <span class="sl-avatar sl-you">D</span>
+        <div class="sl-col">
+          <div class="sl-meta"><strong>Director</strong><span>10:16</span></div>
+          <p>yes</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<style>
+  .plate-slack {
+    background: #0f141c;
+    color: #e6edf3;
+    border-color: #c9cfd6;
+  }
+
+  .plate-slack .app-bar {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .plate-slack .app-bar i {
+    flex: none;
+  }
+
+  .plate-slack .sl-bar-title {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .plate-slack .sl-title-extra {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  @media (max-width: 560px) {
+    .plate-slack .app-bar {
+      padding: 0 10px;
+      gap: 6px;
+    }
+
+    .plate-slack .app-bar i {
+      display: none;
+    }
+
+    .plate-slack .sl-bar-title {
+      margin-left: 0;
+    }
+
+    .plate-slack .sl-title-extra {
+      display: none;
+    }
+  }
+
+  .sl-eyes-ico {
+    display: block;
+    flex: none;
+  }
+
+  .sl-body {
+    padding: 18px 20px 20px;
+    background: #0f141c;
+  }
+
+  .sl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 13px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #222b38;
+  }
+
+  .sl-app-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sl-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font: 600 11.5px/1 var(--mono);
+    flex: none;
+  }
+
+  .sl-bot {
+    background: #1d364d;
+    border: 1px solid #355a7d;
+    color: #93c5fd;
+  }
+
+  .sl-you {
+    background: rgba(217, 119, 6, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+  }
+
+  .sl-name {
+    font: 600 14px/1.25 var(--sans);
+    color: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sl-badge {
+    font: 600 9.5px/1 var(--mono);
+    letter-spacing: 0.04em;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: #1f2a3a;
+    border: 1px solid #304056;
+    color: #9fb0c4;
+  }
+
+  .sl-sub {
+    font: 500 11.5px var(--mono);
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  .sl-status {
+    font: 500 11px var(--mono);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+  }
+
+  .sl-feed {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 13px;
+  }
+
+  .sl-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sl-col {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sl-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+
+  .sl-meta strong {
+    color: #f8fafc;
+    font-weight: 600;
+  }
+
+  .sl-meta span:last-child {
+    font: 500 11px var(--mono);
+    color: #7c8ea4;
+  }
+
+  .sl-col p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: #dbe4ee;
+  }
+
+  .sl-col code {
+    font: 500 12px var(--mono);
+    background: #1a2433;
+    border: 1px solid #2a374b;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #f8fafc;
+  }
+
+  .sl-file {
+    margin-top: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #161d28;
+    border: 1px solid #283447;
+    font: 500 11.5px var(--mono);
+  }
+
+  .sl-file-tag {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.16);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .sl-file-name {
+    color: #e6edf3;
+  }
+
+  .sl-file-size {
+    color: #8fa2b8;
+  }
+
+  .sl-reacts {
+    margin-top: 6px;
+  }
+
+  .sl-react {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #162130;
+    border: 1px solid #2e425d;
+    font: 500 11px var(--mono);
+    color: #cbd5e1;
+  }
+
+  .sl-confirm {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: #161d28;
+    border: 1px solid #2a364a;
+    border-left: 3px solid #f59e0b;
+  }
+
+  .sl-confirm-k {
+    font: 500 10.5px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fcd34d;
+    margin-bottom: 4px;
+  }
+
+  .sl-confirm p {
+    font-size: 13px;
+    color: #e6edf3;
+  }
+</style>
