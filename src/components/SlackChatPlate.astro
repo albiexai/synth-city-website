@@ -2,18 +2,18 @@
 // Illustrative Slack conversation plate for Home (#supervisor-chat).
 // Uses synthetic Demo factory / Release crew / example/sample-app data only,
 // and shows only shipped v4.7.0 capabilities: text + file attachments both
-// ways, 👀 delivery receipt, Supervisor writing first / asking for confirmation
+// ways, an eyes reaction delivery receipt, Supervisor writing first / asking for confirmation
 // with the exact reserved action, and a typed "yes" reply (no buttons).
 ---
 
 <div
   class="app plate-ui plate-slack"
   role="img"
-  aria-label="Illustrative Slack direct message with the Demo factory Supervisor app: the Director sends a question with an image attachment, the Supervisor replies with Release crew status and asks to confirm a reserved release action, and the Director confirms by typing yes."
+  aria-label="Illustrative Slack direct message with the Demo factory Supervisor app: the Director sends a question with an image attachment, the Supervisor replies with Release crew status and asks to confirm a reserved merge, and the Director confirms by typing yes."
 >
   <div class="app-bar" aria-hidden="true">
     <i></i><i></i><i></i>
-    <span>Slack &middot; Demo factory app</span>
+    <span class="sl-bar-title">Slack<span class="sl-title-extra"> &middot; Demo factory app</span></span>
     <em class="plate-pill plate-pill-amber">Example conversation</em>
   </div>
   <div class="sl-body" aria-hidden="true">
@@ -39,7 +39,19 @@
             <span class="sl-file-name">export-headers.png</span>
             <span class="sl-file-size">184 KB</span>
           </div>
-          <div class="sl-reacts"><span class="sl-react">&#128064; 1</span></div>
+          <div class="sl-reacts">
+            <span class="sl-react">
+              <svg class="sl-eyes-ico" width="16" height="12" viewBox="0 0 20 14" aria-hidden="true">
+                <ellipse cx="5.6" cy="7" rx="4.4" ry="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="7.1" cy="7.2" r="2.1" fill="#0f172a" />
+                <circle cx="7.7" cy="6.4" r="0.65" fill="#ffffff" />
+                <ellipse cx="14.4" cy="7" rx="4.4" ry="5.8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="15.9" cy="7.2" r="2.1" fill="#0f172a" />
+                <circle cx="16.5" cy="6.4" r="0.65" fill="#ffffff" />
+              </svg>
+              <span>1</span>
+            </span>
+          </div>
         </div>
       </li>
 
@@ -71,6 +83,55 @@
     background: #0f141c;
     color: #e6edf3;
     border-color: #c9cfd6;
+  }
+
+  .plate-slack .app-bar {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .plate-slack .app-bar i {
+    flex: none;
+  }
+
+  .plate-slack .sl-bar-title {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .plate-slack .sl-title-extra {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  @media (max-width: 560px) {
+    .plate-slack .app-bar {
+      padding: 0 10px;
+      gap: 6px;
+    }
+
+    .plate-slack .app-bar i {
+      display: none;
+    }
+
+    .plate-slack .sl-bar-title {
+      margin-left: 0;
+    }
+
+    .plate-slack .sl-title-extra {
+      display: none;
+    }
+  }
+
+  .sl-eyes-ico {
+    display: block;
+    flex: none;
   }
 
   .sl-body {

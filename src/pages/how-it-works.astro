@@ -339,7 +339,7 @@ const glossary = [
             <li><span class="tn">03</span><div><strong>Built in isolation</strong><p><strong>B1 Backend</strong> implements the rate limiter in its own workspace, runs the agreed tests, pushes commit <code>a8f31c9</code>, opens <strong>PR #214</strong> with a review-hold label, and hands it off in Agent Mail.</p></div></li>
             <li><span class="tn">04</span><div><strong>Independent review</strong><p><strong>V1 Verifier</strong> &mdash; a separate reviewer, which can run on a different model &mdash; checks PR #214 against the approved plan and tests. If changes are needed, the item goes back to Build.</p></div></li>
             <li><span class="tn">05</span><div><strong>Checks &amp; merge gate</strong><p>Once V1 Verifier accepts exact commit <code>a8f31c9</code>, required CI checks are green, and no review-hold label remains, PR #214 merges under the merge policy you chose (by a person or automatically).</p></div></li>
-            <li><span class="tn">06</span><div><strong>Blocked work unblocks</strong><p>With <code>#142</code> merged into the base branch, <code>#147 Export team members as CSV</code> leaves the waiting list and starts automatically.</p></div></li>
+            <li><span class="tn">06</span><div><strong>Blocked work unblocks</strong><p>With <code>#142</code> merged into the base branch, <code>#147 Export team members as CSV</code> leaves the waiting list and starts when a builder is free.</p></div></li>
           </ol>
         </div>
       </div>
