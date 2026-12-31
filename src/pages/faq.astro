@@ -148,13 +148,14 @@ import '../styles/pages.css';
           <article class="faq-item" id="local-and-credentials">
             <h3><a href="#local-and-credentials">Where does my code run, and who sees my credentials?</a></h3>
             <p>Everything runs locally on the machine where your repositories and CLI logins live. Synth City never sends your source code, prompts or credentials to an Albiex server.</p>
-            <p>GitHub access uses your local token or a repository-scoped GitHub App, and a Director key protects operator actions. For unattended factory runs on Linux, Synth City also supports separating the controller and agent processes under distinct OS users.</p>
+            <p>Every person signs in: the first admin uses a one-time link on the factory's own computer with no GitHub account required, and other people or remote browsers sign in with GitHub. Roles and Team Director assignments protect actions; the emergency key (<code>OPERATOR_TOKEN</code>) is optional.</p>
+            <p>GitHub access uses your local token or a repository-scoped GitHub App. If an admin turns on optional Slack chat, chat messages and files sent in chat go through Slack (still with zero Albiex cloud relay). For unattended factory runs on Linux, Synth City also supports separating the controller and agent processes under distinct OS users.</p>
             <p class="links"><a class="quiet" href="/docs/guide/configure-the-factory">Read the factory configuration guide</a></p>
           </article>
 
           <article class="faq-item" id="docker">
             <h3><a href="#docker">Can I run Synth City in Docker?</a></h3>
-            <p>No &mdash; Docker is not supported. Synth City needs to run in the same host environment as your coding-agent CLIs, tmux sessions and local sign-ins. Linux is recommended, with Python 3.11 or newer and Node.js 22.12 or newer.</p>
+            <p>No &mdash; Docker is not supported. Synth City needs to run in the same host environment as your coding-agent CLIs, tmux sessions and local sign-ins. Linux or WSL is required for teams and Agent Mail (native Windows is not supported, and native macOS does not support teams or Agent Mail), with Python 3.11 or newer and Node.js 22.12 or newer. See the <a href="/roadmap/">Roadmap</a> for what is planned for 5.0.</p>
             <p class="links"><a class="quiet" href="/technical-information/">Technical information</a><a class="quiet" href="/docs/guide/installation">Installation guide</a></p>
           </article>
 
