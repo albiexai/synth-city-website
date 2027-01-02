@@ -2,10 +2,11 @@
 
 Where Albiex Synth City is heading, release by release. Plans change as we learn, and each release's milestone on GitHub is the source of truth for its exact contents. What has shipped is in the [changelog](CHANGELOG.md).
 
-## Now: 4.7 (released 2026-12-31)
+## Now: 4.7 (latest: 4.7.1, released 2027-01-02)
 
 Talk to your Supervisor from anywhere.
 
+- **Set up in one command, new in 4.7.1.** `synth-city setup` shows you a plan. After your "yes" it clones the repository, makes the team and starts your Supervisor. Your Supervisor can propose the next repository, and you approve it. For Quick start installations ([guide](docs/guide/quick-start.md)).
 - **Everyone signs in.** A one-time link on the factory's own computer signs you in as the first admin, so a first start needs no GitHub set-up. Other people, other computers and the Android app use GitHub sign-in. Agent teams and Agent Mail need Linux or WSL ([limits](docs/guide/installation.md)).
 - **Chat with your Supervisor in Slack.** Text, images, PDF and text files both ways. Only the owner's messages count. For reserved actions, your Supervisor asks you to type "yes". Steps that only the Director may do still need the Director.
 - **Your Supervisor on your phone.** Watch it, type into it, start, stop and restart it from the Android app.
@@ -14,7 +15,7 @@ Talk to your Supervisor from anywhere.
 
 ## Next: 4.8, a factory that warns you in time
 
-The work is in the [v4.8 milestone](https://github.com/albiexai/synth-city/milestone/15).
+In progress. The work is in the [v4.8 milestone](https://github.com/albiexai/synth-city/milestone/15).
 
 - **Host monitoring.** The factory watches the disk, memory and clock of its computer, warns you before they stop the work, and holds new work when it must.
 - **Notifications on your phone** when the factory needs you.
